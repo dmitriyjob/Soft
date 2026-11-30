@@ -1,4 +1,4 @@
-import {imageSizes} from './image-sizes.js?v=f095cba2538c';
+import {imageSizes} from './image-sizes.js?v=4d2ce686b8e8';
 
 function imageKey(source){
  return new URL(source,document.baseURI).pathname.replace(/^\//,'');
