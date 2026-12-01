@@ -1,8 +1,8 @@
-import {scenes,chapters} from './selected.js?v=dbde2104825e';
-import {createMachine} from './machine.js?v=dbde2104825e';
-import {bindScoreGallery} from './gallery.js?v=dbde2104825e';
-import {bindImages,createImagePreloader} from './images.js?v=dbde2104825e';
-import * as fx from './fx.js?v=dbde2104825e';
+import {scenes,chapters} from './selected.js?v=2a60cf55cadd';
+import {createMachine} from './machine.js?v=2a60cf55cadd';
+import {bindScoreGallery} from './gallery.js?v=2a60cf55cadd';
+import {bindImages,createImagePreloader} from './images.js?v=2a60cf55cadd';
+import * as fx from './fx.js?v=2a60cf55cadd';
 const $=s=>document.querySelector(s);const stage=$('#stage');let index=0;let busy=false;let machine=null;let wheelTotal=0;let wheelAt=0;let formatStep=0;let sceneTransition=Promise.resolve();
 const rating={value:0,tags:new Set(),tip:'none'};
 let disposeGallery=()=>{};
