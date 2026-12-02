@@ -13,7 +13,7 @@ const answer = document.querySelector('#answer');
 const feedback = document.querySelector('#feedback');
 const steps = document.querySelector('#steps');
 let pairs = [];
-const taskTypes = ['convert', 'combine', 'split'];
+const taskTypes = ['convert', 'split'];
 let taskIndex = 0;
 let expected;
 let celebrated = false;
@@ -72,20 +72,17 @@ function generate() {
   // Choose the amount in the larger unit first so every conversion stays exact.
   const largeAmount = 1 + Math.floor(Math.random() * 128);
   const bits = largeAmount * Math.max(units[from].bits, units[to].bits);
-  const perFile = bits / units[from].bits;
+  const partVolume = bits / units[from].bits;
   const type = taskTypes[taskIndex];
   taskIndex = (taskIndex + 1) % taskTypes.length;
-  const files = 2 + Math.floor(Math.random() * 7);
-  const given = type === 'split' ? perFile * files : perFile;
+  const parts = 2 + Math.floor(Math.random() * 7);
+  const given = type === 'split' ? partVolume * parts : partVolume;
   const volume = format.format(given) + ' ' + units[from].label;
   const target = units[to].target;
-  const totalBits = type === 'combine' ? bits * files : bits;
-  expected = totalBits / units[to].bits;
+  expected = bits / units[to].bits;
   let question;
-  if (type === 'combine') {
-    question = `В папке ${files} ${files <= 4 ? 'файла' : 'файлов'} по ${volume}. Вырази их общий объём в ${target}.`;
-  } else if (type === 'split') {
-    question = `Архив объёмом ${volume} разделили на равные части. Число частей — ${files}. Вырази объём одной части в ${target}.`;
+  if (type === 'split') {
+    question = `Архив объёмом ${volume} разделили на равные части. Число частей — ${parts}. Вырази объём одной части в ${target}.`;
   } else {
     question = `Вырази ${volume} в ${target}.`;
   }
@@ -98,16 +95,14 @@ function generate() {
   feedback.textContent = '';
   document.querySelector('#solution').open = false;
   steps.replaceChildren();
-  if (type === 'combine') {
-    calculation(given, files, false, given * files, units[from].label, 'Общий объём');
-  } else if (type === 'split') {
-    calculation(given, files, true, perFile, units[from].label, 'Объём одной части');
+  if (type === 'split') {
+    calculation(given, parts, true, partVolume, units[from].label, 'Объём одной части');
   }
   const direction = Math.sign(to - from);
   for (let i = from; i !== to; i += direction) {
     const next = i + direction;
     const factor = Math.max(units[i].bits, units[next].bits) / Math.min(units[i].bits, units[next].bits);
-    calculation(totalBits / units[i].bits, factor, direction > 0, totalBits / units[next].bits,
+    calculation(bits / units[i].bits, factor, direction > 0, bits / units[next].bits,
       units[next].label, units[i].label + ' → ' + units[next].label);
   }
 }
