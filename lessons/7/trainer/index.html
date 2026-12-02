@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#F5F5F7">
   <title>Перевод единиц информации · Тренажёр задания 7</title>
   <link rel="stylesheet" href="../part-2/styles.css">
-  <link rel="stylesheet" href="trainer.css">
-  <script defer src="trainer.js"></script>
+  <link rel="stylesheet" href="trainer.css?v=2ae3b2da0f">
+  <script defer src="trainer.js?v=17f152a362"></script>
 </head>
 <body>
   <main>
@@ -28,7 +28,7 @@
         <h2 id="question" aria-live="polite"></h2>
         <form id="exercise" novalidate>
           <label for="answer">Твой ответ</label>
-          <div class="entry"><input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Число" aria-describedby="feedback"><span id="unit"></span></div>
+          <div class="entry"><input id="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Целое число" aria-describedby="feedback"><span id="unit"></span></div>
           <div class="actions">
             <button type="submit" class="btn pri">Проверить</button>
             <button id="generate" type="button" class="btn">Новое условие</button>
@@ -47,5 +47,6 @@
       </aside>
     </div>
   </main>
+  <div id="confetti-layer" aria-hidden="true"></div>
 </body>
 </html>

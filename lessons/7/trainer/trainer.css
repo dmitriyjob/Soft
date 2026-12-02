@@ -36,3 +36,7 @@ summary { color: var(--accent-d); font-weight: 600; cursor: pointer; }
   .practice-grid { grid-template-columns: 1fr; }
   .directions span { padding: 9px 11px; font-size: 14px; }
 }
+
+#confetti-layer { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+#steps math { font-size: 1.15em; }
+#steps li + li { margin-top: 8px; }
