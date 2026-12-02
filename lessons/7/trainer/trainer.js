@@ -4,7 +4,8 @@ const units = [
   { label: 'бит', target: 'битах', bits: 1 },
   { label: 'байт', target: 'байтах', bits: 8 },
   { label: 'Кбайт', target: 'килобайтах', bits: 8 * 1024 },
-  { label: 'Мбайт', target: 'мегабайтах', bits: 8 * 1024 * 1024 }
+  { label: 'Мбайт', target: 'мегабайтах', bits: 8 * 1024 ** 2 },
+  { label: 'Гбайт', target: 'гигабайтах', bits: 8 * 1024 ** 3 }
 ];
 
 const format = new Intl.NumberFormat('ru-RU');
@@ -12,6 +13,8 @@ const answer = document.querySelector('#answer');
 const feedback = document.querySelector('#feedback');
 const steps = document.querySelector('#steps');
 let pairs = [];
+const taskTypes = ['convert', 'combine', 'split'];
+let taskIndex = 0;
 let expected;
 let celebrated = false;
 const confettiLayer = document.querySelector('#confetti-layer');
@@ -48,16 +51,44 @@ function nextPair() {
   return pairs.splice(index, 1)[0];
 }
 
+function calculation(source, factor, divide, result, unit, label) {
+  const line = document.createElement('li');
+  const amount = format.format(source);
+  const multiplier = format.format(factor);
+  line.append(label + ': ');
+  if (divide) {
+    line.insertAdjacentHTML('beforeend',
+      `<math displaystyle="true"><mfrac><mn>${amount}</mn><mn>${multiplier}</mn></mfrac></math>`);
+  } else {
+    line.append(amount + ' × ' + multiplier);
+  }
+  line.append(' = ' + format.format(result) + ' ' + unit);
+  steps.append(line);
+}
+
 function generate() {
   const [from, to] = nextPair();
   // Choose the amount in the larger unit first so every conversion stays exact.
-  const largeAmount = 1 + Math.floor(Math.random() * 96);
+  const largeAmount = 1 + Math.floor(Math.random() * 128);
   const bits = largeAmount * Math.max(units[from].bits, units[to].bits);
-  const given = bits / units[from].bits;
-  expected = bits / units[to].bits;
-
-  document.querySelector('#question').textContent =
-    'Вырази ' + format.format(given) + ' ' + units[from].label + ' в ' + units[to].target + '.';
+  const perFile = bits / units[from].bits;
+  const type = taskTypes[taskIndex];
+  taskIndex = (taskIndex + 1) % taskTypes.length;
+  const files = 2 + Math.floor(Math.random() * 7);
+  const given = type === 'split' ? perFile * files : perFile;
+  const volume = format.format(given) + ' ' + units[from].label;
+  const target = units[to].target;
+  const totalBits = type === 'combine' ? bits * files : bits;
+  expected = totalBits / units[to].bits;
+  let question;
+  if (type === 'combine') {
+    question = `Количество файлов — ${files}. Каждый занимает ${volume}. Вырази их общий объём в ${target}.`;
+  } else if (type === 'split') {
+    question = `Архив объёмом ${volume} разделили на равные части. Число частей — ${files}. Вырази объём одной части в ${target}.`;
+  } else {
+    question = `Вырази ${volume} в ${target}.`;
+  }
+  document.querySelector('#question').textContent = question;
   document.querySelector('#unit').textContent = units[to].label;
   celebrated = false;
   confettiLayer.replaceChildren();
@@ -66,22 +97,17 @@ function generate() {
   feedback.textContent = '';
   document.querySelector('#solution').open = false;
   steps.replaceChildren();
+  if (type === 'combine') {
+    calculation(given, files, false, given * files, units[from].label, 'Общий объём');
+  } else if (type === 'split') {
+    calculation(given, files, true, perFile, units[from].label, 'Объём одной части');
+  }
   const direction = Math.sign(to - from);
   for (let i = from; i !== to; i += direction) {
     const next = i + direction;
     const factor = Math.max(units[i].bits, units[next].bits) / Math.min(units[i].bits, units[next].bits);
-    const line = document.createElement('li');
-    const amount = format.format(bits / units[i].bits);
-    const multiplier = format.format(factor);
-    line.append(units[i].label + ' → ' + units[next].label + ': ');
-    if (direction > 0) {
-      line.insertAdjacentHTML('beforeend',
-        `<math displaystyle="true"><mfrac><mn>${amount}</mn><mn>${multiplier}</mn></mfrac></math>`);
-    } else {
-      line.append(amount + ' × ' + multiplier);
-    }
-    line.append(' = ' + format.format(bits / units[next].bits) + ' ' + units[next].label);
-    steps.append(line);
+    calculation(totalBits / units[i].bits, factor, direction > 0, totalBits / units[next].bits,
+      units[next].label, units[i].label + ' → ' + units[next].label);
   }
 }
 
