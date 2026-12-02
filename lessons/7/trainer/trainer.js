@@ -83,7 +83,7 @@ function generate() {
   expected = totalBits / units[to].bits;
   let question;
   if (type === 'combine') {
-    question = `Количество файлов — ${files}. Каждый занимает ${volume}. Вырази их общий объём в ${target}.`;
+    question = `В папке ${files} ${files <= 4 ? 'файла' : 'файлов'} по ${volume}. Вырази их общий объём в ${target}.`;
   } else if (type === 'split') {
     question = `Архив объёмом ${volume} разделили на равные части. Число частей — ${files}. Вырази объём одной части в ${target}.`;
   } else {
