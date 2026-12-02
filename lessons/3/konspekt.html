@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Конспект · Базы данных · ion_inf</title>
+<title>Конспект · Базы данных</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=db">
 <style>
 :root { --bg:#F5F5F7; --ink:#1D1D1F; --muted:#6E6E73; --line:#D5D5D9; --line2:#E6E6EA; --accent:#B9521D; --peach:#FFD8BE; --peach2:#FFEBDD;
@@ -64,7 +64,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 <!-- 1 -->
 <section class="page">
-  <div class="top"><b>ion<span>_</span>inf</b><span>ЕГЭ · задание №3 · конспект</span><span>1 / 7</span></div>
+  <div class="top"><span>ЕГЭ · задание №3 · конспект</span><span>1 / 7</span></div>
   <div class="eb">Основа</div>
   <h1>База данных — это <em>связанные</em> таблицы</h1>
   <div class="row" style="gap:40px">
@@ -84,12 +84,12 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
       <div class="note" style="margin-top:20px">Хранить удобно в нескольких таблицах, а <b>искать</b> — в одной. Поэтому в задании мы <b>собираем</b> нужные столбцы в «Движение товаров» функцией ВПР.</div>
     </div>
   </div>
-  <div class="foot"><span>Каждый факт хранится один раз → нет повторов и противоречий</span><span>ion_inf · задание №3</span></div>
+  <div class="foot"><span>Каждый факт хранится один раз → нет повторов и противоречий</span><span>Задание №3</span></div>
 </section>
 
 <!-- 2 -->
 <section class="page">
-  <div class="top"><b>ion<span>_</span>inf</b><span>ЕГЭ · задание №3 · конспект</span><span>2 / 7</span></div>
+  <div class="top"><span>ЕГЭ · задание №3 · конспект</span><span>2 / 7</span></div>
   <div class="eb">Шаг 0</div>
   <h1>Читаем вопрос <em>по кусочкам</em></h1>
   <div class="card q">Определите, <span class="f zb">на сколько увеличилось</span> <span class="f tb">количество упаковок</span> <span class="f nb">антисептика для рук</span>, имеющихся в наличии в магазинах <span class="f kb">Центрального района</span>, за период <span class="f ab">со 2 по 9 августа включительно</span>.</div>
@@ -101,12 +101,12 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
     <div class="card col"><span class="tag ab">даты</span><p style="margin-top:12px">«включительно» — <b>границы тоже</b> берём</p></div>
   </div>
   <div class="warn" style="margin-top:28px">Для каждого кусочка вопроса спроси себя: <b>в каком столбце и в какой таблице</b> это лежит? Если не в «Движении товаров» — нужна ВПР.</div>
-  <div class="foot"><span>Пример из урока · ответ 2089</span><span>ion_inf · задание №3</span></div>
+  <div class="foot"><span>Пример из урока · ответ 2089</span><span>Задание №3</span></div>
 </section>
 
 <!-- 3 -->
 <section class="page">
-  <div class="top"><b>ion<span>_</span>inf</b><span>ЕГЭ · задание №3 · конспект</span><span>3 / 7</span></div>
+  <div class="top"><span>ЕГЭ · задание №3 · конспект</span><span>3 / 7</span></div>
   <div class="eb">Главная функция</div>
   <h1>ВПР = <em>в</em>ертикальный <em>пр</em>осмотр</h1>
   <div class="card" style="padding:36px 40px">
@@ -124,12 +124,12 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
     <div class="note col">Номер столбца считаем <b>с 1</b>: ID = 1, Район = 2, Адрес = 3.</div>
     <div class="note col">Ключа нет → <b>#Н/Д</b>. Проверь лист и лишние пробелы.</div>
   </div>
-  <div class="foot"><span>Excel: ВПР = VLOOKUP · разделитель — точка с запятой</span><span>ion_inf · задание №3</span></div>
+  <div class="foot"><span>Excel: ВПР = VLOOKUP · разделитель — точка с запятой</span><span>Задание №3</span></div>
 </section>
 
 <!-- 4 -->
 <section class="page">
-  <div class="top"><b>ion<span>_</span>inf</b><span>ЕГЭ · задание №3 · конспект</span><span>4 / 7</span></div>
+  <div class="top"><span>ЕГЭ · задание №3 · конспект</span><span>4 / 7</span></div>
   <div class="eb">Протягиваем на все строки</div>
   <h1>Знак <em>$</em> и вторая ВПР</h1>
   <div class="row" style="gap:36px">
@@ -148,12 +148,12 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
       <p class="mut" style="margin-top:8px">3 → название, 4 → единица измерения, 5 → количество в упаковке</p>
     </div>
   </div>
-  <div class="foot"><span>Номер столбца — это номер по порядку, а не буква</span><span>ion_inf · задание №3</span></div>
+  <div class="foot"><span>Номер столбца — это номер по порядку, а не буква</span><span>Задание №3</span></div>
 </section>
 
 <!-- 5 -->
 <section class="page">
-  <div class="top"><b>ion<span>_</span>inf</b><span>ЕГЭ · задание №3 · конспект</span><span>5 / 7</span></div>
+  <div class="top"><span>ЕГЭ · задание №3 · конспект</span><span>5 / 7</span></div>
   <div class="eb">Фильтры и подсчёт</div>
   <h1>Фильтры → <em>новый лист</em> → СУММ</h1>
   <div class="row" style="gap:36px">
@@ -177,12 +177,12 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
       <div class="card" style="margin-top:22px;display:flex;align-items:center;gap:24px"><div class="num-big" style="font-size:84px">2089</div><p>ответ задачи из урока:<br><span class="mono">3000 − 911</span></p></div>
     </div>
   </div>
-  <div class="foot"><span>Фильтры: 4320 → 3240 → 1080 → 18 строк</span><span>ion_inf · задание №3</span></div>
+  <div class="foot"><span>Фильтры: 4320 → 3240 → 1080 → 18 строк</span><span>Задание №3</span></div>
 </section>
 
 <!-- 6 -->
 <section class="page">
-  <div class="top"><b>ion<span>_</span>inf</b><span>ЕГЭ · задание №3 · конспект</span><span>6 / 7</span></div>
+  <div class="top"><span>ЕГЭ · задание №3 · конспект</span><span>6 / 7</span></div>
   <div class="eb">Демоверсия 2027 · №31500</div>
   <h1>Если спрашивают <em>массу</em></h1>
   <div class="card" style="display:flex;align-items:center;gap:20px;font-size:38px;font-weight:700;letter-spacing:-0.02em;padding:30px 36px">
@@ -203,12 +203,12 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
       <div class="card" style="display:flex;align-items:center;gap:24px;border-color:var(--n);margin-top:6px"><div class="num-big" style="font-size:84px;color:var(--n)">1630</div><p>верный ответ:<br>1 630 000 г ÷ 1000</p></div>
     </div>
   </div>
-  <div class="foot"><span>Прибрежная, 7 и 21 · поступление · 05.06–19.06 · 17 строк</span><span>ion_inf · задание №3</span></div>
+  <div class="foot"><span>Прибрежная, 7 и 21 · поступление · 05.06–19.06 · 17 строк</span><span>Задание №3</span></div>
 </section>
 
 <!-- 7 -->
 <section class="page">
-  <div class="top"><b>ion<span>_</span>inf</b><span>ЕГЭ · задание №3 · конспект</span><span>7 / 7</span></div>
+  <div class="top"><span>ЕГЭ · задание №3 · конспект</span><span>7 / 7</span></div>
   <div class="row" style="gap:70px">
     <div class="col" style="flex:1.3">
       <div class="eb">На экзамене</div>
@@ -233,7 +233,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
       </div>
     </div>
   </div>
-  <div class="foot"><span>Удачи на ЕГЭ!</span><span>ion_inf · задание №3</span></div>
+  <div class="foot"><span>Удачи на ЕГЭ!</span><span>Задание №3</span></div>
 </section>
 
 <script>

@@ -1,7 +1,5 @@
 // Intrinsic asset sizes reserve the image space before its first download.
 export const imageSizes = {
-  "imported/assets/programs-service.png": [1676, 1224],
-  "imported/assets/schedule-service.png": [1518, 1222],
   "imported/assets/curriculum-map.png": [1643, 855],
   "imported/assets/curriculum-generations.png": [968, 1038],
 
