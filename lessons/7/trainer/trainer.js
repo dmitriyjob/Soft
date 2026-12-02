@@ -42,6 +42,7 @@ function nextPair() {
     const mode = document.querySelector('[name="mode"]:checked').value;
     for (let from = 0; from < units.length; from++) {
       for (let to = 0; to < units.length; to++) {
+        if (mode === 'bits' && (units[from].bits <= 8 || units[to].bits !== 1)) continue;
         if (from === to || (mode === 'up' && from > to) || (mode === 'down' && from < to)) continue;
         pairs.push([from, to]);
       }
