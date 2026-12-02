@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F7">
+  <title>Перевод единиц информации · Тренажёр задания 7</title>
+  <link rel="stylesheet" href="../part-2/styles.css">
+  <link rel="stylesheet" href="trainer.css">
+  <script defer src="trainer.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back-link" href="../">← К заданию № 7</a>
+    <header class="intro">
+      <p class="eyebrow">Часть 4 · Тренажёр</p>
+      <h1>Перевод <em>единиц информации</em></h1>
+    </header>
+    <fieldset class="directions">
+      <legend>Направление перевода</legend>
+      <label><input type="radio" name="mode" value="mixed" checked><span>Вперемешку</span></label>
+      <label><input type="radio" name="mode" value="up"><span>В более крупные</span></label>
+      <label><input type="radio" name="mode" value="down"><span>В более мелкие</span></label>
+    </fieldset>
+    <div class="practice-grid">
+      <section class="card problem" aria-labelledby="question">
+        <p class="eyebrow">Условие</p>
+        <h2 id="question" aria-live="polite"></h2>
+        <form id="exercise" novalidate>
+          <label for="answer">Твой ответ</label>
+          <div class="entry"><input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Число" aria-describedby="feedback"><span id="unit"></span></div>
+          <div class="actions">
+            <button type="submit" class="btn pri">Проверить</button>
+            <button id="generate" type="button" class="btn">Новое условие</button>
+          </div>
+        </form>
+        <p id="feedback" role="status"></p>
+        <details id="solution">
+          <summary>Показать решение</summary>
+          <ol id="steps"></ol>
+        </details>
+      </section>
+      <aside class="card guide">
+        <h2>Соотношения единиц</h2>
+        <ul><li>1 байт <b>=</b> 8 бит</li><li>1 Кбайт <b>=</b> 1 024 байт</li><li>1 Мбайт <b>=</b> 1 024 Кбайт</li></ul>
+        <p>При переводе в более крупные единицы дели, в более мелкие — умножай.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
