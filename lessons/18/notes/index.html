@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Конспект · Задание №18 · ion_inf</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../hub.css"><link rel="stylesheet" href="../cheatsheet.css"><link rel="stylesheet" href="notes.css"></head><body>
+<header class="hub-header"><div class="page-width"><a class="brand" href="../">ion_inf</a><a class="back" href="../">К уроку №18</a></div></header>
+<main class="page-width"><div class="notes-heading"><p class="eyebrow">Задание №18</p><h1>Конспект</h1><nav aria-label="Части конспекта"><a href="#part-1">Формулы</a><a href="#part-2">Стены и финиши</a></nav></div><section id="part-1" class="note-section"><div class="cheat-sheet cs-one">
+  <div class="eyebrow">Шпаргалка · часть 1</div>
+  <h2 class="cs-title">Как посчитать <em>одну клетку</em></h2>
+  <p class="cs-direction">Робот идёт <b>вправо и вверх</b> — значит, приходит <b>слева или снизу</b>.</p>
+  <div class="cs-main">
+    <div class="cs-example">
+      <div class="cs-tables">
+        <div class="cs-table-block"><h3>Монеты из условия</h3>
+          <table class="cs-cell-table" aria-label="Фрагмент таблицы монет: A9 — 22, B9 — 71, A10 — 4, B10 — 25">
+            <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+            <tbody><tr><th>9</th><td>22</td><td class="cs-coin">71</td></tr><tr><th>10</th><td>4</td><td>25</td></tr></tbody>
+          </table>
+        </div>
+        <div class="cs-table-block"><h3>Суммы до клеток</h3>
+          <table class="cs-cell-table" aria-label="Фрагмент таблицы сумм: слева A24 — 26, снизу B25 — 29; считаем B24">
+            <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+            <tbody><tr><th>24</th><td class="cs-neighbour">26 <span aria-hidden="true">→</span></td><td class="cs-target">100</td></tr><tr><th>25</th><td>4</td><td class="cs-neighbour"><span aria-hidden="true">↑</span> 29</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cs-calculation"><h3>Считаем B24</h3><p class="cs-numbers">МАКС(<span class="cs-blue">26; 29</span>) + <span class="cs-rust">71</span> = <b>100</b></p>
+        <p class="cs-formula">=МАКС(<span class="cs-blue">A24;B25</span>)+<span class="cs-rust">B9</span></p>
+      </div>
+    </div>
+    <ol class="cs-rules">
+      <li><span class="cs-order">01</span><div><h3>Старт</h3><p>Берём монету стартовой клетки.</p></div></li>
+      <li><span class="cs-order">02</span><div><h3>Один доступный сосед</h3><p>Его сумма + монета этой клетки.</p></div></li>
+      <li><span class="cs-order">03</span><div><h3>Два доступных соседа</h3><p>Большая из двух сумм + монета этой клетки.</p></div></li>
+    </ol>
+  </div>
+  <div class="cs-bottom"><span><b>Минимум:</b> МАКС → МИН</span><span><b>Ответ:</b> сумма в клетке финиша</span></div>
+</div>
+</section><section id="part-2" class="note-section"><div class="cheat-sheet cs-two">
+  <div class="eyebrow">Шпаргалка · часть 2</div>
+  <h2 class="cs-title">Стены меняют <em>доступных соседей</em></h2>
+  <p class="cs-direction">Для ходов <b>вправо и вниз</b> берём суммы <b>слева и сверху</b>.</p>
+  <div class="cs-wall-cases">
+    <div class="cs-wall-case"><h3>Оба пути открыты</h3>
+      <svg class="cs-wall-diagram" viewBox="0 0 300 160" role="img" aria-label="В клетку можно прийти слева и сверху">
+        <rect class="cs-svg-neighbour" x="163" y="6" width="72" height="50" rx="10"/><text x="199" y="38">сверху</text>
+        <rect class="cs-svg-neighbour" x="18" y="95" width="90" height="50" rx="10"/><text x="63" y="127">слева</text>
+        <path class="cs-svg-arrow" d="M199 63v24m-7-8 7 8 7-8M116 120h37m-8-7 8 7-8 7"/>
+        <rect class="cs-svg-current" x="163" y="95" width="72" height="50" rx="10"/><text x="199" y="128">?</text>
+      </svg>
+      <p><b>МАКС или МИН</b> двух сумм<br>+ монета.</p>
+    </div>
+    <div class="cs-wall-case"><h3>Слева стена</h3>
+      <svg class="cs-wall-diagram" viewBox="0 0 300 160" role="img" aria-label="Стена закрывает путь слева, берём сумму только сверху">
+        <rect class="cs-svg-neighbour" x="163" y="6" width="72" height="50" rx="10"/><text x="199" y="38">сверху</text>
+        <rect class="cs-svg-muted" x="18" y="95" width="90" height="50" rx="10"/><text class="cs-svg-muted-text" x="63" y="127">слева</text>
+        <path class="cs-svg-arrow" d="M199 63v24m-7-8 7 8 7-8"/>
+        <path class="cs-svg-wall" d="M148 89v62"/>
+        <rect class="cs-svg-current" x="163" y="95" width="72" height="50" rx="10"/><text x="199" y="128">?</text>
+      </svg>
+      <p>Только <b>сумма сверху</b><br>+ монета.</p>
+    </div>
+    <div class="cs-wall-case cs-unreachable"><h3>Нет пути от старта</h3>
+      <div class="cs-delete" aria-hidden="true"><span></span><span></span></div>
+      <p><b>Удалить значение.</b><br>Не закрашивать и не ставить 0.</p>
+    </div>
+  </div>
+  <div class="cs-finishes">
+    <div><h3>Если финишей несколько</h3><p>Сравниваем все достижимые финиши.</p></div>
+    <div class="cs-finish-result"><span>Максимумы: 2551 и 2363</span><b>МАКС → 2551</b></div>
+    <div class="cs-finish-result"><span>Минимумы: 1191 и 1359</span><b>МИН → 1191</b></div>
+  </div>
+  <p class="cs-end-rule"><b>Угловая клетка:</b> оба разрешённых хода закрыты. Порядок ответов — как в условии.</p>
+</div>
+</section></main><footer class="hub-footer">Задание №18 · ion_inf</footer></body></html>

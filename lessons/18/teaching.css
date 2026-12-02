@@ -1,0 +1,48 @@
+/* Lesson18: the conclusion follows the worked graph. */
+.graph-recap .gside{gap:20px;justify-content:flex-start;padding-top:8px}
+.graph-question{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.graph-question span{display:block;font-size:17px;color:var(--muted);margin-bottom:8px}
+.graph-question p{font-size:27px;line-height:1.25;letter-spacing:-.025em}
+.graph-question.local b{color:var(--accent)}
+.graph-reuse{font-size:23px;line-height:1.45;display:grid;gap:12px}
+.graph-reuse strong{color:var(--accent)}
+.graph-conclusion{font-size:23px;line-height:1.4;border-left:3px solid var(--accent);padding-left:18px;margin-top:4px}
+.graph-conclusion b{color:var(--accent)}
+
+/* Paid stairs: prices on the stairs, saved totals in a separate row. */
+.stair-rules{font-size:24px;line-height:1.4;color:var(--muted)}
+.stairs-layout{display:grid;grid-template-columns:990px 1fr;gap:32px;margin-top:8px}
+.stair-svg{display:block;width:990px;height:530px;overflow:visible}
+.stair-ground{fill:none;stroke:var(--line);stroke-width:2}
+.stair-step rect{fill:var(--white);stroke:var(--line);stroke-width:2}
+.stair-step.candidate rect{fill:var(--t-bg);stroke:var(--t)}
+.stair-step.selected rect{fill:var(--peach2);stroke:var(--accent);stroke-width:3}
+.stair-step.current rect{fill:var(--peach);stroke:var(--accent);stroke-width:4}
+.stair-price{font:650 32px var(--sans);text-anchor:middle;fill:var(--ink)}
+.stair-number{font:600 23px var(--sans);text-anchor:middle;fill:var(--muted)}
+.stair-start{font:650 26px var(--sans);text-anchor:middle;fill:var(--ink)}
+.stair-arrow{fill:none;stroke:var(--t);stroke-width:4;stroke-linecap:round}
+.stair-arrow.win{stroke:var(--accent);stroke-width:6}
+.stair-ledger{margin-top:12px}
+.stair-ledger h2{font-size:22px;font-weight:550;margin-bottom:14px;letter-spacing:-.02em}
+.stair-sums{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.stair-sum{border-top:2px solid var(--line);padding:10px 8px;background:var(--white);text-align:center;border-radius:0 0 10px 10px}
+.stair-sum span{display:block;font-size:18px;color:var(--muted);margin-bottom:5px}
+.stair-sum b{display:block;font-size:29px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stair-sum.candidate{border-color:var(--t);background:var(--t-bg)}
+.stair-sum.current,.stair-sum.selected{border-color:var(--accent);background:var(--peach2)}
+.stair-side{padding-top:64px;min-width:0}
+.stair-side h2{font-size:28px;margin-bottom:20px;line-height:1.2}
+.stair-side>p{font-size:26px;line-height:1.45}
+.stair-intro{border-top:1px solid var(--line);margin-top:28px;padding-top:24px;font-size:23px;line-height:1.5;color:var(--muted)}
+.stair-intro b{color:var(--ink)}
+.stair-option{background:var(--white);border:2px solid var(--line2);border-radius:14px;padding:18px;margin-bottom:16px}
+.stair-option>span{display:block;font-size:20px;color:var(--muted);margin-bottom:12px}
+.stair-option>div{display:flex;justify-content:space-between;gap:12px;font-size:29px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stair-option strong{font-weight:650}
+.stair-option.best{border-color:var(--accent);background:var(--peach2);color:var(--accent-d)}
+.stair-option.other{color:var(--muted)}
+.stair-result{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.stair-result b,.stair-final-sum b{color:var(--accent);font-size:34px}
+.stair-route{font-weight:650;line-height:1.7!important}
+.stair-final-sum{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}

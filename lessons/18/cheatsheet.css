@@ -1,0 +1,36 @@
+/* Lesson 18: a worked cell and three wall cases, using the original lesson palette. */
+.cheat-sheet{--cs-surface:#fff;--cs-line:#d5d5d9;--cs-ink:#1d1d1f;--cs-muted:#65656b;--cs-blue:#1f4fc9;--cs-blue-bg:#e8eefc;--cs-rust:#a84719;--cs-rust-bg:#ffebdd;color:var(--cs-ink)}
+.cheat-sheet .cs-title{font-size:58px;line-height:1.08;margin:0 0 20px;letter-spacing:-.05em}
+.cheat-sheet .cs-direction{font-size:25px;line-height:1.4;color:var(--cs-muted);margin:0 0 35px}
+.cheat-sheet .cs-direction b{color:var(--cs-ink);font-weight:650}
+.cs-main{display:grid;grid-template-columns:1.15fr 1fr;gap:52px;align-items:start}
+.cs-tables{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cheat-sheet h2{font-size:25px;line-height:1.2;letter-spacing:-.025em;margin:0 0 16px;font-weight:650}
+.cs-cell-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+.cs-cell-table thead th{height:28px;font-size:18px;color:var(--cs-muted);font-weight:500}
+.cs-cell-table th:first-child{width:40px}.cs-cell-table tbody th{font-size:18px;color:var(--cs-muted);font-weight:500;padding-right:8px}
+.cs-cell-table td{height:75px;border:1px solid var(--cs-line);border-right:0;font-size:34px;text-align:center;background:var(--cs-surface);font-weight:600;position:relative}
+.cs-cell-table tr td:last-child{border-right:1px solid var(--cs-line)}.cs-cell-table tbody tr+tr td{border-top:0}
+.cs-cell-table td.cs-coin{background:var(--cs-rust-bg);color:var(--cs-rust);box-shadow:inset 0 0 0 2px var(--cs-rust)}
+.cs-cell-table td.cs-neighbour{background:var(--cs-blue-bg);color:var(--cs-blue)}.cs-cell-table .cs-neighbour span{font-size:22px}
+.cs-cell-table td.cs-target{box-shadow:inset 0 0 0 3px var(--cs-rust);font-weight:750}
+.cs-calculation{margin:34px 0 0;padding:24px 28px;background:var(--cs-surface);border:1px solid var(--cs-line);border-radius:16px}
+.cs-calculation h2{font-size:23px;margin-bottom:12px}
+.cs-numbers{font-size:32px;font-weight:650;line-height:1.35;margin:0 0 14px;letter-spacing:-.02em}
+.cs-formula{font-family:var(--mono,ui-monospace,monospace);font-size:26px;margin:0;line-height:1.4;overflow-wrap:anywhere}
+.cs-blue{color:var(--cs-blue)}.cs-rust{color:var(--cs-rust)}
+.cs-rules{margin:0;padding:0;list-style:none}.cs-rules li{display:flex;gap:20px;padding:23px 0;border-top:1px solid var(--cs-line)}.cs-rules li:first-child{padding-top:0;border-top:0}
+.cs-rules .cs-order{font-size:20px;line-height:30px;color:var(--cs-rust);font-weight:650}.cs-rules h2{margin:0 0 10px}.cs-rules p{font-size:25px;line-height:1.4;margin:0;color:var(--cs-muted)}
+.cs-bottom{margin-top:35px;padding-top:25px;border-top:1px solid var(--cs-line);display:flex;justify-content:space-between;gap:30px;font-size:25px;line-height:1.3}
+.cs-bottom b{font-weight:650}
+.cs-wall-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
+.cs-wall-case{padding:24px 26px;border:1px solid var(--cs-line);border-radius:16px;background:var(--cs-surface)}
+.cs-wall-case h2{font-size:27px;margin-bottom:12px}.cs-wall-case p{font-size:24px;line-height:1.4;margin:14px 0 0;color:var(--cs-muted)}.cs-wall-case p b{color:var(--cs-ink);font-weight:650}
+.cs-wall-diagram{display:block;width:100%;height:160px;overflow:visible}.cs-wall-diagram text{font:600 17px var(--sans,Arial,sans-serif);text-anchor:middle;fill:var(--cs-blue)}
+.cs-svg-neighbour{fill:var(--cs-blue-bg);stroke:var(--cs-blue);stroke-width:1.5}.cs-svg-current{fill:var(--cs-rust-bg);stroke:var(--cs-rust);stroke-width:2}.cs-svg-current+text{fill:var(--cs-rust);font-size:28px;font-weight:750}
+.cs-svg-muted{fill:#f1f1f3;stroke:#ccc;stroke-width:1.5}.cs-wall-diagram .cs-svg-muted-text{fill:#777}
+.cs-svg-arrow{fill:none;stroke:var(--cs-blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.cs-svg-wall{stroke:var(--cs-rust);stroke-width:8;stroke-linecap:round}
+.cs-delete{height:160px;display:grid;place-items:center;position:relative}.cs-delete:before{content:"";width:94px;height:94px;background:#fff1f0;border:2px solid #b74236;border-radius:14px}.cs-delete span{position:absolute;width:48px;height:4px;background:#b74236;transform:rotate(45deg);border-radius:3px}.cs-delete span+span{transform:rotate(-45deg)}
+.cs-finishes{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:30px;margin-top:35px;padding-top:28px;border-top:1px solid var(--cs-line)}
+.cs-finishes h2{font-size:26px;margin-bottom:10px}.cs-finishes p{font-size:22px;color:var(--cs-muted);line-height:1.4;margin:0}.cs-finish-result span{font-size:21px;color:var(--cs-muted);display:block;margin-bottom:14px}.cs-finish-result b{font-size:32px;font-weight:700;color:var(--cs-rust)}
+.cs-end-rule{font-size:23px;line-height:1.4;margin-top:28px;color:var(--cs-muted)}

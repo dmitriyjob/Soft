@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ион · Задание 18.1 — динамическое программирование</title>
+<meta name="description" content="Интерактивный урок: задание 18 ЕГЭ по информатике, часть 1. Динамическое программирование, робот на поле, формулы LibreOffice, стены.">
+<meta name="theme-color" content="#101316">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dp.css">
+<link rel="stylesheet" href="../cheatsheet.css">
+<link rel="stylesheet" href="../teaching.css">
+<link rel="stylesheet" href="../viewer.css">
+</head>
+<body data-home="../">
+
+<div id="app">
+
+
+    <main id="deck">
+
+  <!-- ============ 01 · ИДЕЯ ДП ============ -->
+  <section class="slide title-slide" data-sec="1" data-id="title" data-title="Что будет сегодня?" data-w="hero">
+    <div class="row" style="align-items:center;height:100%;gap:70px">
+      <div class="col" style="flex:1.15">
+        <div class="tbadge"><b>№18</b><span>ЕГЭ по информатике · часть 1</span></div>
+        <h1 style="font-size:80px">Динамическое<br><em>программирование</em></h1>
+        <div class="tplan stagger">
+          <span><i>01</i>Идея ДП</span><span><i>02</i>Робот и монеты</span><span><i>03</i>Считаем по клеткам</span><span><i>04</i>LibreOffice</span><span><i>05</i>Стены</span>
+        </div>
+        <div class="kbhint"><span><kbd>→</kbd>листать</span><span><kbd>N</kbd>пояснения</span><span><kbd>?</kbd>все клавиши</span></div>
+      </div>
+      <div class="col" style="flex:none">
+        <div class="hero"><div id="hero"></div><div class="hero-sum">собрал<b id="heroSum">0</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-id="dp" data-title="Не считаем заново" data-steps="3" data-w="dpidea">
+    <div class="eyebrow">Сначала — простой пример</div>
+    <h1 id="diHead">Сколько <em>будет</em>?</h1>
+    <div class="di-row" id="diRow"></div>
+    <div class="di-cap" id="diCap"></div>
+    <div class="asks"><div class="ask"><button><i>?</i>Зачем запоминать ответ?</button><div class="ans">Чтобы после добавления единицы не пересчитывать все предыдущие: <b>8 + 1 = 9</b>.</div></div></div>
+  </section>
+
+  <section class="slide" data-sec="1" data-id="stairs" data-title="Платная лестница" data-steps="13" data-w="stairs">
+    <div class="eyebrow">Платная лестница</div>
+    <h1 id="stairHead">Как подняться <em>дешевле</em>?</h1>
+    <p class="stair-rules">Шагаем на 1 или 2 ступеньки. Платим за каждую, на которую встали.</p>
+    <div class="stairs-layout">
+      <div class="stair-board">
+        <svg id="stairSvg" class="stair-svg" viewBox="0 0 990 530" role="img" aria-label="Шесть ступенек. Цены по порядку: 5, 2, 1, 7, 3 и 4 рубля. Старт перед лестницей — 0 рублей."></svg>
+        <div class="stair-ledger"><h2>Минимальная сумма до каждой ступеньки</h2><div id="stairSums" class="stair-sums"></div></div>
+      </div>
+      <div id="stairSide" class="stair-side" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-id="graph" data-title="Кратчайший путь А → Л" data-steps="21" data-w="graph">
+    <div class="eyebrow" id="grEye">Пример</div>
+    <h1 id="grHead">Как быстрее добраться из <em>А</em> в <em>Л</em>?</h1>
+    <div class="gr">
+      <svg class="gr-svg" id="grSvg" viewBox="320 150 1000 640"></svg>
+      <div class="gside" id="grSide"></div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1" data-id="brute" data-title="Перебор против ДП" data-steps="4" data-w="brute">
+    <div class="eyebrow">Почему не перебором</div>
+    <h1 id="bfHead">Перебор против <em>ДП</em></h1>
+    <div class="bf">
+      <div class="bf-c">
+        <div class="bf-h"><b>Перебор</b><span>проходим каждый путь целиком</span></div>
+        <div id="bfBa"></div>
+        <div class="bf-n"><div><small>путей</small><b id="bfP">0</b></div><div><small>сложений</small><b id="bfS">0</b></div><div><small>лучшая сумма</small><b id="bfM">—</b></div></div>
+      </div>
+      <div class="bf-c dp">
+        <div class="bf-h"><b>ДП</b><span>считаем каждую клетку один раз</span></div>
+        <div id="bfBb"></div>
+        <div class="bf-n"><div><small>клеток</small><b id="bfC">0</b></div><div><small>в финише</small><b id="bfF">—</b></div></div>
+      </div>
+      <div class="bf-r">
+        <div class="fcard" id="bfNote"></div>
+        <table class="bft" data-s="3">
+          <tr><th>поле</th><th>путей перебором</th><th>клеток в ДП</th></tr>
+          <tr><td>4 × 4</td><td class="r"><b data-to="20">20</b></td><td class="g">16</td></tr>
+          <tr class="ours"><td>10 × 10<small>наша задача</small></td><td class="r"><b data-to="48620">48 620</b></td><td class="g">100</td></tr>
+          <tr><td>16 × 16</td><td class="r"><b data-to="155117520">155 117 520</b></td><td class="g">256</td></tr>
+          <tr><td>20 × 20</td><td class="r"><b data-to="35345263800">35 345 263 800</b></td><td class="g">400</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="bvx" data-s="4">Миллион путей в секунду — и поле 20 × 20 перебирается <b>почти 10 часов</b>. ДП считает 400 клеток — мгновенно.</div>
+    <div class="asks"><div class="ask"><button><i>?</i>Откуда такие числа?</button><div class="ans">Путь робота по полю N × N — это N − 1 шагов вправо и N − 1 вверх в любом порядке. Способов расставить их — число сочетаний: для 4 × 4 это <b>20</b>, для 10 × 10 — <b>48 620</b>.</div></div></div>
+  </section>
+
+  <!-- ============ 02 · ЗАДАНИЕ ============ -->
+  <section class="slide" data-sec="2" data-id="kim1" data-title="Задание как на ЕГЭ" data-steps="3" data-w="kim">
+    <div class="kimv"><div class="kimp">
+      <div class="kim-hd"><span>ЕГЭ · ИНФОРМАТИКА, 11 класс</span><span>Задача № 1 (2348)</span></div>
+      <div class="kim-task"><div class="kim-n">18</div><div class="kim-body">
+        <div class="kz kz-a"><p>Квадрат разлинован на N×N клеток (1 &lt; N &lt; 17). Исполнитель Робот может перемещаться по клеткам, выполняя за одно перемещение одну из двух команд: <span class="kmark">вправо или вверх</span>. По команде вправо Робот перемещается в соседнюю правую клетку, по команде вверх – в соседнюю верхнюю. При попытке выхода за границу квадрата Робот разрушается.</p></div>
+        <div class="kz kz-b"><p>Перед каждым запуском Робота в каждой клетке квадрата лежит <span class="kmark">монета достоинством от 1 до 100</span>. Посетив клетку, Робот забирает монету с собой; это также относится <span class="kmark">к начальной и конечной клетке</span> маршрута Робота.</p></div>
+        <div class="kz kz-c"><p>Исходные данные записаны в файле <span class="kim-file">18-0.xls</span> в виде электронной таблицы размером N×N, каждая ячейка которой соответствует клетке квадрата. Определите <span class="kmark">максимальную и минимальную</span> денежную сумму, которую может собрать Робот, пройдя <span class="kmark">из левой НИЖНЕЙ клетки в правую ВЕРХНЮЮ</span>. В ответе укажите два числа – <span class="kmark">сначала максимальную сумму, затем минимальную</span>.</p></div>
+        <p class="kans">Ответ: <i></i></p>
+      </div></div>
+    </div></div>
+    <div class="asks"><div class="ask"><button><i>?</i>Много текста — что читать?</button><div class="ans"><b>Всё.</b> Особенно — откуда и куда идёт робот и в каком порядке записать ответ. Тридцать секунд на чтение стоят одного балла.</div></div></div>
+  </section>
+
+  <section class="slide" data-sec="2" data-id="field" data-title="Поле робота" data-steps="6" data-w="field">
+    <div class="eyebrow">Задача 2348 · таблица 10 × 10</div>
+    <h1 id="fldHead">Поле <em>робота</em></h1>
+    <div class="fld">
+      <div id="fldB"></div>
+      <div class="fld-side" id="fldSide"></div>
+    </div>
+    <div class="defcard" data-s="6">Для <b>каждой клетки</b> запишем, сколько максимум можно собрать, придя в неё. Ответ окажется в финише.</div>
+  </section>
+
+  <!-- ============ 03 · ПО КЛЕТКАМ ============ -->
+  <section class="slide" data-sec="3" data-id="edge" data-title="Первая строка и столбец" data-steps="9" data-w="edge">
+    <div class="eyebrow">Верхняя таблица — монеты, нижняя — суммы</div>
+    <h1 id="edHead">Начинаем с <em>края</em></h1>
+    <div class="twin">
+      <div class="twin-c"><div class="lbl">монеты · строки 1–10</div><div id="edA"></div></div>
+      <div class="twin-c"><div class="lbl">максимальные суммы · строки 16–25</div><div id="edB"></div></div>
+    </div>
+    <div class="fside" id="edSide"></div>
+  </section>
+
+  <section class="slide" data-sec="3" data-id="center" data-title="Центр: максимум из двух" data-steps="8" data-w="center">
+    <div class="eyebrow">Откуда можно прийти в клетку</div>
+    <h1 id="ceHead">Центр: <em>максимум из двух</em></h1>
+    <div class="twin">
+      <div class="twin-c"><div class="lbl">монеты</div><div id="ceA"></div></div>
+      <div class="twin-c"><div class="lbl">максимальные суммы</div><div id="ceB"></div></div>
+    </div>
+    <div class="fside" id="ceSide"></div>
+  </section>
+
+  <section class="slide" data-sec="3" data-id="walk" data-title="Робот собирает монеты" data-steps="2" data-w="walk">
+    <div class="eyebrow">Восстанавливаем маршрут</div>
+    <h1 id="wkHead">Каким путём шёл <em>робот</em>?</h1>
+    <div class="fld">
+      <div id="wkB"></div>
+      <div class="fld-side">
+        <div class="wsum" id="wkSumBox"><small id="wkLbl">собрал</small><b id="wkSum">0</b></div>
+        <div class="wtrail" id="wkTrail"></div>
+        <div class="walkctl"><button class="btn" data-run="max">▶ Максимум</button><button class="btn" data-run="min">▶ Минимум</button></div>
+        <p class="small">Путь восстанавливаем с конца: из каждой клетки идём в ту соседнюю, откуда взяли максимум.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · LIBREOFFICE ============ -->
+  <section class="slide" data-sec="4" data-id="loprep" data-title="Подготовка таблицы" data-steps="3" data-w="loprep">
+    <div class="row" style="gap:34px;align-items:flex-start;height:100%">
+      <div id="lpS"></div>
+      <div class="col" style="display:flex;flex-direction:column;gap:14px">
+        <div class="eyebrow" style="margin:0">LibreOffice Calc</div>
+        <h1 style="font-size:52px;margin:0">Подготовка</h1>
+        <ul class="check">
+          <li data-s="1"><i>1</i><span>Выделяем таблицу → «Обрамление» → внешняя рамка.</span></li>
+          <li data-s="2"><i>2</i><span>Кисточка «Клонировать формат» → клик ниже: появилась пустая рамка для сумм.</span></li>
+          <li data-s="3"><i>3</i><span>Откуда идём — серым, куда — зелёным. Чтобы держать в голове.</span></li>
+        </ul>
+        <div class="fcard" data-s="3">Внимательно: робот может идти из <b>любого угла в любой</b>. Перепутал направление — 0 баллов.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="4" data-id="loform" data-title="Формулы и растягивание" data-steps="6" data-w="loform">
+    <div class="row" style="gap:34px;align-items:flex-start;height:100%">
+      <div id="lfS"></div>
+      <div class="col" style="display:flex;flex-direction:column;gap:14px">
+        <div class="eyebrow" style="margin:0" id="lfEye">Формулы</div>
+        <h1 style="font-size:48px;margin:0" id="lfHead">Три формулы</h1>
+        <div id="lfSide"></div>
+        <p class="small" data-s="1">Наведи на любую сумму — увидишь её формулу и ячейки, на которые она ссылается.</p>
+      </div>
+    </div>
+    <div class="asks"><div class="ask"><button><i>?</i>Почему нельзя вручную?</button><div class="ans">На ЕГЭ таблица бывает 20 × 20 и больше — 400 клеток. Формула пишется один раз и растягивается за секунду.</div></div></div>
+  </section>
+
+  <section class="slide" data-sec="4" data-id="mistake" data-title="Частая ошибка" data-steps="2" data-w="mistake">
+    <div class="eyebrow">Самая частая ошибка</div>
+    <h1>Обе ссылки — из <em>одной</em> таблицы</h1>
+    <div class="mis">
+      <div class="mis-c bad" data-s="1"><div class="mcol" id="misBad"></div><div><h3>Неправильно</h3><span class="mono">=A10+A9</span><p>Обе ячейки — из верхней таблицы. Растянули вверх: 26, 33, 111, 135, <b>134</b>, <b>109</b>, <b>73</b>… Значения падают — так быть не может.</p></div></div>
+      <div class="mis-c good" data-s="2"><div class="mcol" id="misGood"></div><div><h3>Правильно</h3><span class="mono">=A25+A9</span><p>Одна ссылка из нижней таблицы (сумма снизу), одна из верхней (монета). Значения <b>строго растут</b> — мы только собираем монеты.</p></div></div>
+    </div>
+    <div class="defcard" data-s="2">Проверка за секунду: растянул — посмотри, <b>растут ли числа</b>. Не растут — ищи ошибку в ссылках.</div>
+  </section>
+
+  <section class="slide" data-sec="4" data-id="replace" data-title="МАКС → МИН" data-steps="3" data-w="replace">
+    <div class="row" style="gap:34px;align-items:flex-start;height:100%">
+      <div style="position:relative"><div id="rpS"></div>
+        <div class="repl" id="rpDlg" style="right:-24px;top:110px">
+          <h4>Найти и заменить <span><kbd>Ctrl</kbd> <kbd>H</kbd></span></h4>
+          <label>Найти</label><div class="in f" id="rpF"></div>
+          <label>Заменить</label><div class="in" id="rpR"></div>
+          <div class="rb"><span>Заменить</span><span class="go" id="rpGo">Заменить все</span></div>
+          <div class="done" id="rpDone">Заменено: 81</div>
+        </div>
+      </div>
+      <div class="col" style="display:flex;flex-direction:column;gap:16px">
+        <div class="eyebrow" style="margin:0">Второй ответ</div>
+        <h1 style="font-size:48px;margin:0" id="rpHead">А теперь <em>минимум</em></h1>
+        <p class="lead" style="font-size:20px">Единственное, что меняется, — МАКС на МИН. Вручную — для лохов: <kbd>Ctrl</kbd> + <kbd>H</kbd> (на Mac — бинокль на панели).</p>
+        <div class="ansbig" data-s="3"><div><small>максимум</small><b>1133</b></div><div class="mn"><small>минимум</small><b>522</b></div><div class="res"><small>в бланк</small><b>1133 522</b></div></div>
+        <div class="warn0" data-s="3">Нужны <b>оба</b> числа и <b>в порядке из условия</b>. «Сначала минимальную» — значит 522 1133. Перепутал — 0 баллов, даже если всё посчитал.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · СТЕНЫ ============ -->
+  <section class="slide" data-sec="5" data-id="kim2" data-title="Задача со стенами" data-steps="2" data-w="kim">
+    <div class="kimv"><div class="kimp">
+      <div class="kim-hd"><span>ЕГЭ · ИНФОРМАТИКА, 11 класс</span><span>Модуль 2 · файл 18-87.xls</span></div>
+      <div class="kim-task"><div class="kim-n">18</div><div class="kim-body">
+        <div class="kz kz-a"><p>Квадрат разлинован на N×N клеток (1 &lt; N &lt; 17). Исполнитель Робот может перемещаться по клеткам, выполняя за одно перемещение одну из двух команд: <span class="kmark">вправо или вниз</span>. По команде вправо Робот перемещается в соседнюю правую клетку, по команде вниз – в соседнюю нижнюю. Квадрат ограничен внешними стенами. Между соседними клетками квадрата также могут быть <span class="kmark">внутренние стены</span>. <span class="kmark">Сквозь стену Робот пройти не может.</span></p><p>Перед каждым запуском Робота в каждой клетке квадрата лежит монета достоинством от 1 до 100. Посетив клетку, Робот забирает монету с собой; это также относится к начальной и конечной клеткам маршрута Робота.</p></div>
+        <div class="kz kz-b"><p>Определите максимальную и минимальную денежные суммы, которые может собрать Робот, пройдя <span class="kmark">из левой верхней клетки в правую нижнюю</span>. В ответе укажите два числа – сначала максимальную сумму, затем минимальную. Исходные данные представляют собой электронную таблицу размером N×N, каждая ячейка которой соответствует клетке квадрата. <span class="kmark">Внутренние и внешние стены обозначены утолщёнными линиями.</span></p></div>
+        <p class="kans">Ответ: <i></i></p>
+      </div></div>
+    </div></div>
+    <div class="asks"><div class="ask"><button><i>?</i>Сильно сложнее?</button><div class="ans">Совсем чуть-чуть — «капелюшечку». Те же три формулы, плюс подготовка: разметить стены и убрать красную зону.</div></div></div>
+  </section>
+
+  <section class="slide" data-sec="5" data-id="wprep" data-title="Разметка уголочком" data-steps="6" data-w="wprep">
+    <div class="row" style="gap:34px;align-items:flex-start;height:100%">
+      <div id="wpS"></div>
+      <div class="col" style="display:flex;flex-direction:column;gap:12px">
+        <div class="eyebrow" style="margin:0">Подготовка · 18-87.xls</div>
+        <h1 style="font-size:44px;margin:0" id="wpHead">Разметка <em>уголочком</em></h1>
+        <div class="mleg" id="wpLeg">
+          <div class="ml" data-k="1"><i class="st"></i><div><b>Старт и финиш</b><small>A1 → P16, ходим вправо и вниз</small></div></div>
+          <div class="ml" data-k="2"><i class="y"></i><div><b>Жёлтые — стена слева</b><small>значение только сверху</small></div></div>
+          <div class="ml" data-k="2"><i class="o"></i><div><b>Оранжевые — стена сверху</b><small>значение только слева</small></div></div>
+          <div class="ml" data-k="5"><i class="red"></i><div><b>Цвета пересеклись — мёртвая зона</b><small>робот туда не попадёт: удаляем</small></div></div>
+        </div>
+        <div class="fcard" id="wpNote"></div>
+      </div>
+    </div>
+    <div class="asks"><div class="ask"><button><i>?</i>Как выделять цвет?</button><div class="ans">Выделяй клетки мышкой и выбирай цвет фона. <b>Не тяни за уголок</b> — иначе вместо цвета растянутся числа 38, 39, 40…</div></div></div>
+  </section>
+
+  <section class="slide" data-sec="5" data-id="wfix" data-title="Формулы у стен" data-steps="4" data-w="wfix">
+    <div class="row" style="gap:34px;align-items:flex-start;height:100%">
+      <div id="wfS"></div>
+      <div class="col" style="display:flex;flex-direction:column;gap:14px">
+        <div class="eyebrow" style="margin:0">Фрагмент таблицы сумм</div>
+        <h1 style="font-size:46px;margin:0" id="wfHead">Из-за стены <em>не берём</em></h1>
+        <div class="fxline" id="wfLine"></div>
+        <div class="fcard" id="wfNote"></div>
+        <div class="kpi" data-s="4"><b id="wfAns">2343</b><span>в P33 вместо <s>2373</s></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="5" data-id="ans2" data-title="Ответ со стенами" data-steps="3" data-w="ans2">
+    <div class="row" style="gap:34px;align-items:flex-start;height:100%">
+      <div id="a2S"></div>
+      <div class="col" style="display:flex;flex-direction:column;gap:14px">
+        <div class="eyebrow" style="margin:0">18-87.xls · ответ</div>
+        <h1 style="font-size:48px;margin:0" id="a2Head">Робот обходит <em>стены</em></h1>
+        <div class="wsum" id="a2Box"><small id="a2Lbl">собрал</small><b id="a2Sum">0</b></div>
+        <div class="ansbig" data-s="2"><div><small>максимум</small><b>2343</b></div><div class="mn"><small>минимум</small><b>1140</b></div></div>
+        <div class="warn0" data-s="3">Забыл исправить формулы у стен — получишь <b>2373</b>: робот «прошёл сквозь стену». Ноль баллов.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="5" data-id="sandbox" data-title="Песочница стен" data-steps="0" data-w="sandbox">
+    <div class="eyebrow">Тренажёр · кликай между клетками</div>
+    <h1 style="font-size:50px;margin-bottom:0">Поставь стены сам</h1>
+    <div class="sbx">
+      <div class="sbx-b nowheel"></div>
+      <div class="sbx-s">
+        <div class="sbx-res"><div><small>максимум</small><b data-res="max">—</b></div><div class="mn"><small>минимум</small><b data-res="min">—</b></div></div>
+        <div class="sbx-row"><span class="lbl">путь на поле</span><div class="seg"><button data-mode="max" class="on">Максимум</button><button data-mode="min">Минимум</button></div><button class="btn pri" data-act="run" style="min-width:0">▶ Запустить робота</button></div>
+        <div class="sbx-row"><span class="lbl">поле</span><button class="btn" data-act="walls">Случайные стены</button><button class="btn" data-act="coins">Новые монеты</button><button class="btn" data-act="clear">Убрать стены</button><button class="btn on" data-act="sums">Суммы</button></div>
+        <div class="sbx-msg"></div>
+        <div class="mleg">
+          <div class="ml"><i class="y"></i><div><b>Стена слева</b><small>берём только сверху</small></div></div>
+          <div class="ml"><i class="o"></i><div><b>Стена сверху</b><small>берём только слева</small></div></div>
+          <div class="ml"><i class="red"></i><div><b>Красная зона</b><small>недостижима — удалить</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 · ПРОВЕРЬ СЕБЯ ============ -->
+  <section class="slide" data-sec="6" data-id="quiz" data-title="Проверь себя" data-steps="6" data-w="quiz" data-btn="Следующий вопрос">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div class="eyebrow" id="qzNum">Вопрос 1 из 6</div>
+      <div class="dots" id="qzDots"></div>
+    </div>
+    <div id="qzBox"></div>
+  </section>
+
+  <section class="slide" data-sec="6" data-id="cheat" data-title="Шпаргалка" data-steps="0">
+<div class="cheat-sheet cs-one">
+  <div class="eyebrow">Шпаргалка · часть 1</div>
+  <h1 class="cs-title">Как посчитать <em>одну клетку</em></h1>
+  <p class="cs-direction">Робот идёт <b>вправо и вверх</b> — значит, приходит <b>слева или снизу</b>.</p>
+  <div class="cs-main">
+    <div class="cs-example">
+      <div class="cs-tables">
+        <div class="cs-table-block"><h2>Монеты из условия</h2>
+          <table class="cs-cell-table" aria-label="Фрагмент таблицы монет: A9 — 22, B9 — 71, A10 — 4, B10 — 25">
+            <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+            <tbody><tr><th>9</th><td>22</td><td class="cs-coin">71</td></tr><tr><th>10</th><td>4</td><td>25</td></tr></tbody>
+          </table>
+        </div>
+        <div class="cs-table-block"><h2>Суммы до клеток</h2>
+          <table class="cs-cell-table" aria-label="Фрагмент таблицы сумм: слева A24 — 26, снизу B25 — 29; считаем B24">
+            <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+            <tbody><tr><th>24</th><td class="cs-neighbour">26 <span aria-hidden="true">→</span></td><td class="cs-target">100</td></tr><tr><th>25</th><td>4</td><td class="cs-neighbour"><span aria-hidden="true">↑</span> 29</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cs-calculation"><h2>Считаем B24</h2><p class="cs-numbers">МАКС(<span class="cs-blue">26; 29</span>) + <span class="cs-rust">71</span> = <b>100</b></p>
+        <p class="cs-formula">=МАКС(<span class="cs-blue">A24;B25</span>)+<span class="cs-rust">B9</span></p>
+      </div>
+    </div>
+    <ol class="cs-rules">
+      <li><span class="cs-order">01</span><div><h2>Старт</h2><p>Берём монету стартовой клетки.</p></div></li>
+      <li><span class="cs-order">02</span><div><h2>Один доступный сосед</h2><p>Его сумма + монета этой клетки.</p></div></li>
+      <li><span class="cs-order">03</span><div><h2>Два доступных соседа</h2><p>Большая из двух сумм + монета этой клетки.</p></div></li>
+    </ol>
+  </div>
+  <div class="cs-bottom"><span><b>Минимум:</b> МАКС → МИН</span><span><b>Ответ:</b> сумма в клетке финиша</span></div>
+</div>
+
+  </section>
+
+  <section class="slide" data-sec="6" data-id="algo" data-title="Алгоритм на экзамене" data-steps="6">
+    <div class="row" style="gap:80px;height:100%">
+      <div class="col" style="flex:1.25">
+        <div class="eyebrow">На экзамене</div>
+        <h1>Алгоритм решения</h1>
+        <ul class="check">
+          <li data-s="1"><i>1</i><span>Прочитай: откуда и куда идёт робот, какие два хода.</span></li>
+          <li data-s="2"><i>2</i><span>Рамка, копия формата ниже, старт серым, финиш зелёным.</span></li>
+          <li data-s="3"><i>3</i><span>Есть стены — разметь уголочком, красную зону удали.</span></li>
+          <li data-s="4"><i>4</i><span>Старт, первая строка, первый столбец, центр с МАКС — и растянуть.</span></li>
+          <li data-s="5"><i>5</i><span>У жёлтых и оранжевых клеток убери ссылку из-за стены.</span></li>
+          <li data-s="6"><i>6</i><span>Ответ в клетке финиша → <kbd>Ctrl</kbd>+<kbd>H</kbd> МАКС → МИН → порядок как в условии.</span></li>
+        </ul>
+      </div>
+      <div class="col" style="flex:.75;display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+        <div class="tbadge xl"><b>№18</b></div>
+        <h2 style="font-size:44px;margin-top:26px">Вопросы?</h2>
+        <p class="lead">Дальше — модуль 3: задания как на ЕГЭ.</p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <div class="pline"><i id="pBar"></i></div>
+
+  <div hidden><span id="fSec"></span><span id="fNext"></span><i id="fBar"></i></div>
+
+  <canvas id="ink" width="1600" height="900"></canvas>
+  <div id="spot"></div>
+  <div id="blank">Экран скрыт · нажми B</div>
+  <div class="toast" id="toast"></div>
+
+  <div class="ov" id="ovToc"><div class="panel"><button class="x" data-close>✕</button><h2 style="font-size:34px;margin-bottom:6px">План занятия</h2><div class="toc" id="tocList"></div></div></div>
+  <div class="ov" id="ovHelp"><div class="panel" style="width:1020px"><button class="x" data-close>✕</button><h2 style="font-size:34px;margin-bottom:18px">Управление</h2>
+    <div class="keys">
+      <div><kbd>→</kbd><kbd>Пробел</kbd> следующий шаг / экран</div>
+      <div><kbd>←</kbd> назад</div>
+      <div><kbd>N</kbd> пояснение к слайду</div>
+      <div><kbd>Q</kbd> вопрос на слайде</div>
+      <div><kbd>G</kbd> оглавление</div>
+      <div><kbd>F</kbd> полный экран</div>
+      <div><kbd>L</kbd> лазерная указка</div>
+      <div><kbd>D</kbd> рисовать поверх слайда</div>
+      <div><kbd>C</kbd> стереть рисунок</div>
+      <div><kbd>S</kbd> прожектор</div>
+      <div><kbd>B</kbd> скрыть экран</div>
+      <div><kbd>R</kbd> заново этот слайд</div>
+      <div><kbd>Home</kbd><kbd>End</kbd> в начало / в конец</div>
+      <div><kbd>Esc</kbd> закрыть окно / инструмент</div>
+    </div>
+
+  </div></div>
+</div>
+
+<aside class="top lesson-menu" id="lessonMenu" aria-label="Меню презентации" aria-hidden="true" inert>
+  <div class="menu-heading"><a class="home" id="homeLink" href="../">Задание №18</a><button id="menuClose" class="chrome-icon" aria-label="Закрыть меню"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <nav class="tabs" id="tabs" aria-label="Разделы урока"></nav>
+  <div class="menu-materials"><a href="../trainer.html">Практикум</a><a href="../notes/">Конспект</a><a href="../part-1/#1">Часть 1</a><a href="../part-2/#1">Часть 2</a></div>
+  <div class="menu-tools"><button id="bToc">Все слайды</button><button id="bHelp">Управление</button></div>
+</aside>
+<div id="viewerDock" class="viewer-dock" aria-label="Управление презентацией">
+  <div class="dock-left"><button id="hTop" class="dock-button" aria-controls="lessonMenu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><button id="bHideDock" class="chrome-icon dock-hide" aria-label="Скрыть панель" aria-controls="viewerDock" title="Скрыть панель"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div class="dock-navigation"><button id="bPrev" class="chrome-icon" aria-label="Предыдущий шаг"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><span id="fCnt">01 / 21</span><button id="bNext" class="dock-next">Дальше</button></div>
+  <div class="dock-right"><button id="nTab" class="dock-button" aria-controls="notes" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 5v14M12 9h4M12 13h4"/></svg><span>Пояснения</span></button><button id="bFull" class="chrome-icon" aria-label="Полный экран" aria-pressed="false" title="Полный экран (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+</div>
+<button id="dockRestore" class="dock-restore" aria-controls="viewerDock" aria-expanded="false" aria-label="Показать панель" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span>Панель</span></button>
+<aside class="notes" id="notes" aria-label="Пояснение к слайду" aria-hidden="true" inert>
+  <div class="nhd"><div><small id="nSec"></small><b id="nTitle"></b></div><button class="nx" id="nClose" aria-label="Закрыть пояснения"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="nbody" id="nBody"></div>
+  <div class="nft"><button id="nPrev" title="Назад">←</button><span id="nCnt"></span><button id="nNext" title="Дальше">→</button></div>
+</aside>
+
+<div id="laser"></div>
+<script src="notes.js"></script>
+<script src="dp-lib.js"></script>
+<script src="app.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
