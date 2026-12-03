@@ -301,34 +301,27 @@
     <div class="asks"><div class="ask"><button><i>?</i>Зачем тут Я, если её нет в слове?</button><div class="ans">Она есть в наборе букв — значит, ей тоже нужен код, иначе условие нарушено. Это главная ловушка задачи — смотри следующий слайд.</div></div></div>
   </section>
 
-  <section class="slide" data-sec="5" data-id="tree4" data-title="Дерево для ТАРАНТАС" data-steps="4" data-w="ctree" data-tree="t4">
+  <section class="slide" data-sec="5" data-id="tree4" data-title="Дерево для ТАРАНТАС" data-steps="7" data-w="ctree" data-tree="t4">
     <div class="eyebrow">№ 28925 · С = 00, Р = 010, Н = 11</div>
     <h1 class="th"></h1>
     <div class="tlay"><div class="tside"><div class="given"></div><div class="tnote"></div></div><div class="treebox ctb"></div></div>
     <div class="asks"><div class="ask"><button><i>?</i>Можно поменять местами данные коды?</button><div class="ans">Нет. Коды С, Р и Н даны в условии — их не трогаем. Подбираем только А, Т и Я.</div></div></div>
   </section>
 
-  <section class="slide" data-sec="5" data-id="cost" data-title="Длина слова" data-steps="6" data-w="cost">
-    <div class="cost-tree" data-tree="wordGiven">
-      <div class="eyebrow">№ 28925 · данные коды</div>
-      <h1 class="th"></h1>
-      <div class="tlay"><div class="tside"><div class="given"></div><div class="tnote"></div></div><div class="treebox ctb"></div></div>
-    </div>
-    <div class="cost-result" hidden>
-      <div class="eyebrow">№ 28925 · считаем знаки</div>
-      <h1>ТАРАНТАС — <em id="costH">сколько знаков?</em></h1>
-      <table class="mtab cost" id="costTab">
-        <tr><th>буква</th><th>код</th><th>длина</th><th>раз в слове</th><th>знаков</th></tr>
-        <tr><td><b>Т</b></td><td class="mono">0111</td><td>4</td><td data-s="5">× 2</td><td data-s="5"><b>8</b></td></tr>
-        <tr><td><b>А</b></td><td class="mono">10</td><td>2</td><td data-s="5">× 3</td><td data-s="5"><b>6</b></td></tr>
-        <tr><td><b>Р</b></td><td class="mono">010</td><td>3</td><td data-s="5">× 1</td><td data-s="5"><b>3</b></td></tr>
-        <tr><td><b>Н</b></td><td class="mono">11</td><td>2</td><td data-s="5">× 1</td><td data-s="5"><b>2</b></td></tr>
-        <tr><td><b>С</b></td><td class="mono">00</td><td>2</td><td data-s="5">× 1</td><td data-s="5"><b>2</b></td></tr>
-        <tr class="dimrow"><td><b>Я</b></td><td class="mono">0110</td><td>4</td><td data-s="5">× 0</td><td data-s="5"><b>0</b></td></tr>
-      </table>
-      <div class="cost-ans" data-s="6"><small>Ответ</small><b id="costN">21</b></div>
-      <div class="asks"><div class="ask"><button><i>?</i>А если раскрыть 10, а не 011?</button><div class="ans">А = 100, Т = 101, Я = 011: 3·3 + 3·2 + 3 + 2 + 2 = <b>22</b>. Длиннее: частой А выгоднее короткий код 10.</div></div></div>
-    </div>
+  <section class="slide" data-sec="5" data-id="cost" data-title="Длина слова" data-steps="2" data-w="cost">
+    <div class="eyebrow">№ 28925 · считаем знаки</div>
+    <h1>ТАРАНТАС — <em id="costH">сколько знаков?</em></h1>
+    <table class="mtab cost" id="costTab">
+      <tr><th>буква</th><th>код</th><th>длина</th><th>раз в слове</th><th>знаков</th></tr>
+      <tr><td><b>Т</b></td><td class="mono">0111</td><td>4</td><td data-s="1">× 2</td><td data-s="1"><b>8</b></td></tr>
+      <tr><td><b>А</b></td><td class="mono">10</td><td>2</td><td data-s="1">× 3</td><td data-s="1"><b>6</b></td></tr>
+      <tr><td><b>Р</b></td><td class="mono">010</td><td>3</td><td data-s="1">× 1</td><td data-s="1"><b>3</b></td></tr>
+      <tr><td><b>Н</b></td><td class="mono">11</td><td>2</td><td data-s="1">× 1</td><td data-s="1"><b>2</b></td></tr>
+      <tr><td><b>С</b></td><td class="mono">00</td><td>2</td><td data-s="1">× 1</td><td data-s="1"><b>2</b></td></tr>
+      <tr class="dimrow"><td><b>Я</b></td><td class="mono">0110</td><td>4</td><td data-s="1">× 0</td><td data-s="1"><b>0</b></td></tr>
+    </table>
+    <div class="cost-ans" data-s="2"><small>Ответ</small><b id="costN">21</b></div>
+    <div class="asks"><div class="ask"><button><i>?</i>А если раскрыть 10, а не 011?</button><div class="ans">А = 100, Т = 101, Я = 011: 3·3 + 3·2 + 3 + 2 + 2 = <b>22</b>. Длиннее: частой А выгоднее короткий код 10.</div></div></div>
   </section>
 
   <!-- ============ 06 · ПРОВЕРЬ СЕБЯ ============ -->
@@ -438,7 +431,7 @@
   <div class="nft"><button id="nPrev" title="Назад">←</button><span id="nCnt"></span><button id="nNext" title="Дальше">→</button><span class="nk"><kbd>N</kbd> закрыть</span></div>
 </aside>
 <div id="laser"></div>
-<script src="./notes.js?v=8218b8fb151c"></script>
-<script src="./app.js?v=cad9a47b2ef2"></script>
+<script src="./notes.js?v=310d29c116c5"></script>
+<script src="./app.js?v=e7529081c1cc"></script>
 </body>
 </html>
