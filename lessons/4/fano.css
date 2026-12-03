@@ -323,15 +323,13 @@
 .cnt.ghost span { color: var(--muted); }
 
 /* ---------- длина слова ---------- */
-.mtab.cost { width: 980px; margin-top: 26px; }
-.mtab.cost td { font-size: 26px; padding: 12px 18px; }
-.mtab.cost td b { font-size: 28px; }
-.mtab.cost tr.dimrow td { color: var(--muted); }
-.mtab.cost td[data-s] { transition: opacity .5s var(--ease); }
-.mtab.cost td[data-s]:not(.on) { transform: none; }
-.cost-ans { position: absolute; right: 110px; top: 190px; display: flex; flex-direction: column; align-items: center; background: var(--accent); color: #fff; border-radius: 30px; padding: 22px 44px; box-shadow: 0 24px 50px rgba(185,82,29,.3); }
-.cost-ans small { font-size: 16px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
-.cost-ans b { font-size: 140px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+.word-cost { margin-top: 30px; border-spacing: 12px 8px; text-align: center; }
+.word-cost th { text-align: left; font-size: 20px; color: var(--muted); padding-right: 14px; }
+.word-cost td { padding: 0; font: 600 30px var(--mono); }
+.word-cost .wt { background: var(--cb); color: var(--c); border-color: transparent; }
+.word-cost tr[data-s] td { padding-block: 8px; }
+.cost-total { margin-top: 24px; font-size: 38px; font-weight: 650; }
+.cost-total strong { color: var(--accent); }
 
 /* ---------- шпаргалка ---------- */
 .csg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }

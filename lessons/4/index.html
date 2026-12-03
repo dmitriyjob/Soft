@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F5F5F7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'/%3E">
 <link rel="stylesheet" href="./styles.css?v=efc3f98612a9">
-<link rel="stylesheet" href="./fano.css?v=bca40ed4b18b">
+<link rel="stylesheet" href="./fano.css?v=fbadd8746359">
 </head>
 <body data-home="../">
 <nav class="mobile-links" aria-label="Навигация урока"><a href="../">← Все уроки</a></nav>
@@ -308,19 +308,17 @@
     <div class="asks"><div class="ask"><button><i>?</i>Можно поменять местами данные коды?</button><div class="ans">Нет. Коды С, Р и Н даны в условии — их не трогаем. Подбираем только А, Т и Я.</div></div></div>
   </section>
 
-  <section class="slide" data-sec="5" data-id="cost" data-title="Длина слова" data-steps="2" data-w="cost">
+  <section class="slide" data-sec="5" data-id="cost" data-title="Длина слова" data-steps="3" data-w="cost">
     <div class="eyebrow">№ 28925 · считаем знаки</div>
-    <h1>ТАРАНТАС — <em id="costH">сколько знаков?</em></h1>
-    <table class="mtab cost" id="costTab">
-      <tr><th>буква</th><th>код</th><th>длина</th><th>раз в слове</th><th>знаков</th></tr>
-      <tr><td><b>Т</b></td><td class="mono">0111</td><td>4</td><td data-s="1">× 2</td><td data-s="1"><b>8</b></td></tr>
-      <tr><td><b>А</b></td><td class="mono">10</td><td>2</td><td data-s="1">× 3</td><td data-s="1"><b>6</b></td></tr>
-      <tr><td><b>Р</b></td><td class="mono">010</td><td>3</td><td data-s="1">× 1</td><td data-s="1"><b>3</b></td></tr>
-      <tr><td><b>Н</b></td><td class="mono">11</td><td>2</td><td data-s="1">× 1</td><td data-s="1"><b>2</b></td></tr>
-      <tr><td><b>С</b></td><td class="mono">00</td><td>2</td><td data-s="1">× 1</td><td data-s="1"><b>2</b></td></tr>
-      <tr class="dimrow"><td><b>Я</b></td><td class="mono">0110</td><td>4</td><td data-s="1">× 0</td><td data-s="1"><b>0</b></td></tr>
+    <h1>Сколько бит занимает слово <em>«ТАРАНТАС»</em>?</h1>
+    <table class="word-cost" aria-label="Код и длина кода каждой буквы слова ТАРАНТАС">
+      <tbody>
+        <tr><th scope="row">Буква</th></tr>
+        <tr data-s="1"><th scope="row">Кодовое слово</th></tr>
+        <tr data-s="2"><th scope="row">Длина, бит</th></tr>
+      </tbody>
     </table>
-    <div class="cost-ans" data-s="2"><small>Ответ</small><b id="costN">21</b></div>
+    <p class="cost-total" data-s="3"><span id="costSum"></span><strong><span id="costN">21</span> бит</strong></p>
     <div class="asks"><div class="ask"><button><i>?</i>А если раскрыть 10, а не 011?</button><div class="ans">А = 100, Т = 101, Я = 011: 3·3 + 3·2 + 3 + 2 + 2 = <b>22</b>. Длиннее: частой А выгоднее короткий код 10.</div></div></div>
   </section>
 
@@ -431,7 +429,7 @@
   <div class="nft"><button id="nPrev" title="Назад">←</button><span id="nCnt"></span><button id="nNext" title="Дальше">→</button><span class="nk"><kbd>N</kbd> закрыть</span></div>
 </aside>
 <div id="laser"></div>
-<script src="./notes.js?v=5e6435bcfbaf"></script>
-<script src="./app.js?v=e7529081c1cc"></script>
+<script src="./notes.js?v=eb4ac015cccb"></script>
+<script src="./app.js?v=3bf23590da3a"></script>
 </body>
 </html>

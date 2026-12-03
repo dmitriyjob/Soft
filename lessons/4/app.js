@@ -565,10 +565,26 @@ W.count = {
 
 /* ---- длина слова ---- */
 W.cost = {
+  init(el) {
+    const steps = TREES.t4.steps;
+    const finalTree = treeState(steps, steps.length - 1);
+    const codes = Object.fromEntries(Object.entries(finalTree.letter).map(([code, letter]) => [letter, code]));
+    const letters = [...TW];
+    const lengths = letters.map(letter => codes[letter].length);
+    const rows = $$('.word-cost tr', el);
+    letters.forEach((letter, i) => {
+      rows[0].insertCell().innerHTML = `<span class="wt" style="${cv(letter)}">${letter}</span>`;
+      rows[1].insertCell().textContent = codes[letter];
+      rows[2].insertCell().textContent = lengths[i];
+    });
+    this.total = lengths.reduce((sum, length) => sum + length, 0);
+    $('#costSum', el).textContent = lengths.join(' + ') + ' = ';
+  },
   step(el, s, o) {
+    if (s !== 3) return;
     const n = $('#costN', el);
-    if (s >= 2) { if (o.dir > 0 && !o.enter) { countUp(n, 21, 900); confetti(50); } else setNum(n, 21); }
-    $('#costH', el).textContent = s >= 2 ? '21 знак' : 'сколько знаков?';
+    if (o.dir > 0 && !o.enter) { countUp(n, this.total, 900); confetti(50); }
+    else setNum(n, this.total);
   }
 };
 
