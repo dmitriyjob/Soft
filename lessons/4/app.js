@@ -332,6 +332,15 @@ const TREES = {
       { show: ['1110', '1111'], trap: [], askBad: [], cross: ['111'], letter: { '111': null, '1111': 'Я', '1110': 'запас' }, spare: ['1110'], pick: ['1111'], asks: { 'Я': '1111' }, tone: 'good', cnt: { n: 6, ok: true }, inf: { c: '1110', t: '↓ ещё 27 букв<br>и сколько угодно' }, head: 'Я = <em>1111</em>, а 1110 — запас', note: 'Раскрываем 111. <b>1111</b> отдаём Я — оно больше 1110. А <b>1110</b> оставляем пустой: из неё вырастет сколько угодно кодов.' }
     ]
   },
+  wordGiven: {
+    codes: ['00', '010', '11'], labels: true, given: [['С', '00'], ['Р', '010'], ['Н', '11']],
+    steps: [
+      { show: ['0', '1'], head: 'Строим дерево по <em>данным кодам</em>', note: 'Начинаем с корня. Влево идёт ветка 0, вправо — 1.' },
+      { show: ['00', '01'], letter: { '00': 'С' }, found: ['С'], head: 'С = <em>00</em>', note: 'Идём от корня дважды влево. В узле 00 ставим С.' },
+      { show: ['010', '011'], letter: { '010': 'Р' }, found: ['Р'], head: 'Р = <em>010</em>', note: 'Из корня идём по веткам 0 → 1 → 0. Раскрываем узел 01 и ставим Р в 010.' },
+      { show: ['10', '11'], letter: { '11': 'Н' }, found: ['Н'], head: 'Н = <em>11</em>', note: 'Идём от корня дважды вправо. В узле 11 ставим Н.' }
+    ]
+  },
   t4: {
     codes: ['00', '010', '0110', '0111', '10', '11'], given: [['С', '00'], ['Р', '010'], ['Н', '11']], ask: ['А', 'Т', 'Я'],
     steps: [
@@ -561,10 +570,19 @@ W.count = {
 
 /* ---- длина слова ---- */
 W.cost = {
+  init(el) { W.ctree.init($('.cost-tree', el)); },
   step(el, s, o) {
+    const tree = $('.cost-tree', el);
+    const tableStep = s - TREES.wordGiven.steps.length;
+    tree.hidden = tableStep >= 0;
+    $('.cost-result', el).hidden = tableStep < 0;
+    if (tableStep < 0) {
+      W.ctree.step(tree, s, o);
+      return;
+    }
     const n = $('#costN', el);
-    if (s >= 2) { if (o.dir > 0 && !o.enter) { countUp(n, 21, 900); confetti(50); } else setNum(n, 21); }
-    $('#costH', el).textContent = s >= 2 ? '21 знак' : 'сколько знаков?';
+    if (tableStep >= 2) { if (o.dir > 0 && !o.enter) { countUp(n, 21, 900); confetti(50); } else setNum(n, 21); }
+    $('#costH', el).textContent = tableStep >= 2 ? '21 знак' : 'сколько знаков?';
   }
 };
 
