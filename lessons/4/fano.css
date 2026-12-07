@@ -328,10 +328,10 @@
 .word-cost td { padding: 0; font: 600 30px var(--mono); }
 .word-cost .wt { background: var(--cb); color: var(--c); border-color: transparent; }
 .word-cost tr[data-s] td { padding-block: 8px; }
-.word-cost .code-lengths td { position: relative; padding-top: 20px; }
+.word-cost .code-lengths th { vertical-align: bottom; padding-bottom: 8px; line-height: 36px; }
 .word-cost .code-lengths td::before {
-  content: ""; position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
-  width: 3px; height: 18px; border-radius: 2px; background: var(--accent);
+  content: ""; display: block; width: 5px; height: 52px; margin: 0 auto 24px;
+  border-radius: 3px; background: var(--accent);
 }
 .cost-total { margin-top: 24px; font-size: 38px; font-weight: 650; }
 .cost-total strong { color: var(--accent); }
