@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как определить истинные цели и главную цель жизни</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="notes.js"></script>
+  <script defer src="slides.js"></script>
+</head>
+<body>
+<main id="deck">
+  <section class="slide opening" id="s1" aria-label="Мне двадцать, и я уже…">
+    <div class="reel">
+      <video id="short" muted playsinline preload="auto" poster="media/poster.jpg" aria-label="Три истории из ленты. В двадцать я уже купил квартиру. Открыл свой бизнес, пока другие учились. Мой первый миллион.">
+        <source src="media/short.mp4" type="video/mp4">
+      </video>
+      <button id="play" class="play" aria-label="Пауза">Ⅱ</button>
+    </div>
+  </section>
+  <section class="slide cover" id="s2" aria-labelledby="title" hidden>
+    <div class="copy">
+      <p class="eyebrow">После пятнадцати секунд в ленте</p>
+      <h1 id="title">Как определить <em>истинные цели</em> и главную цель жизни</h1>
+      <p class="lead">Я давно хочу свою квартиру. Но откуда взялся срок «к двадцати»?</p>
+    </div>
+    <figure class="portrait"><img src="media/keys.jpg" alt="Молодой человек держит ключи от своей квартиры"></figure>
+  </section>
+  <section class="slide tuesday" id="s3" aria-labelledby="tuesday" hidden>
+    <div class="copy">
+      <p class="eyebrow">Кофейня · три месяца после открытия</p>
+      <h2 id="tuesday">Хочу ли я такой <em>обычный вторник?</em></h2>
+      <p class="lead">Спросите владельца кофейни, как у него прошёл вчерашний день.</p>
+    </div>
+    <div class="cafe">
+      <img src="media/cafe.jpg" alt="Хозяйка кофейни открывает дверь">
+      <div class="receipt"><h3>Вторник в кофейне</h3><ul>
+        <li><b>07:00</b>Принять поставку молока</li>
+        <li><b>Утром</b>Подменить бариста</li>
+        <li><b>Днём</b>Приготовить гостю его обычный кофе</li>
+        <li><b>Вечером</b>Посчитать выручку</li>
+      </ul></div>
+    </div>
+  </section>
+  <section class="slide exercise" id="s4" aria-labelledby="wish" hidden>
+    <div class="exercise-inner">
+      <p class="eyebrow">Мысленное упражнение</p>
+      <h2 id="wish">Я хочу этого, потому что <em>тогда смогу…</em></h2>
+      <p class="lead">Вспомните одну свою цель на ближайшие пару лет и мысленно закончите фразу.</p>
+      <button class="exercise-btn" id="pause">Дать 5 секунд на ответ</button>
+      <div class="examples" id="examples" hidden>
+        <h3>«Хочу зарабатывать 200 000 ₽ в месяц»</h3>
+        <ul><li>Снять квартиру и жить отдельно.</li><li>Помочь маме, чтобы она брала меньше смен.</li><li>Понять, почему я выбрал именно эту сумму.</li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="slide decision" id="s5" aria-labelledby="both" hidden>
+    <p class="eyebrow">Два вечера через полгода</p>
+    <h2 id="both">А если я хочу <em>и того, и другого?</em></h2>
+    <p class="lead">Работа мечты требует переезда. Ответ нужен до пятницы.</p>
+    <div class="choices">
+      <article><h3>Переехать</h3><p>Звоню родителям из другого города и рассказываю про новый проект. Теперь мы видимся пару раз в год.</p></article>
+      <article><h3>Остаться</h3><p>В воскресенье мы снова обедаем за одним столом. Я знаю, что от той работы отказался.</p></article>
+    </div>
+    <p class="question">Какой выбор я смогу себе объяснить?</p>
+  </section>
+  <section class="slide closing" id="s6" aria-labelledby="week" hidden>
+    <div class="copy">
+      <p class="eyebrow">От цели к действию</p>
+      <h2 id="week">Что я могу сделать <em>на этой неделе?</em></h2>
+      <p class="lead">До того как я открыл ленту, что было важно для меня? И что я хочу сделать для этого завтра?</p>
+    </div>
+    <ul class="actions">
+      <li><h3>Открыть кофейню</h3><p>Договориться о разговоре с владельцем.</p></li>
+      <li><h3>Жить отдельно</h3><p>Выбрать три квартиры и посчитать расходы на переезд.</p></li>
+      <li><h3>Попробовать профессию</h3><p>Спросить у специалиста, чем он занимался вчера.</p></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <button id="notes-open" title="Заметки выступающего (N)">Заметки</button>
+  <nav aria-label="Слайды"><button id="back" aria-label="Предыдущий слайд">←</button><output id="count" aria-live="polite">1 / 6</output><button id="next" aria-label="Следующий слайд">→</button></nav>
+  <button id="full" title="Полный экран (F)">Полный экран</button>
+</footer>
+<dialog id="notes"><header><p class="eyebrow" id="timing"></p><button id="notes-close" autofocus aria-label="Закрыть заметки">×</button></header><h2 id="notes-title"></h2><div id="speech"></div></dialog>
+</body>
+</html>
