@@ -615,10 +615,10 @@
                     downloadUrl: 'https://www.python.org/ftp/python/3.13.16/python-3.13.16-amd64.exe',
                     copy: 'Скачайте установщик Python, добавьте его в PATH и проверьте версию.',
                     screens: [
-                        ['Откройте установщик', 'realImage', 'assets/windows-pycharm-install/01-python-download.jpeg', 'Запустите скачанный файл .exe из папки «Загрузки».'],
-                        ['Добавьте Python в PATH и установите', 'realImage', 'assets/windows-pycharm-install/02-python-installer.jpeg', 'Отметьте Add python.exe to PATH, затем нажмите Install Now.'],
-                        ['Дождитесь установки', 'progress', null, 'Оставьте окно мастера открытым до окончания установки.'],
-                        ['Закройте установщик', 'text', 'Когда появится Setup was successful, нажмите Close.'],
+                        ['Откройте установщик', 'realImage', 'assets/guides/step-01.jpg', 'Запустите скачанный файл .exe из папки «Загрузки».'],
+                        ['Добавьте Python в PATH и установите', 'realImage', 'assets/guides/step-02.jpg', 'Отметьте Add python.exe to PATH, затем нажмите Install Now.'],
+                        ['Дождитесь установки', 'realImage', 'assets/guides/step-03.jpg', 'Оставьте окно мастера открытым до окончания установки.'],
+                        ['Закройте установщик', 'realImage', 'assets/guides/step-04.jpg', 'Когда появится Setup was successful, нажмите Close.'],
                         ['Проверьте Python', 'text', 'Откройте новую командную строку и выполните py -3.13 --version. Ожидаемый ответ — Python 3.13.16.']
                     ]
                 }
@@ -644,12 +644,12 @@
                     downloadUrl: 'https://downloadarchive.documentfoundation.org/libreoffice/old/26.8.0.3/win/x86_64/LibreOffice_26.8.0.3_Win_x86-64.msi',
                     copy: 'Скачайте установщик и следуйте подсказкам мастера установки.',
                     screens: [
-                        ['Откройте установщик .msi', 'welcome', null, 'Запустите скачанный файл и нажмите «Далее».'],
-                        ['Выберите типичную установку', 'text', 'На экране выбора типа установки отметьте «Типичная» и нажмите «Далее».'],
-                        ['Начните установку', 'text', 'Нажмите «Установить». Подтвердите запрос Windows на внесение изменений.'],
-                        ['Дождитесь установки', 'progress'],
-                        ['Нажмите «Готово»', 'text', 'После сообщения об успешной установке закройте мастер кнопкой «Готово».'],
-                        ['Откройте LibreOffice', 'text', 'Найдите LibreOffice в меню «Пуск».'],
+                        ['Откройте установщик .msi', 'realImage', 'assets/guides/libreoffice-download.jpg', 'Запустите скачанный файл и нажмите «Далее».'],
+                        ['Выберите типичную установку', 'realImage', 'assets/guides/libreoffice-setup.jpg', 'На экране выбора типа установки отметьте «Типичная» и нажмите «Далее».'],
+                        ['Начните установку', 'realImage', 'assets/guides/libreoffice-install.jpg', 'Нажмите «Установить». Подтвердите запрос Windows на внесение изменений.'],
+                        ['Дождитесь установки', 'realImage', 'assets/guides/libreoffice-wait.jpg'],
+                        ['Нажмите «Готово»', 'realImage', 'assets/guides/libreoffice-finish.jpg', 'После сообщения об успешной установке закройте мастер кнопкой «Готово».'],
+                        ['Откройте LibreOffice', 'realImage', 'assets/guides/libreoffice-launch.jpg', 'Найдите LibreOffice в меню «Пуск».'],
                         ['Откройте таблицу', 'text', 'Выберите «Таблица Calc». Введите число в ячейку и нажмите Enter.']
                     ]
                 }
@@ -675,14 +675,14 @@
                     downloadUrl: 'https://download.jetbrains.com/python/pycharm-2026.2.1.exe',
                     copy: 'Скачайте установщик PyCharm и запустите его после установки Python.',
                     screens: [
-                        ['Запустите установщик', 'realImage', 'assets/windows-pycharm-install/05-pycharm-download.jpeg', 'Скачайте файл .exe по ссылке выше и откройте его.'],
-                        ['Начните установку', 'welcome', null, 'В окне PyCharm Setup нажмите Next.'],
-                        ['Оставьте папку по умолчанию', 'realImage', 'assets/windows-pycharm-install/06-pycharm-location.jpeg', 'В окне Choose Install Location оставьте предложенный путь и нажмите Next.'],
-                        ['Отметьте четыре опции', 'realImage', 'assets/windows-pycharm-install/08-pycharm-options.jpeg', 'Включите ярлык PyCharm, добавление bin в PATH, Open Folder as Project и ассоциацию .py. Нажмите Next.'],
-                        ['Нажмите Install', 'realImage', 'assets/windows-pycharm-install/07-pycharm-start-menu.jpeg', 'Оставьте папку JetBrains в меню «Пуск» и нажмите Install.'],
-                        ['Дождитесь окончания', 'progress', null, 'Дождитесь, пока мастер скопирует файлы и покажет окно завершения.'],
-                        ['Завершите установку', 'realImage', 'assets/windows-pycharm-install/09-pycharm-finish.jpeg', 'Чтобы сразу открыть редактор, отметьте Run PyCharm. Нажмите Finish.'],
-                        ['Откройте PyCharm', 'ideLaunch', null, 'Если редактор не открылся автоматически, найдите PyCharm в меню «Пуск».']
+                        ['Запустите установщик', 'realImage', 'assets/guides/step-05.jpg', 'Скачайте файл .exe по ссылке выше и откройте его.'],
+                        ['Начните установку', 'realImage', 'assets/guides/step-06.jpg', 'В окне PyCharm Setup нажмите Next.'],
+                        ['Оставьте папку по умолчанию', 'realImage', 'assets/guides/step-07.jpg', 'В окне Choose Install Location оставьте предложенный путь и нажмите Next.'],
+                        ['Отметьте четыре опции', 'realImage', 'assets/guides/step-08.jpg', 'Включите ярлык PyCharm, добавление bin в PATH, Open Folder as Project и ассоциацию .py. Нажмите Next.'],
+                        ['Нажмите Install', 'realImage', 'assets/guides/step-09.jpg', 'Оставьте папку JetBrains в меню «Пуск» и нажмите Install.'],
+                        ['Дождитесь окончания', 'realImage', 'assets/guides/step-10.jpg', 'Дождитесь, пока мастер скопирует файлы и покажет окно завершения.'],
+                        ['Завершите установку', 'realImage', 'assets/guides/step-11.jpg', 'Чтобы сразу открыть редактор, отметьте Run PyCharm. Нажмите Finish.'],
+                        ['Откройте PyCharm', 'realImage', 'assets/guides/step-13.jpg', 'Если редактор не открылся автоматически, найдите PyCharm в меню «Пуск».']
                     ]
                 }
             }
@@ -692,22 +692,22 @@
     const projectChapters = [
         { title: 'Первый проект', steps: [
             ['Выберите бесплатные функции', 'text', 'Для учебного проекта достаточно базовых функций PyCharm. Если мастер предлагает пробную подписку, этот шаг можно пропустить.'],
-            ['Пропустите импорт настроек', 'text', 'При первом запуске выберите Skip Import, если редактор предлагает перенести настройки из другой среды.'],
-            ['Создайте проект', 'ideLaunch', null, 'На стартовом экране нажмите New Project и выберите Pure Python.'],
-            ['Выберите Python 3.13', 'text', 'В поле базового интерпретатора укажите установленный на компьютере Python 3.13.'],
-            ['Проверьте параметры проекта', 'text', 'Укажите папку проекта, выберите Project venv и нажмите Create.']
+            ['Пропустите импорт настроек', 'realImage', 'assets/guides/step-14.jpg', 'При первом запуске выберите Skip Import, если редактор предлагает перенести настройки из другой среды.'],
+            ['Создайте проект', 'realImage', 'assets/guides/step-15.jpg', 'На стартовом экране нажмите New Project и выберите Pure Python.'],
+            ['Выберите Python 3.13', 'realImage', 'assets/guides/step-17.jpg', 'В поле базового интерпретатора укажите установленный на компьютере Python 3.13.'],
+            ['Проверьте параметры проекта', 'realImage', 'assets/guides/step-16.jpg', 'Укажите папку проекта, выберите Project venv и нажмите Create.']
         ] },
         { title: 'Настройки', steps: [
-            ['Откройте Settings', 'text', 'В Windows выберите File → Settings. На Mac откройте PyCharm → Settings.'],
-            ['Настройте размер текста', 'text', 'В Editor → General включите изменение размера шрифта колесом мыши с клавишей-модификатором, указанной в настройке.'],
-            ['Отключите дополнение целых строк', 'text', 'В Editor → General → Inline Completion отключите Full Line completion, чтобы самостоятельно набирать учебные примеры.'],
-            ['Сохраните изменения', 'text', 'Нажмите OK, чтобы применить настройки и вернуться к проекту.']
+            ['Откройте Settings', 'realImage', 'assets/guides/step-20.jpg', 'В Windows выберите File → Settings. На Mac откройте PyCharm → Settings.'],
+            ['Настройте размер текста', 'realImage', 'assets/guides/step-23.jpg', 'В Editor → General включите изменение размера шрифта колесом мыши с клавишей-модификатором, указанной в настройке.'],
+            ['Отключите дополнение целых строк', 'realImage', 'assets/guides/step-25.jpg', 'В Editor → General → Inline Completion отключите Full Line completion, чтобы самостоятельно набирать учебные примеры.'],
+            ['Сохраните изменения', 'realImage', 'assets/guides/step-27.jpg', 'Нажмите OK, чтобы применить настройки и вернуться к проекту.']
         ] },
         { title: 'Запуск кода', steps: [
-            ['Создайте Python-файл', 'text', 'В панели Project нажмите правой кнопкой на папку проекта и выберите New → Python File.'],
-            ['Назовите файл main', 'text', 'Введите main и нажмите Enter. В проекте появится файл main.py.'],
-            ['Запустите пример', 'text', 'Напишите print("Привет!"), нажмите правой кнопкой в редакторе и выберите Run main.'],
-            ['Проверьте результат', 'text', 'В окне Run должна появиться строка «Привет!» и код завершения 0.']
+            ['Создайте Python-файл', 'realImage', 'assets/guides/step-28.jpg', 'В панели Project нажмите правой кнопкой на папку проекта и выберите New → Python File.'],
+            ['Назовите файл main', 'realImage', 'assets/guides/step-30.jpg', 'Введите main и нажмите Enter. В проекте появится файл main.py.'],
+            ['Запустите пример', 'realImage', 'assets/guides/step-31.jpg', 'Напишите print("hello world"), нажмите правой кнопкой в редакторе и выберите Run main.'],
+            ['Проверьте результат', 'text', 'В окне Run должна появиться строка «hello world» и код завершения 0.']
         ] }
     ];
 
@@ -784,6 +784,11 @@
             const figure = document.createElement('figure');
             figure.className = 'screenshot-step';
             figure.innerHTML = `<figcaption><span class="shot-number">${index + 1}</span><span>${caption}</span></figcaption>${hint ? '<p class="guide-text">' + hint + '</p>' : ''}${screenMarkup(kind, system.file, program, detail, caption)}`;
+            if (kind === 'realImage' && chapterIndex > 0 && systemName !== 'windows') {
+                const note = document.createElement('small');
+                note.textContent = 'Пример интерфейса в Windows.';
+                figure.append(note);
+            }
             programElement.querySelector('.screenshot-list').replaceChildren(figure);
             back.disabled = chapterIndex === 0 && index === 0;
             next.textContent = 'Дальше';
