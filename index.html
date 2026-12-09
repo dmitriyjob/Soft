@@ -54,6 +54,7 @@
         }
 
         .help-link {
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -121,12 +122,29 @@
 
         #catalogTitle { margin: 0 0 16px; font-size: 24px; letter-spacing: -.03em; }
         .catalog-link { margin-right: auto; color: var(--blue-dark); font-size: 14px; font-weight: 700; }
-        .step-picker { display: grid; gap: 6px; margin-bottom: 16px; color: var(--muted); font-size: 12px; }
-        .step-select, .step-actions button {
+        .guide-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .guide-tabs:empty { display: none; }
+        .guide-layout { display: grid; grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); gap: 16px; }
+        .step-list { list-style: none; margin: 0; padding: 0; }
+        .step-list button, .guide-tabs button {
+            border: 0; border-radius: 9px; background: transparent; color: var(--ink);
+            cursor: pointer; font: inherit; font-size: 13px; text-align: left;
+        }
+        .guide-tabs button { padding: 8px 10px; }
+        .step-list button { display: flex; gap: 8px; width: 100%; padding: 9px 10px; line-height: 1.4; }
+        .step-list button:hover, .guide-tabs button:hover { background: #f5f7fb; }
+        .step-list button[aria-current="step"], .guide-tabs button[aria-current="true"] {
+            background: var(--blue-soft); color: var(--blue-dark); font-weight: 750;
+        }
+        .step-detail { min-width: 0; }
+        .step-detail .guide-text { margin-bottom: 12px; }
+        @media (max-width: 600px) {
+            .guide-layout { grid-template-columns: 1fr; }
+        }
+        .step-actions button {
             padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px;
             color: var(--ink); background: white; font: inherit;
         }
-        .step-select { max-width: 100%; min-width: 0; }
         .step-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
         .step-actions button { color: var(--blue-dark); cursor: pointer; font-size: 14px; font-weight: 700; }
         .step-actions button:disabled { opacity: .45; cursor: default; }
@@ -457,35 +475,6 @@
         .app-toolbar i { width: 24px; height: 20px; border-radius: 4px; background: #e5e9ef; }
         .app-page { height: 110px; border: 1px solid #e0e4ea; background: linear-gradient(90deg, #fff 70%, #f5f7fa 70%); }
 
-        dialog {
-            width: min(460px, calc(100% - 32px));
-            padding: 0;
-            color: var(--ink);
-            border: 1px solid #e2e6ef;
-            border-radius: 20px;
-            background: #fff;
-            box-shadow: 0 24px 80px rgba(29, 41, 74, 0.25);
-        }
-
-        dialog::backdrop { background: rgba(26, 34, 56, 0.35); backdrop-filter: blur(4px); }
-        .dialog-body { padding: 26px; }
-        .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .dialog-top h2 { margin: 0; font-size: 21px; }
-        .dialog-body p { color: var(--muted); font-size: 14px; line-height: 1.6; }
-        .dialog-body a { color: var(--blue-dark); font-weight: 700; }
-        .close-button {
-            display: grid;
-            width: 34px;
-            height: 34px;
-            place-items: center;
-            color: #536077;
-            border: 0;
-            border-radius: 10px;
-            background: #f1f3f7;
-            cursor: pointer;
-        }
-        .close-button svg { width: 17px; height: 17px; }
-
         :focus-visible { outline: 3px solid rgba(49, 94, 203, 0.34); outline-offset: 3px; }
 
         @media (max-width: 780px) {
@@ -530,10 +519,10 @@
 <div class="page-shell">
     <header class="topbar">
         <a class="catalog-link" href="#programs">К программам</a>
-        <button class="help-link" id="helpButton" aria-label="Нужна помощь?" type="button">
+        <a class="help-link" href="https://t.me/dmitriyjob03" aria-label="Нужна помощь? Написать Дмитрию в Telegram">
             <span>Нужна помощь?</span>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 0 1 4.6 1c0 1.8-2.3 2-2.3 3.5"/><path d="M12 17h.01"/></svg>
-        </button>
+        </a>
     </header>
 
     <main>
@@ -630,30 +619,22 @@
                 </div>
                 <div class="screenshots">
                     <div class="screenshots-head"><h4>Пошаговая инструкция</h4></div>
-                    <label class="step-picker">Перейти к шагу <select class="step-select"></select></label>
-                    <div class="screenshot-list" aria-live="polite"></div>
-                    <div class="step-actions">
-                        <button type="button" class="step-back">Назад</button>
-                        <button type="button" class="step-next">Дальше</button>
+                    <nav class="guide-tabs" aria-label="Разделы инструкции"></nav>
+                    <div class="guide-layout">
+                        <nav aria-label="Шаги раздела"><ol class="step-list"></ol></nav>
+                        <div class="step-detail">
+                            <div class="screenshot-list" aria-live="polite"></div>
+                            <div class="step-actions">
+                                <button type="button" class="step-back">Назад</button>
+                                <button type="button" class="step-next">Дальше</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
         </template>
     </main>
 </div>
-
-<dialog id="helpDialog" aria-labelledby="helpTitle">
-    <div class="dialog-body">
-        <div class="dialog-top">
-            <h2 id="helpTitle">Помощь с установкой</h2>
-            <button class="close-button" id="closeDialog" type="button" aria-label="Закрыть">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
-            </button>
-        </div>
-        <p>Если программа не скачивается или не запускается, обратитесь к преподавателю. Укажите вашу операционную систему и на каком шаге возникла проблема.</p>
-        <p>Также можно открыть официальные инструкции для <a href="https://www.libreoffice.org/download/" target="_blank" rel="noopener noreferrer">LibreOffice</a> и <a href="https://www.jetbrains.com/ru-ru/pycharm/download/?section=windows" target="_blank" rel="noopener noreferrer">PyCharm</a>.</p>
-    </div>
-</dialog>
 
 <script>
     const pythonMac = {
@@ -669,7 +650,7 @@
     };
     const programs = {
         python: {
-            name: 'Python',
+            name: 'Python', mark: 'Py', logoClass: '',
             systems: {
                 macos: pythonMac,
                 windows: {
@@ -677,11 +658,11 @@
                     downloadUrl: 'https://www.python.org/ftp/python/3.13.16/python-3.13.16-amd64.exe',
                     copy: 'Скачайте установщик Python, добавьте его в PATH и проверьте версию.',
                     screens: [
-                        ['Скачайте и откройте установщик Python', 'realImage', 'assets/windows-pycharm-install/01-python-download.jpeg'],
-                        ['Добавьте Python в PATH и настройте установку', 'realImage', 'assets/windows-pycharm-install/02-python-installer.jpeg'],
-                        ['Проверьте дополнительные компоненты', 'realImage', 'assets/windows-pycharm-install/03-python-features.jpeg'],
-                        ['Выберите параметры и установите Python', 'realImage', 'assets/windows-pycharm-install/04-python-options.jpeg'],
-                        ['Проверьте версию', 'text', 'Откройте новую командную строку и выполните py -3.13 --version. Ожидаемый ответ — Python 3.13.16.']
+                        ['Откройте установщик', 'realImage', 'assets/windows-pycharm-install/01-python-download.jpeg', 'Запустите скачанный файл .exe из папки «Загрузки».'],
+                        ['Добавьте Python в PATH и установите', 'realImage', 'assets/windows-pycharm-install/02-python-installer.jpeg', 'Отметьте Add python.exe to PATH, затем нажмите Install Now.'],
+                        ['Дождитесь установки', 'progress', null, 'Оставьте окно мастера открытым до окончания установки.'],
+                        ['Закройте установщик', 'text', 'Когда появится Setup was successful, нажмите Close.'],
+                        ['Проверьте Python', 'text', 'Откройте новую командную строку и выполните py -3.13 --version. Ожидаемый ответ — Python 3.13.16.']
                     ]
                 }
             }
@@ -693,19 +674,27 @@
                     title: 'Скачать LibreOffice для macOS Apple Silicon', file: 'LibreOffice_26.8.0.3_MacOS_aarch64.dmg',
                     downloadUrl: 'https://downloadarchive.documentfoundation.org/libreoffice/old/26.8.0.3/mac/aarch64/LibreOffice_26.8.0.3_MacOS_aarch64.dmg',
                     copy: 'Скачайте образ программы и перенесите LibreOffice в «Программы».',
-                    screens: [['Файл скачан', 'download'], ['Перетащите LibreOffice в «Программы»', 'drag'], ['Подтвердите первое открытие', 'confirm'], ['LibreOffice готов к работе', 'officeLaunch']]
+                    screens: [['Файл скачан', 'download'], ['Перетащите LibreOffice в «Программы»', 'drag'], ['Подтвердите первое открытие', 'confirm'], ['Проверьте таблицу', 'text', 'Откройте LibreOffice, выберите «Таблица Calc» и введите число в ячейку.']]
                 },
                 macosIntel: {
                     title: 'Скачать LibreOffice для macOS Intel', file: 'LibreOffice_26.8.0.3_MacOS_x86-64.dmg',
                     downloadUrl: 'https://downloadarchive.documentfoundation.org/libreoffice/old/26.8.0.3/mac/x86_64/LibreOffice_26.8.0.3_MacOS_x86-64.dmg',
                     copy: 'Скачайте версию для процессора Intel и перенесите LibreOffice в «Программы».',
-                    screens: [['Файл для Intel скачан', 'download'], ['Перетащите LibreOffice в «Программы»', 'drag'], ['Подтвердите первое открытие', 'confirm'], ['LibreOffice готов к работе', 'officeLaunch']]
+                    screens: [['Файл для Intel скачан', 'download'], ['Перетащите LibreOffice в «Программы»', 'drag'], ['Подтвердите первое открытие', 'confirm'], ['Проверьте таблицу', 'text', 'Откройте LibreOffice, выберите «Таблица Calc» и введите число в ячейку.']]
                 },
                 windows: {
                     title: 'Скачать LibreOffice для Windows', file: 'LibreOffice_26.8.0.3_Win_x86-64.msi',
                     downloadUrl: 'https://downloadarchive.documentfoundation.org/libreoffice/old/26.8.0.3/win/x86_64/LibreOffice_26.8.0.3_Win_x86-64.msi',
                     copy: 'Скачайте установщик и следуйте подсказкам мастера установки.',
-                    screens: [['Файл скачан', 'download'], ['Запустите мастер установки', 'welcome'], ['Дождитесь завершения установки', 'progress'], ['LibreOffice готов к работе', 'officeLaunch']]
+                    screens: [
+                        ['Откройте установщик .msi', 'welcome', null, 'Запустите скачанный файл и нажмите «Далее».'],
+                        ['Выберите типичную установку', 'text', 'На экране выбора типа установки отметьте «Типичная» и нажмите «Далее».'],
+                        ['Начните установку', 'text', 'Нажмите «Установить». Подтвердите запрос Windows на внесение изменений.'],
+                        ['Дождитесь установки', 'progress'],
+                        ['Нажмите «Готово»', 'text', 'После сообщения об успешной установке закройте мастер кнопкой «Готово».'],
+                        ['Откройте LibreOffice', 'text', 'Найдите LibreOffice в меню «Пуск».'],
+                        ['Откройте таблицу', 'text', 'Выберите «Таблица Calc». Введите число в ячейку и нажмите Enter.']
+                    ]
                 }
             }
         },
@@ -716,29 +705,54 @@
                     title: 'Скачать PyCharm для macOS Apple Silicon', file: 'pycharm-2026.2.1-aarch64.dmg',
                     downloadUrl: 'https://download.jetbrains.com/python/pycharm-2026.2.1-aarch64.dmg',
                     copy: 'Скачайте образ PyCharm и перенесите приложение в папку «Программы».',
-                    screens: [['Файл скачан', 'download'], ['Перетащите PyCharm в «Программы»', 'drag'], ['Подтвердите первое открытие', 'confirm'], ['Создайте первый проект', 'ideLaunch']]
+                    screens: [['Откройте образ для своего Mac', 'download'], ['Перенесите PyCharm в «Программы»', 'drag'], ['Запустите приложение', 'confirm', null, 'Откройте PyCharm из папки «Программы» и подтвердите запуск.']]
                 },
                 macosIntel: {
                     title: 'Скачать PyCharm для macOS Intel', file: 'pycharm-2026.2.1.dmg',
                     downloadUrl: 'https://download.jetbrains.com/python/pycharm-2026.2.1.dmg',
                     copy: 'Скачайте версию PyCharm для процессора Intel и перенесите приложение в «Программы».',
-                    screens: [['Файл для Intel скачан', 'download'], ['Перетащите PyCharm в «Программы»', 'drag'], ['Подтвердите первое открытие', 'confirm'], ['Создайте первый проект', 'ideLaunch']]
+                    screens: [['Откройте образ для своего Mac', 'download'], ['Перенесите PyCharm в «Программы»', 'drag'], ['Запустите приложение', 'confirm', null, 'Откройте PyCharm из папки «Программы» и подтвердите запуск.']]
                 },
                 windows: {
                     title: 'Скачать PyCharm для Windows', file: 'pycharm-2026.2.1.exe',
                     downloadUrl: 'https://download.jetbrains.com/python/pycharm-2026.2.1.exe',
                     copy: 'Скачайте установщик PyCharm и запустите его после установки Python.',
                     screens: [
-                        ['Скачайте PyCharm для Windows', 'realImage', 'assets/windows-pycharm-install/05-pycharm-download.jpeg'],
-                        ['Выберите папку установки PyCharm', 'realImage', 'assets/windows-pycharm-install/06-pycharm-location.jpeg'],
-                        ['Выберите папку в меню «Пуск»', 'realImage', 'assets/windows-pycharm-install/07-pycharm-start-menu.jpeg'],
-                        ['Отметьте нужные параметры PyCharm', 'realImage', 'assets/windows-pycharm-install/08-pycharm-options.jpeg'],
-                        ['Завершите установку PyCharm', 'realImage', 'assets/windows-pycharm-install/09-pycharm-finish.jpeg']
+                        ['Запустите установщик', 'realImage', 'assets/windows-pycharm-install/05-pycharm-download.jpeg', 'Скачайте файл .exe по ссылке выше и откройте его.'],
+                        ['Начните установку', 'welcome', null, 'В окне PyCharm Setup нажмите Next.'],
+                        ['Оставьте папку по умолчанию', 'realImage', 'assets/windows-pycharm-install/06-pycharm-location.jpeg', 'В окне Choose Install Location оставьте предложенный путь и нажмите Next.'],
+                        ['Отметьте четыре опции', 'realImage', 'assets/windows-pycharm-install/08-pycharm-options.jpeg', 'Включите ярлык PyCharm, добавление bin в PATH, Open Folder as Project и ассоциацию .py. Нажмите Next.'],
+                        ['Нажмите Install', 'realImage', 'assets/windows-pycharm-install/07-pycharm-start-menu.jpeg', 'Оставьте папку JetBrains в меню «Пуск» и нажмите Install.'],
+                        ['Дождитесь окончания', 'progress', null, 'Дождитесь, пока мастер скопирует файлы и покажет окно завершения.'],
+                        ['Завершите установку', 'realImage', 'assets/windows-pycharm-install/09-pycharm-finish.jpeg', 'Чтобы сразу открыть редактор, отметьте Run PyCharm. Нажмите Finish.'],
+                        ['Откройте PyCharm', 'ideLaunch', null, 'Если редактор не открылся автоматически, найдите PyCharm в меню «Пуск».']
                     ]
                 }
             }
         }
     };
+
+    const projectChapters = [
+        { title: 'Первый проект', steps: [
+            ['Выберите бесплатные функции', 'text', 'Для учебного проекта достаточно базовых функций PyCharm. Если мастер предлагает пробную подписку, этот шаг можно пропустить.'],
+            ['Пропустите импорт настроек', 'text', 'При первом запуске выберите Skip Import, если редактор предлагает перенести настройки из другой среды.'],
+            ['Создайте проект', 'ideLaunch', null, 'На стартовом экране нажмите New Project и выберите Pure Python.'],
+            ['Выберите Python 3.13', 'text', 'В поле базового интерпретатора укажите установленный на компьютере Python 3.13.'],
+            ['Проверьте параметры проекта', 'text', 'Укажите папку проекта, выберите Project venv и нажмите Create.']
+        ] },
+        { title: 'Настройки', steps: [
+            ['Откройте Settings', 'text', 'В Windows выберите File → Settings. На Mac откройте PyCharm → Settings.'],
+            ['Настройте размер текста', 'text', 'В Editor → General включите изменение размера шрифта колесом мыши с клавишей-модификатором, указанной в настройке.'],
+            ['Отключите дополнение целых строк', 'text', 'В Editor → General → Inline Completion отключите Full Line completion, чтобы самостоятельно набирать учебные примеры.'],
+            ['Сохраните изменения', 'text', 'Нажмите OK, чтобы применить настройки и вернуться к проекту.']
+        ] },
+        { title: 'Запуск кода', steps: [
+            ['Создайте Python-файл', 'text', 'В панели Project нажмите правой кнопкой на папку проекта и выберите New → Python File.'],
+            ['Назовите файл main', 'text', 'Введите main и нажмите Enter. В проекте появится файл main.py.'],
+            ['Запустите пример', 'text', 'Напишите print("Привет!"), нажмите правой кнопкой в редакторе и выберите Run main.'],
+            ['Проверьте результат', 'text', 'В окне Run должна появиться строка «Привет!» и код завершения 0.']
+        ] }
+    ];
 
     function logo(program, className = 'mock-logo') {
         return `<span class="${className} ${program.logoClass}">${program.mark}</span>`;
@@ -779,49 +793,69 @@
         const downloadButton = programElement.querySelector('.download-button');
         downloadButton.href = system.downloadUrl;
         downloadButton.setAttribute('download', system.file);
-        const select = programElement.querySelector('.step-select');
         const chapters = [{ title: 'Установка', steps: system.screens }];
-        if (programElement.id === 'pycharm') {
-            chapters.push({
-                title: 'Первый проект',
-                steps: [
-                    ['Создайте проект', 'text', 'В стартовом окне выберите New Project и тип Pure Python. Укажите папку проекта и выберите установленный Python 3.13 для виртуального окружения. Нажмите Create.'],
-                    ['Создайте файл', 'text', 'В окне Project нажмите правой кнопкой на папку проекта и выберите New → Python File. Введите main.'],
-                    ['Проверьте запуск', 'text', 'В main.py напишите print("Привет!") и выберите Run → Run main. В окне Run должна появиться строка «Привет!».']
-                ]
-            });
-        }
-        const steps = chapters.flatMap(chapter => chapter.steps);
-        let offset = 0;
-        select.replaceChildren(...chapters.map(chapter => {
-            const group = document.createElement('optgroup');
-            group.label = chapter.title;
-            chapter.steps.forEach(([caption]) => {
-                const index = offset++;
-                group.append(new Option((index + 1) + '. ' + caption, String(index)));
-            });
-            return group;
-        }));
+        if (programElement.id === 'pycharm') chapters.push(...projectChapters);
+        const tabs = programElement.querySelector('.guide-tabs');
+        const list = programElement.querySelector('.step-list');
         const back = programElement.querySelector('.step-back');
         const next = programElement.querySelector('.step-next');
+        let chapterIndex;
+        let stepIndex;
+
+        function openChapter(index, initialStep = 0) {
+            chapterIndex = index;
+            Array.from(tabs.children).forEach((tab, i) => tab.setAttribute('aria-current', String(i === index)));
+            list.replaceChildren(...chapters[index].steps.map(([title], i) => {
+                const item = document.createElement('li');
+                const button = document.createElement('button');
+                button.type = 'button';
+                const number = document.createElement('span');
+                number.textContent = (i + 1) + '.';
+                button.append(number, title);
+                button.onclick = () => showStep(i);
+                item.append(button);
+                return item;
+            }));
+            showStep(initialStep);
+        }
+
         function showStep(index) {
-            select.selectedIndex = index;
-            const [caption, kind, detail] = steps[index];
+            stepIndex = index;
+            const steps = chapters[chapterIndex].steps;
+            list.querySelectorAll('button').forEach((button, i) => button.setAttribute('aria-current', i === index ? 'step' : 'false'));
+            const [caption, kind, detail, hint] = steps[index];
             const figure = document.createElement('figure');
             figure.className = 'screenshot-step';
-            figure.innerHTML = `<figcaption><span class="shot-number">${index + 1}</span><span>${caption}</span></figcaption>${screenMarkup(kind, system.file, program, detail, caption)}`;
+            figure.innerHTML = `<figcaption><span class="shot-number">${index + 1}</span><span>${caption}</span></figcaption>${hint ? '<p class="guide-text">' + hint + '</p>' : ''}${screenMarkup(kind, system.file, program, detail, caption)}`;
             programElement.querySelector('.screenshot-list').replaceChildren(figure);
-            back.disabled = index === 0;
-            next.textContent = index < steps.length - 1 ? 'Дальше'
-                : programElement.id === 'python' ? 'Перейти к PyCharm' : 'К программам';
+            back.disabled = chapterIndex === 0 && index === 0;
+            next.textContent = 'Дальше';
+            if (index === steps.length - 1) {
+                next.textContent = chapters[chapterIndex + 1]?.title
+                    ?? (programElement.id === 'python' ? 'Перейти к PyCharm' : 'К программам');
+            }
         }
-        select.onchange = () => showStep(select.selectedIndex);
-        back.onclick = () => showStep(select.selectedIndex - 1);
+
+        tabs.replaceChildren();
+        if (chapters.length > 1) {
+            chapters.forEach((chapter, i) => {
+                const tab = document.createElement('button');
+                tab.type = 'button';
+                tab.textContent = chapter.title;
+                tab.onclick = () => openChapter(i);
+                tabs.append(tab);
+            });
+        }
+        back.onclick = () => {
+            if (stepIndex > 0) showStep(stepIndex - 1);
+            else openChapter(chapterIndex - 1, chapters[chapterIndex - 1].steps.length - 1);
+        };
         next.onclick = () => {
-            if (select.selectedIndex < steps.length - 1) showStep(select.selectedIndex + 1);
+            if (stepIndex + 1 < chapters[chapterIndex].steps.length) showStep(stepIndex + 1);
+            else if (chapterIndex + 1 < chapters.length) openChapter(chapterIndex + 1);
             else location.hash = programElement.id === 'python' ? 'pycharm' : 'programs';
         };
-        showStep(0);
+        openChapter(0);
     }
 
     const cards = document.querySelectorAll('.program');
@@ -863,13 +897,6 @@
         document.getElementById(location.hash.slice(1))?.scrollIntoView();
     });
     syncCatalog();
-
-    const helpDialog = document.querySelector('#helpDialog');
-    document.querySelector('#helpButton').addEventListener('click', () => helpDialog.showModal());
-    document.querySelector('#closeDialog').addEventListener('click', () => helpDialog.close());
-    helpDialog.addEventListener('click', (event) => {
-        if (event.target === helpDialog) helpDialog.close();
-    });
 
 </script>
 </body>
