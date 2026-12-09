@@ -2,64 +2,11 @@
 (() => {
 'use strict';
 const G = window.G1, W = window.DECK.widgets;
-const { $, $$, S, H, wait, reduced, task, animOf, confetti, shuffle, GraphView, uniqSet } = G;
+const { $, $$, S, H, wait, reduced, task, animOf, confetti, GraphView, uniqSet } = G;
 const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const card = (t, h, cls = '') => `<div class="fcard ${cls}"><h3>${t}</h3>${h}</div>`;
 const toast = m => window.DP && window.DP.toast(m);
 const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
-
-/* ================= структуры данных: куча → таблица ================= */
-const SD = {
-  names: ['Артём', 'Ион', 'Дмитрий', 'Артур'], subj: ['Информатика', 'Математика', 'Физика'], g: [[5, 4, 4], [4, 5, 3], [5, 5, 5], [3, 4, 5]],
-  noise: ['среда', '12:40', 'дз · стр. 45', 'каб. 214', 'контрольная!', 'сменка', '8 «Б»', 'звонок 9:30', 'столовая']
-};
-W.struct = {
-  init(el) {
-    const st = this.st = $('#sdStage', el), R = rng(11); this.chips = [];
-    const x0 = 24, y0 = 40, cw0 = 168, cw = 196, rh0 = 66, rh = 78, Wt = cw0 + 3 * cw, Ht = rh0 + 4 * rh;
-    const grid = H('div', 'sd-grid', st); grid.style.cssText = `left:${x0}px;top:${y0}px;width:${Wt}px;height:${Ht}px`;
-    H('div', 'sd-hrow', grid).style.height = rh0 + 'px';
-    this.bandR = H('div', 'sd-band', grid); this.bandR.style.cssText = `top:${rh0 + rh}px;height:${rh}px;left:0;right:0`;
-    this.bandC = H('div', 'sd-band', grid); this.bandC.style.cssText = `left:${cw0}px;width:${cw}px;top:0;bottom:0`;
-    for (let r = 0; r < 4; r++) { const l = H('i', 'sd-l h', grid); l.style.top = (rh0 + r * rh) + 'px'; }
-    for (let c = 0; c < 3; c++) { const l = H('i', 'sd-l v', grid); l.style.left = (cw0 + c * cw) + 'px'; }
-    const add = (text, cls, tx, ty) => {
-      const c = H('div', 'sd-chip ' + cls, st); H('span', '', c, String(text));
-      c._t = tx === null ? null : [tx, ty]; c._c = [100 + R() * 600, 46 + R() * 400, (R() - .5) * 44];
-      c.firstChild.style.animationDelay = (-R() * 5).toFixed(2) + 's'; c.firstChild.style.animationDuration = (2.6 + R() * 2.2).toFixed(2) + 's';
-      this.chips.push(c); return c;
-    };
-    SD.subj.forEach((s, j) => add(s, 'sub', x0 + cw0 + j * cw + cw / 2, y0 + rh0 / 2));
-    SD.names.forEach((n, i) => {
-      add(n, 'nm', x0 + cw0 / 2, y0 + rh0 + i * rh + rh / 2);
-      SD.g[i].forEach((g, j) => { const c = add(g, 'gr', x0 + cw0 + j * cw + cw / 2, y0 + rh0 + i * rh + rh / 2); if (i === 1 && j === 0) c.classList.add('key'); });
-    });
-    SD.noise.forEach(t => add(t, 'noise', null));
-    this.order = shuffle(this.chips.slice(), R);
-    this.place(false, false);
-  },
-  place(ord, anim) {
-    this.order.forEach((c, k) => {
-      c.style.transition = anim ? '' : 'none';
-      c.style.transitionDelay = anim ? (ord ? k * 30 : k * 10) + 'ms' : '0ms';
-      const gone = ord && !c._t, [x, y] = ord && c._t ? c._t : c._c, r = ord ? 0 : c._c[2];
-      c.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${gone ? r * 4 : r}deg) scale(${gone ? .2 : 1})`;
-      c.style.opacity = gone ? 0 : 1;
-    });
-    if (!anim) { void this.st.offsetWidth; this.order.forEach(c => { c.style.transition = ''; }); }
-  },
-  step(el, s, o) {
-    const ord = s >= 1;
-    this.place(ord, !o.enter && !reduced());
-    this.st.classList.toggle('ord', ord); this.st.classList.toggle('ans', ord);
-    const side = $('#sdSide', el);
-    const H1 = ['Информации <em>очень много</em>', 'Та же информация — <em>в таблице</em>', 'Это и есть <em>структура данных</em>'];
-    $('#sdHead', el).innerHTML = H1[s];
-    if (s === 0) side.innerHTML = card('Вопрос', 'Какая оценка у <b>Иона</b> по <b>информатике</b>?') + '<p class="small">Найди в этой куче. Тяжело? А здесь всего один кусочек школьного журнала.</p>';
-    else if (s === 1) side.innerHTML = card('Ответ: 4', 'Строка <b>Ион</b>, столбец <b>Информатика</b> — и ответ виден за секунду.') + '<p class="small">Мусор — среда, кабинет, сменка — в таблицу не попал. Структура сама наводит порядок.</p>';
-    else side.innerHTML = card('Структура данных', 'Способ хранить информацию так, чтобы с ней было <b>удобно работать</b>: искать, добавлять, менять.', 'dark') + '<div class="chips"><span>список</span><span>таблица</span><span>дерево</span><span>граф</span></div>';
-  }
-};
 
 /* ================= четыре структуры ================= */
 W.kinds = {
