@@ -397,25 +397,14 @@ h1 em { font-style: normal; color: var(--accent); }
 .road-pair-board .mx-wrap { padding: 0 84px 0 0; }
 .road-pair-board .mx-r { width: 76px; }
 .road-pair-board .mx-deg, .road-pair-board .mx-dh { left: 0; width: 100%; text-align: center; }
-.road-pair-board .degree-2, [data-id="kim3"] .degree-2 { --degree-ink: #1f6feb; }
-.road-pair-board .degree-3, [data-id="kim3"] .degree-3 { --degree-ink: #b9521d; }
-.road-pair-board .degree-6, [data-id="kim3"] .degree-6 { --degree-ink: #247248; }
+.road-pair-board .degree-2 { --degree-ink: #1f6feb; }
+.road-pair-board .degree-3 { --degree-ink: #b9521d; }
+.road-pair-board .degree-6 { --degree-ink: #247248; }
 .road-pair-board .mx-deg { color: var(--degree-ink); }
-.road-pair-board .gx-b text { fill: var(--degree-ink); }
-.road-pair-board .gx-b circle { stroke: var(--degree-ink); }
-#k3T { padding-right: 60px; }
-#k3T td:last-child { position: relative; }
-#k3T .kim-degree-label, #k3T .kim-degree-value {
-  position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
-  width: 44px; text-align: center; font: 700 12px var(--sans);
-}
-#k3T .kim-degree-value { width: 24px; margin-left: 10px; padding: 2px 0; border-radius: 6px; background: #f5f5f7; color: var(--degree-ink); font-size: 16px; }
-.kim-degree-label, .kim-degree-value, .kim-degree-nodes { visibility: hidden; }
-.kz-pic.on :is(.kim-degree-label, .kim-degree-value, .kim-degree-nodes) { visibility: visible; }
-.kz-pic.on #k3G > :is(circle, text) { visibility: hidden; }
-.kim-degree-nodes circle { fill: var(--degree-ink); stroke: white; stroke-width: 1.5; }
-.kim-degree-nodes text { fill: white; font: 700 15px var(--sans); }
-.kim-degree-nodes .degree-digit { font-size: 12px; }
+.road-pair-board .gx-b.on circle { fill: var(--degree-ink); stroke: white; }
+.road-pair-board .gx-b.on text { fill: white; }
+.road-pair-board .gx-n:is(.show-degree, .hl) .core { fill: var(--degree-ink); stroke: var(--degree-ink); }
+.road-pair-board .gx-n:is(.show-degree, .hl) text { fill: white; }
 .road-pair-axis { stroke: #ce4235; stroke-width: 4; stroke-dasharray: 11 9; stroke-linecap: round; opacity: 0; }
 .road-pair-axis.visible { opacity: 1; }
 .road-pair-board .mx td.dim { background: #f3f3f5; color: #b8b8bf; }
