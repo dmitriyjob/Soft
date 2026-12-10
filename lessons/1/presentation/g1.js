@@ -749,6 +749,7 @@ W.roadPair = {
     if (s >= 1) {
       m.layout();
       m.degHead(true);
+      m.tag(2, 'Г', s === 1 ? '' : 'ok');
       this.degrees.forEach((degree, i) => m.deg(i, degree, `degree-${degree}`));
       g.vs.forEach(v => {
         const degree = g.deg(v);
@@ -767,7 +768,10 @@ W.roadPair = {
       pairs.slice(0, s - 2).forEach(({ letters, numbers }, i) => {
         const current = i === s - 3;
         letters.forEach(v => g.cls(v, current ? 'hl' : 'ok'));
-        numbers.forEach(n => m.head(n - 1, current ? 'sel' : 'ok'));
+        numbers.forEach(n => {
+          m.head(n - 1, current ? 'sel' : 'ok');
+          m.tag(n - 1, letters.join(' или '), current ? '' : 'ok');
+        });
       });
     }
     if (s === 3) {

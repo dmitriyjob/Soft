@@ -394,7 +394,10 @@ h1 em { font-style: normal; color: var(--accent); }
 .gx-n.mute circle.core { stroke: #D1D1D6; } .gx-n.mute text { fill: #B4B4BB; }
 
 .road-pair-board { display: flex; align-items: center; justify-content: center; gap: 72px; margin: 22px 0; }
-.road-pair-board .mx-wrap { padding: 0 84px 0 0; }
+.road-pair-board .mx-wrap { padding: 0 84px 0 98px; }
+.road-pair-board .mx-l { width: 90px; }
+.road-pair-board .mx-tag { left: auto; right: 0; white-space: nowrap; visibility: hidden; }
+.road-pair-board .mx-tag.on { visibility: visible; }
 .road-pair-board .mx-r { width: 76px; }
 .road-pair-board .mx-deg, .road-pair-board .mx-dh { left: 0; width: 100%; text-align: center; }
 .road-pair-board .degree-2 { --degree-ink: #1f6feb; }
