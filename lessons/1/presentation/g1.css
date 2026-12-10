@@ -407,31 +407,6 @@ h1 em { font-style: normal; color: var(--accent); }
 .tx.instant .tx-map, .tx.instant .tx-v, .tx.instant .tx-e, .tx.instant .tx-w { transition: none !important; }
 .fcard .jam { color: var(--bad); font-weight: 750; }
 
-/* ================= лабиринт ================= */
-.mz-l { flex: none; display: flex; flex-direction: column; gap: 12px; }
-.mz { width: 790px; height: auto; aspect-ratio: 806 / 438; display: block; }
-.mz-side { padding-top: 6px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.mz-btns { display: flex; gap: 12px; align-items: center; }
-.mz-bg { fill: #fff; stroke: var(--line2); stroke-width: 1.5; }
-.mz-c { opacity: 0; transition: opacity .35s; cursor: pointer; }
-.mz.s2 .mz-c { opacity: 1; transition-delay: calc(var(--d) * 26ms); }
-.mz-n { font: 700 13px var(--sans); fill: #7A3510; text-anchor: middle; dominant-baseline: central; opacity: 0; transition: opacity .3s; pointer-events: none; }
-.mz.s2 .mz-n { opacity: .85; transition-delay: calc(var(--d) * 26ms + 80ms); }
-.mz.s3 .mz-n { opacity: .45; }
-.mz-e line { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity .6s; pointer-events: none; }
-.mz.s1 .mz-e line { opacity: .6; } .mz.s2 .mz-e line { opacity: 0; }
-.mz-v circle { fill: var(--accent); opacity: 0; transition: opacity .6s; pointer-events: none; }
-.mz.s1 .mz-v circle { opacity: .9; } .mz.s2 .mz-v circle { opacity: 0; }
-.mz-w { stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; fill: none; transition: opacity .6s; pointer-events: none; }
-.mz.s1 .mz-w { opacity: .18; } .mz.s2 .mz-w { opacity: 1; stroke: #3A2A20; }
-.mz-route { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.mz-case { fill: none; stroke: #fff; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; opacity: .9; pointer-events: none; }
-.mz-route.draw, .mz-case.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: gxDraw 1s ease forwards; }
-.mz-run { pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
-.mz-run circle:first-child { fill: var(--accent); stroke: #fff; stroke-width: 2.5; } .mz-run .eye { fill: #fff; } .mz-run .smile { stroke: #fff; stroke-width: 2; fill: none; stroke-linecap: round; }
-.mz-flag { pointer-events: none; } .mz-flag line { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; } .mz-flag path { fill: var(--ok); }
-.mz.instant * { transition: none !important; }
-
 /* степень */
 .dg-g { flex: none; }
 
