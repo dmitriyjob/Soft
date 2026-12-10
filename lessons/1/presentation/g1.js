@@ -297,11 +297,6 @@ const T2 = {
   disp: { C: [0, 0], E: [420, 0], D: [110, 95], H: [300, 95], G: [520, 145], B: [160, 220], A: [0, 300], F: [420, 300] },
   map: { A: 6, B: 1, C: 7, D: 0, E: 4, F: 3, G: 2, H: 5 }
 };
-const T3 = {
-  n: 7, M: mk(7, [[1, 2, 12], [1, 6, 7], [2, 5, 8], [3, 6, 11], [3, 7, 14], [4, 6, 5], [5, 6, 15], [6, 7, 9]]),
-  nodes: { Б: [925, 416], В: [1063, 416], Д: [953, 468], А: [841, 536], Г: [997, 536], Ж: [1144, 536], Е: [997, 638] },
-  edges: [['А', 'Б'], ['Б', 'В'], ['В', 'Г'], ['Д', 'Г'], ['А', 'Г'], ['Г', 'Ж'], ['Г', 'Е'], ['Е', 'Ж']]
-};
 /* доска разбора: граф + таблица + лучи + наведение */
 class Board {
   constructor(el, T, ids, o = {}) {
@@ -726,72 +721,6 @@ W.solve2 = {
   }
 };
 
-/* ================= симметрия: бабочка ================= */
-function butterfly(svg) {
-  svg.innerHTML = `<defs><linearGradient id="wingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD8BE"/><stop offset="1" stop-color="#E8955E"/></linearGradient></defs>
-  <line class="axis" x1="200" y1="8" x2="200" y2="292"/>
-  <g class="wl"><path class="wing" d="M196 140 C150 40 60 10 34 54 C12 92 60 136 120 150 C64 160 40 214 70 246 C104 280 170 224 196 168 Z"/>
-    <circle class="spot" cx="92" cy="80" r="15"/><circle class="spot" cx="104" cy="214" r="10"/><circle cx="64" cy="66" r="7" fill="#fff"/></g>
-  <g class="wr"><path class="wing" d="M204 140 C250 40 340 10 366 54 C388 92 340 136 280 150 C336 160 360 214 330 246 C296 280 230 224 204 168 Z"/>
-    <circle class="spot" cx="308" cy="80" r="15"/><circle class="spot" cx="296" cy="214" r="10"/><circle cx="336" cy="66" r="7" fill="#fff"/></g>
-  <ellipse class="body" cx="200" cy="154" rx="9" ry="70"/><path d="M196 88 C188 62 176 46 162 40 M204 88 C212 62 224 46 238 40" stroke="#1D1D1F" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-}
-W.sym = {
-  init(el) {
-    this.T = task(); butterfly($('#syFly', el));
-    this.b = new Board(el, T3, { g: '#syG', m: '#syM', b: '#syB' }, { g: { W: 660, H: 400, R: 27 }, m: { cw: 58, ch: 50 } });
-  },
-  leave() { this.T.stop(); },
-  async step(el, s, o) {
-    const k = this.T.next(), alive = () => this.T.alive(k), anim = animOf(o), B = this.b, gv = B.gv, mv = B.mv;
-    B.reset();
-    $('#syFly', el).classList.toggle('on', s === 0); gv.svg.classList.toggle('hide', s === 0); $('#syDemo', el).classList.toggle('on', s === 0);
-    $('#syM', el).style.opacity = s === 0 ? 0 : 1; $('#syM', el).style.transition = 'opacity .5s';
-    const chain = [];
-    const uniq = uniqSet(B.dT);
-    if (s >= 1) { B.degT(d => uniq(d) ? 'uni' : ''); B.degG(d => uniq(d) ? 'uni' : ''); }
-    if (s >= 2) {
-      const cur = s === 2;
-      B.setMap('Г', 5, cur ? '' : 'ok', anim && cur); B.setMap('Д', 3, cur ? '' : 'ok', anim && cur);
-      gv.cls('Г', cur ? 'hl' : 'ok'); gv.cls('Д', cur ? 'hl' : 'ok'); mv.head(5, cur ? 'sel' : 'ok'); mv.head(3, cur ? 'sel' : 'ok');
-      if (cur) { B.beam('Г', 5, anim); B.beam('Д', 3, anim); }
-      chain.push('<span>Г = П6</span>', '<span>Д = П4</span>');
-    }
-    const axis = () => { const p = gv.pos['Г'], e = gv.pos['Е'], j = gv.pos['Ж'], mx = (e[0] + j[0]) / 2, my = (e[1] + j[1]) / 2; const dx = mx - p[0], dy = my - p[1]; const ax = gv.axis(p[0] - dx * .35, p[1] - dy * .35, p[0] + dx * 1.45, p[1] + dy * 1.45); requestAnimationFrame(() => ax.classList.add('on')); };
-    if (s === 3) {
-      B.setMap('Е', 2, '', anim); B.setMap('Ж', 6, '', anim); gv.cls('Е', 'hl'); gv.cls('Ж', 'hl'); mv.head(2, 'sel'); mv.head(6, 'sel');
-      B.answer('Е', 'Ж'); B.beam('Е', 2, anim); B.beam('Ж', 6, anim);
-      chain.push('<span class="cur">Е = П3</span>', '<span class="cur">Ж = П7</span>', '<span class="ans">Е–Ж = 14</span>');
-    }
-    if (s === 4) {
-      axis();
-      const swap = async () => {
-        B.setMap('Е', 6, '', anim); B.setMap('Ж', 2, '', anim); gv.cls('Е', 'hl'); gv.cls('Ж', 'hl'); mv.head(2, 'sel'); mv.head(6, 'sel');
-        B.answer('Е', 'Ж');
-      };
-      if (anim) {
-        B.setMap('Е', 2, ''); B.setMap('Ж', 6, ''); gv.cls('Е', 'hl'); gv.cls('Ж', 'hl'); B.answer('Е', 'Ж');
-        await wait(700); if (!alive()) return;
-        gv.tag('Е', null); gv.tag('Ж', null); mv.tag(2, null); mv.tag(6, null);
-        await wait(350); if (!alive()) return;
-      }
-      await swap(); if (anim) confetti(40);
-      chain.push('<span class="cur">Е = П7</span>', '<span class="cur">Ж = П3</span>', '<span class="ans">Е–Ж = 14</span>');
-    }
-    $('#syCh', el).innerHTML = chain.join('');
-    const C = [
-      ['Симметричный граф — <em>бабочка</em>', 'У бабочки есть ось: левое крыло — зеркало правого. Поменяй их местами — <b>ничего не изменится</b>. С графами так же.'],
-      ['Длина дороги <em>Е–Ж</em>', 'Ставим степени. Уникальные есть: <b>5</b> и <b>1</b>. А двоек — целых пять.'],
-      ['<em>Г</em> = П6, <em>Д</em> = П4', 'Пять дорог — только у Г и П6. Одна дорога — только у Д и П4.'],
-      ['Е и Ж: <em>П3 и П7</em>', 'Е и Ж — соседи Г и соединены друг с другом. Среди соседей П6 так связаны только <b>П3 и П7</b>. Пусть Е = П3, Ж = П7: Е–Ж = <b>14</b>.'],
-      ['А если наоборот? <em>Тоже 14</em>', 'Е = П7, Ж = П3 — и снова <b>14</b>. Е и Ж зеркальны: их не различить, но <b>и не нужно</b>. Ответ один — 14.']
-    ][s];
-    $('#syHead', el).innerHTML = C[0];
-    const c = $('#syCap', el); c.innerHTML = C[1]; c.classList.remove('anim'); void c.offsetWidth; c.classList.add('anim');
-    $('#syEye', el).textContent = s === 0 ? 'Модуль 2' : 'Модуль 2 · задача 80';
-  }
-};
-
 /* ================= симметричная пара пунктов ================= */
 W.roadPair = {
   init(el) {
@@ -808,27 +737,40 @@ W.roadPair = {
     });
     this.matrix.table.setAttribute('aria-label', 'Таблица дорог между пунктами 1–7');
   },
-  step(el, s) {
+  step(el, s, o) {
     const g = this.graph, m = this.matrix;
     g.reset(); m.reset();
     this.axis.classList.toggle('visible', s >= 1);
+    if (s >= 2) {
+      const pairs = [
+        { letters: ['В', 'Ж'], numbers: [4, 5] },
+        { letters: ['А', 'Д'], numbers: [1, 2] },
+        { letters: ['Б', 'Е'], numbers: [6, 7] }
+      ];
+      pairs.slice(0, s - 1).forEach(({ letters, numbers }, i) => {
+        const current = i === s - 2;
+        letters.forEach(v => g.cls(v, current ? 'hl' : 'ok'));
+        numbers.forEach(n => m.head(n - 1, current ? 'sel' : 'ok'));
+      });
+    }
     if (s === 2) {
-      g.cls('Г', 'hl'); m.row(2, 'band'); m.head(2, 'sel');
-    }
-    if (s >= 3) {
-      g.cls('Г', 'dim'); g.nbrs('Г').forEach(v => g.ecls('Г', v, 'dim'));
-      m.row(2, 'dim'); m.col(2, 'dim');
-    }
-    if (s === 4) {
-      g.cls('Б', 'hl'); g.cls('Е', 'hl'); g.ecls('Б', 'Е', 'hl');
-      m.head(5, 'sel'); m.head(6, 'sel'); m.pair(5, 6, 'hl');
+      ['В', 'Ж'].forEach(v => g.nbrs(v).forEach(u => g.ecls(v, u, 'hl')));
+      [3, 4].forEach(i => m.td[i].forEach((cell, j) => {
+        if (cell.textContent) m.cls(i, j, 'hl');
+      }));
+    } else if (s === 3) {
+      g.ecls('В', 'А', 'hl'); g.ecls('Ж', 'Д', 'hl');
+      m.pair(3, 0, 'hl'); m.pair(4, 1, 'hl');
+    } else if (s === 4) {
+      g.ecls('Б', 'Е', 'hl'); m.pair(5, 6, 'hl');
+      if (animOf(o)) confetti(70);
     }
     $('#pairCaption', el).innerHTML = [
-      'Буквы на схеме и номера в таблице обозначают одни и те же семь пунктов. Найдите пару номеров для Б и Е.',
-      '<b>Ось симметрии.</b> Если отразить граф относительно пунктира, Б и Е поменяются местами, как А и Д, В и Ж. Г останется на месте.',
-      '<b>Г — это пункт 3.</b> Из Г выходят шесть дорог. Только в строке 3 стоят шесть звёздочек.',
-      '<b>Мысленно уберём Г и пункт 3.</b> На схеме останется цепочка В–А–Б–Е–Д–Ж, а в таблице — 4–1–7–6–2–5. Каждая соседняя пара в цепочке соединена дорогой.',
-      '<b>Ответ: 67.</b> Б и Е — две средние вершины цепочки. В таблице это 7 и 6. При отражении они меняются местами, а в порядке возрастания получаем 67.'
+      'Найдите в таблице номера пунктов Б и Е.',
+      '<b>Ось симметрии.</b> Пунктир делит граф на две зеркальные половины. При отражении Г остаётся на месте.',
+      '<b>В и Ж — пункты 4 и 5.</b> Из В и Ж выходят ровно по две дороги. Только в строках 4 и 5 по две звёздочки.',
+      '<b>А и Д — пункты 1 и 2.</b> Общий сосед В и Ж — это Г (пункт 3). Другие соседи — А и Д. У пункта 4 это 1, у пункта 5 — 2.',
+      '<b>Б и Е — пункты 6 и 7.</b> Остались два номера. При отражении Б и Е меняются местами. Записываем номера по возрастанию. <b>Ответ: 67.</b>'
     ][s];
   }
 };
@@ -837,6 +779,6 @@ W.roadPair = {
 const _mxInit = W.matrix.init;
 W.matrix.init = function (el) { _mxInit.call(this, el); this.st = { map: { А: 0, Б: 1, В: 2 } }; linkHover(this.gv, this.mv, this.st); };
 
-window.G1 = { GraphView, MatrixView, Board, Beams, T1, T2, T3, $, $$, S, H, P, wait, reduced, task, animOf, confetti, shuffle, fitPts, uniqSet, segDist, linkHover, mk, degsM, nbrsM };
+window.G1 = { GraphView, MatrixView, Board, Beams, T1, T2, $, $$, S, H, P, wait, reduced, task, animOf, confetti, shuffle, fitPts, uniqSet, segDist, linkHover, mk, degsM, nbrsM };
 window.DECK = { sections: { 1: 'Граф', 2: 'Степень', 3: 'Таблица', 4: 'Задание', 5: 'Симметрия', 6: 'Итоги' }, key: 'soft:interactive:1:v1', prefix: 'soft1', widgets: W };
 })();
