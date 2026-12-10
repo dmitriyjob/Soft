@@ -392,3 +392,10 @@ h1 em { font-style: normal; color: var(--accent); }
 .dg-g { flex: none; }
 
 .gx-n.mute circle.core { stroke: #D1D1D6; } .gx-n.mute text { fill: #B4B4BB; }
+
+.road-pair-board { display: flex; align-items: center; justify-content: center; gap: 72px; margin: 22px 0; }
+.road-pair-board .mx-wrap { padding: 0; }
+.road-pair-axis { stroke: #ce4235; stroke-width: 4; stroke-dasharray: 11 9; stroke-linecap: round; opacity: 0; }
+.road-pair-axis.visible { opacity: 1; }
+.road-pair-board .mx td.dim { background: #f3f3f5; color: #b8b8bf; }
+.road-pair-caption { font-size: 26px; line-height: 1.4; max-width: 1220px; margin: 0 auto; }

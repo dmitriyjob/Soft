@@ -302,12 +302,6 @@ const T3 = {
   nodes: { Б: [925, 416], В: [1063, 416], Д: [953, 468], А: [841, 536], Г: [997, 536], Ж: [1144, 536], Е: [997, 638] },
   edges: [['А', 'Б'], ['Б', 'В'], ['В', 'Г'], ['Д', 'Г'], ['А', 'Г'], ['Г', 'Ж'], ['Г', 'Е'], ['Е', 'Ж']]
 };
-const T4 = {
-  n: 7, M: mk(7, [[1, 2, 10], [1, 3, 15], [2, 4, 13], [2, 5, 17], [3, 5, 19], [3, 7, 9], [4, 5, 10], [4, 6, 20], [4, 7, 11], [5, 7, 20], [6, 7, 25]]),
-  nodes: { А: [811, 580], Б: [927, 465], Д: [1167, 465], Г: [1051, 578], Ж: [1297, 576], В: [927, 688], Е: [1168, 688] },
-  edges: [['А', 'Б'], ['А', 'В'], ['Б', 'Д'], ['Б', 'Г'], ['В', 'Г'], ['В', 'Е'], ['Г', 'Д'], ['Г', 'Е'], ['Д', 'Е'], ['Д', 'Ж'], ['Е', 'Ж']]
-};
-
 /* доска разбора: граф + таблица + лучи + наведение */
 class Board {
   constructor(el, T, ids, o = {}) {
@@ -798,57 +792,44 @@ W.sym = {
   }
 };
 
-/* ================= дополнительное условие ================= */
-const C_BAD = { А: 0, Ж: 5, Г: 4, Д: 6, Е: 3, Б: 2, В: 1 };
-const C_OK = { А: 0, Ж: 5, Г: 4, Д: 3, Е: 6, Б: 1, В: 2 };
-W.cond = {
-  init(el) { this.T = task(); this.b = new Board(el, T4, { g: '#cdG', m: '#cdM', b: '#cdB' }, { g: { W: 660, H: 390, R: 27 }, m: { cw: 58, ch: 50 } }); },
-  leave() { this.T.stop(); },
-  async step(el, s, o) {
-    const k = this.T.next(), alive = () => this.T.alive(k), anim = animOf(o), B = this.b, gv = B.gv, mv = B.mv, M = B.M;
-    B.reset();
-    const chain = [];
-    const axis = () => { const a = gv.pos['А'], j = gv.pos['Ж']; const ax = gv.axis(a[0] - 40, a[1], j[0] + 40, j[1]); requestAnimationFrame(() => ax.classList.add('on')); };
-    if (s >= 1) { B.degT(); B.degG(); axis(); }
-    const fixed = ['А', 'Ж', 'Г'];
-    if (s >= 2) {
-      fixed.forEach(v => { B.setMap(v, C_OK[v], s === 2 ? '' : 'ok', anim && s === 2); gv.cls(v, s === 2 ? 'hl' : 'ok'); mv.head(C_OK[v], s === 2 ? 'sel' : 'ok'); });
-      chain.push('<span>А = П1</span>', '<span>Ж = П6</span>', '<span>Г = П5</span>');
-      if (s === 2) B.beam('Г', 4, anim);
+/* ================= симметричная пара пунктов ================= */
+W.roadPair = {
+  init(el) {
+    const pos = { А: [220, 41.44], В: [380, 41.44], Г: [300, 180], Б: [140, 180],
+      Ж: [460, 180], Е: [220, 318.56], Д: [380, 318.56] };
+    const rim = ['В', 'А', 'Б', 'Е', 'Д', 'Ж'];
+    const edges = rim.map(v => ['Г', v]).concat(rim.slice(1).map((v, i) => [rim[i], v]));
+    this.graph = new GraphView($('#pairGraph', el), { pos, edges, W: 600, H: 360, R: 21 });
+    this.axis = S('line', { x1: 72, y1: 311.64, x2: 528, y2: 48.36, class: 'road-pair-axis' }, this.graph.L.e);
+    const rows = [[3, 4, 7], [3, 5, 6], [1, 2, 4, 5, 6, 7], [1, 3], [2, 3], [2, 3, 7], [1, 3, 6]];
+    this.matrix = new MatrixView($('#pairMatrix', el), {
+      n: rows.length, labels: i => String(i + 1), val: (i, j) => rows[i].includes(j + 1) ? '✶' : '',
+      cw: 57, ch: 43, fh: 20, fc: 24, deg: false
+    });
+    this.matrix.table.setAttribute('aria-label', 'Таблица дорог между пунктами 1–7');
+  },
+  step(el, s) {
+    const g = this.graph, m = this.matrix;
+    g.reset(); m.reset();
+    this.axis.classList.toggle('visible', s >= 1);
+    if (s === 2) {
+      g.cls('Г', 'hl'); m.row(2, 'band'); m.head(2, 'sel');
     }
-    const lay = (L, cls) => { ['Д', 'Е', 'Б', 'В'].forEach(v => { B.setMap(v, L[v], cls, anim); gv.cls(v, 'hl'); mv.head(L[v], 'sel'); }); };
-    const cmp = L => {
-      const gd = M[L.Г][L.Д], ge = M[L.Г][L.Е];
-      gv.ecls('Г', 'Д', 'hl'); gv.ecls('Г', 'Е', 'blue'); mv.pair(L.Г, L.Д, 'hl', 'mir'); mv.pair(L.Г, L.Е, 'nb', 'nb');
-      return [gd, ge];
-    };
-    if (s === 3) {
-      lay(C_BAD, ''); const [gd, ge] = cmp(C_BAD);
-      chain.push(`<span>Д = П7</span>`, `<span>Е = П4</span>`, `<span class="bad">ГД = ${gd} &lt; ГЕ = ${ge}</span>`);
-      if (anim) { await wait(900); if (!alive()) return; gv.shake('Д'); gv.shake('Е'); }
+    if (s >= 3) {
+      g.cls('Г', 'dim'); g.nbrs('Г').forEach(v => g.ecls('Г', v, 'dim'));
+      m.row(2, 'dim'); m.col(2, 'dim');
     }
     if (s === 4) {
-      if (anim) {
-        lay(C_BAD, 'bad'); cmp(C_BAD); await wait(700); if (!alive()) return;
-        ['Д', 'Е', 'Б', 'В'].forEach(v => gv.tag(v, null)); mv.clear('hl', 'mir', 'nb', 'sel'); gv.clear('hl', 'blue');
-        [0, 1, 2, 3, 4, 5, 6].forEach(i => { if (!fixed.some(v => C_OK[v] === i)) mv.tag(i, null); });
-        await wait(400); if (!alive()) return;
-      }
-      lay(C_OK, 'ok'); const [gd, ge] = cmp(C_OK);
-      gv.ecls('А', 'Б', 'ans'); mv.pair(0, 1, 'ans', 'mir');
-      chain.push(`<span class="ok">ГД = ${gd} &lt; ГЕ = ${ge}</span>`, '<span>Б = П2</span>', `<span class="ans">А–Б = ${M[0][1]}</span>`);
-      if (anim) confetti(60);
+      g.cls('Б', 'hl'); g.cls('Е', 'hl'); g.ecls('Б', 'Е', 'hl');
+      m.head(5, 'sel'); m.head(6, 'sel'); m.pair(5, 6, 'hl');
     }
-    $('#cdCh', el).innerHTML = chain.join('');
-    const C = [
-      ['Длина <em>А–Б</em>, если <span class="nw">ГД &lt; ГЕ</span>', 'Новое — <b>дополнительное условие</b>. Зачем оно? Сейчас увидим.'],
-      ['Граф — <em>зеркальный</em>', 'Ось проходит через А, Г и Ж. Верх и низ одинаковые: Б ↔ В, Д ↔ Е. Степени: двойки, тройки и четвёрки.'],
-      ['Ось на месте: <em>А, Ж, Г</em>', 'А — двойка с соседями-тройками → <b>П1</b>. Ж — двойка с соседями-четвёрками → <b>П6</b>. Г — четвёрка, у которой нет соседа-двойки → <b>П5</b>.'],
-      ['Первая расстановка: <span class="no nw">не подходит</span>', 'Пусть Д = П7, Е = П4. Тогда ГД = 20, ГЕ = 10. А по условию ГД должно быть <b>меньше</b> ГЕ — <span class="no">мимо</span>.'],
-      ['Переворачиваем бабочку → <em>10</em>', 'Меняем верх и низ: Д = П4, Е = П7. Теперь ГД = 10 &lt; ГЕ = 20 <span class="ok">✓</span> Тогда Б = П2, и А–Б = П1–П2 = <b>10</b>.']
+    $('#pairCaption', el).innerHTML = [
+      'Буквы на схеме и номера в таблице обозначают одни и те же семь пунктов. Найдите пару номеров для Б и Е.',
+      '<b>Ось симметрии.</b> Если отразить граф относительно пунктира, Б и Е поменяются местами, как А и Д, В и Ж. Г останется на месте.',
+      '<b>Г — это пункт 3.</b> Из Г выходят шесть дорог. Только в строке 3 стоят шесть звёздочек.',
+      '<b>Мысленно уберём Г и пункт 3.</b> На схеме останется цепочка В–А–Б–Е–Д–Ж, а в таблице — 4–1–7–6–2–5. Каждая соседняя пара в цепочке соединена дорогой.',
+      '<b>Ответ: 67.</b> Б и Е — две средние вершины цепочки. В таблице это 7 и 6. При отражении они меняются местами, а в порядке возрастания получаем 67.'
     ][s];
-    $('#cdHead', el).innerHTML = C[0];
-    const c = $('#cdCap', el); c.innerHTML = C[1]; c.classList.remove('anim'); void c.offsetWidth; c.classList.add('anim');
   }
 };
 
@@ -856,6 +837,6 @@ W.cond = {
 const _mxInit = W.matrix.init;
 W.matrix.init = function (el) { _mxInit.call(this, el); this.st = { map: { А: 0, Б: 1, В: 2 } }; linkHover(this.gv, this.mv, this.st); };
 
-window.G1 = { GraphView, MatrixView, Board, Beams, T1, T2, T3, T4, $, $$, S, H, P, wait, reduced, task, animOf, confetti, shuffle, fitPts, uniqSet, segDist, linkHover, mk, degsM, nbrsM };
+window.G1 = { GraphView, MatrixView, Board, Beams, T1, T2, T3, $, $$, S, H, P, wait, reduced, task, animOf, confetti, shuffle, fitPts, uniqSet, segDist, linkHover, mk, degsM, nbrsM };
 window.DECK = { sections: { 1: 'Граф', 2: 'Степень', 3: 'Таблица', 4: 'Задание', 5: 'Симметрия', 6: 'Итоги' }, key: 'soft:interactive:1:v1', prefix: 'soft1', widgets: W };
 })();
