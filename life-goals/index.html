@@ -24,13 +24,36 @@
       padding: clamp(16px, 4vw, 64px);
     }
     [hidden] { display: none; }
-    h1 {
-      margin: 0;
-      font: 400 clamp(34px, min(7.7vw, 13vh), 108px)/1.08 Georgia, "Times New Roman", serif;
-      text-align: center;
-      letter-spacing: -.035em;
+    #s1 { padding: 16px; }
+    .phone {
+      width: min(390px, 100%, calc((100dvh - 100px) * .5625));
+      aspect-ratio: 9 / 16;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 6px solid #252423;
+      border-radius: 12% / 6.75%;
+      background: #101010;
+      box-shadow: 0 0 0 2px #8c8984, 0 16px 38px #352a1d35;
     }
-    h1 span { display: block; }
+    .reels { position: absolute; inset: 0; touch-action: none; overflow: hidden; }
+    .reels video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #111; }
+    .reels video:not(.active) { visibility: hidden; }
+    .phone::before, .phone::after { content: ""; z-index: 3; position: absolute; left: 50%; transform: translateX(-50%); pointer-events: none; }
+    .phone::before { top: 1.8%; width: 22%; height: 3.2%; border-radius: 99px; background: #151515; }
+    .phone::after { bottom: 1%; width: 26%; height: 4px; background: white; border-radius: 4px; }
+    .phone-tools {
+      position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: center;
+      gap: 4px; padding: 16px 12px 12px; color: white; background: linear-gradient(transparent, #0009);
+      pointer-events: none;
+    }
+    .phone-tools button { pointer-events: auto; font-size: 19px; }
+    .reel-position { flex: 1; display: flex; gap: 4px; }
+    .reel-position i { height: 3px; flex: 1; border-radius: 4px; background: #ffffff60; }
+    .reel-position i.active { background: white; }
+    .phone-tools svg { width: 21px; height: 21px; fill: currentColor; vertical-align: middle; }
+    .phone-tools button[aria-pressed="true"] .off-icon,
+    .phone-tools button[aria-pressed="false"] .on-icon { display: none; }
     body:has(#s6:not([hidden])) { background: #10233f; color: #fff; }
     body:has(#s6:not([hidden])) nav { color: #d3ddeb; }
     .reflection {
@@ -97,7 +120,21 @@
 <body>
   <main aria-label="Презентация">
     <section class="slide" id="s1" aria-label="Слайд 1">
-      <h1 class="reveal">Истинные цели <span>и как их найти?</span></h1>
+      <div class="phone" role="group" aria-label="Телефон с лентой из двух видео">
+        <div class="reels" tabindex="0" role="region" aria-label="Видеолента. Листайте вверх или вниз.">
+          <video class="active" src="reel-1.mp4" preload="metadata" playsinline muted aria-label="Первое видео"></video>
+          <video src="reel-2.mp4" preload="metadata" playsinline muted aria-label="Второе видео"></video>
+        </div>
+        <div class="phone-tools">
+          <button type="button" id="reel-play" aria-label="Воспроизведение" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="off-icon" d="M7 3v18l14-9z"/><path class="on-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+          </button>
+          <span class="reel-position" aria-hidden="true"><i class="active"></i><i></i></span>
+          <button type="button" id="reel-sound" aria-label="Звук" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="off-icon" d="m16 9 6 6m0-6-6 6"/><path class="on-icon" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></g></svg>
+          </button>
+        </div>
+      </div>
     </section>
     <section class="slide" id="s2" aria-label="Слайд 2" hidden></section>
     <section class="slide" id="s3" aria-label="Слайд 3" hidden></section>
@@ -137,6 +174,101 @@
     const total = String(slides.length).padStart(2, '0');
     let current = 0;
 
+    const feed = document.querySelector('.reels');
+    const clips = Array.from(feed.querySelectorAll('video'));
+    const marks = document.querySelectorAll('.reel-position i');
+    const playButton = document.getElementById('reel-play');
+    const soundButton = document.getElementById('reel-sound');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let clipIndex = 0;
+    let pausedByUser = false;
+
+    function syncPlayback() {
+      clips.forEach((video, index) => {
+        if (index === clipIndex && current === 0 && !document.hidden && !pausedByUser) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }
+
+    function scrollReel(direction) {
+      const previous = clips[clipIndex];
+      clipIndex = (clipIndex + direction + clips.length) % clips.length;
+      const incoming = clips[clipIndex];
+      clips.forEach(video => video.getAnimations().forEach(animation => animation.cancel()));
+      previous.classList.remove('active');
+      incoming.classList.add('active');
+      incoming.currentTime = 0;
+      marks.forEach((mark, i) => mark.classList.toggle('active', i === clipIndex));
+      if (!reducedMotion.matches) {
+        const timing = { duration: 380, easing: 'cubic-bezier(.22,.8,.25,1)' };
+        previous.animate([{ visibility: 'visible', transform: 'translateY(0)' },
+          { visibility: 'visible', transform: `translateY(${-100 * direction}%)` }], timing);
+        incoming.animate([{ transform: `translateY(${100 * direction}%)` }, { transform: 'translateY(0)' }], timing);
+      }
+      syncPlayback();
+    }
+
+    function updatePlayButton() {
+      playButton.setAttribute('aria-pressed', String(!clips[clipIndex].paused));
+    }
+    clips.forEach(video => {
+      video.addEventListener('ended', () => {
+        if (video === clips[clipIndex] && current === 0 && !document.hidden) scrollReel(1);
+      });
+      video.addEventListener('play', updatePlayButton);
+      video.addEventListener('pause', updatePlayButton);
+    });
+    playButton.addEventListener('click', () => {
+      pausedByUser = !clips[clipIndex].paused;
+      syncPlayback();
+    });
+    soundButton.addEventListener('click', () => {
+      const muted = !clips[clipIndex].muted;
+      clips.forEach(video => { video.muted = muted; });
+      soundButton.setAttribute('aria-pressed', String(!muted));
+      syncPlayback();
+    });
+    let startY;
+    feed.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      startY = event.clientY;
+      feed.setPointerCapture(event.pointerId);
+    });
+    feed.addEventListener('pointerup', event => {
+      if (!event.isPrimary || startY === undefined) return;
+      const distance = startY - event.clientY;
+      startY = undefined;
+      if (Math.abs(distance) > 28) scrollReel(Math.sign(distance));
+    });
+    feed.addEventListener('pointercancel', () => { startY = undefined; });
+    let lastWheel = -Infinity;
+    let wheelDistance = 0;
+    let wheelScrolled = false;
+    feed.addEventListener('wheel', event => {
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel > 180) {
+        wheelDistance = 0;
+        wheelScrolled = false;
+      }
+      lastWheel = now;
+      wheelDistance += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? feed.clientHeight : 1);
+      if (!wheelScrolled && Math.abs(wheelDistance) >= 24) {
+        wheelScrolled = true;
+        scrollReel(Math.sign(wheelDistance));
+      }
+    }, { passive: false });
+    feed.addEventListener('keydown', event => {
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        scrollReel(event.key === 'ArrowDown' ? 1 : -1);
+      }
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+
     function showSlide() {
       const match = slides.findIndex(slide => '#' + slide.id === location.hash);
       current = Math.max(0, match);
@@ -144,6 +276,7 @@
       counter.textContent = String(current + 1).padStart(2, '0') + '/' + total;
       prev.disabled = current === 0;
       next.disabled = current === slides.length - 1;
+      syncPlayback();
     }
 
     function move(step) {
