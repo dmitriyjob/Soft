@@ -140,14 +140,14 @@
     <div class="eyebrow">Попробуй сам</div>
     <h1>Граф <em>⇄</em> таблица</h1>
     <div class="row" style="gap:56px;align-items:flex-start">
-      <div class="sb-l">
-        <svg class="gx sb-g" id="sbG" width="600" height="440"></svg>
-        <p class="small sb-hint">Кликни вершину, потом другую — появится дорога. Кликни клетку таблицы — тоже.</p>
-      </div>
       <div class="col">
         <div class="mx-wrap" id="sbM"></div>
         <div class="sb-stats" id="sbStats"></div>
         <div class="sb-btns"><button class="btn" id="sbRand">Случайный граф</button><button class="btn" id="sbClear">Очистить</button></div>
+      </div>
+      <div class="sb-l">
+        <svg class="gx sb-g" id="sbG" width="600" height="440"></svg>
+        <p class="small sb-hint">Кликни вершину, потом другую — появится дорога. Кликни клетку таблицы — тоже.</p>
       </div>
     </div>
   </section>
@@ -174,8 +174,8 @@
     <div class="kimv"><div class="kimp">
       <div class="kim-hd"><span>ЕГЭ · ИНФОРМАТИКА, 11 класс</span><span>Задание 1</span></div>
       <div class="kim-task"><div class="kim-n">1</div><div class="kim-body">
-        <div class="kz"><p>На рисунке справа схема дорог Н-ского района изображена в виде графа, в таблице содержатся <span class="kmark">сведения о длинах этих дорог</span> (в километрах).</p></div>
-        <div class="kz kz-pic"><div class="kim-pic"><div id="k1T"></div><svg id="k1G" class="kg"></svg></div></div>
+        <div class="kz"><p>На рисунке слева схема дорог Н-ского района изображена в виде графа, в таблице содержатся <span class="kmark">сведения о длинах этих дорог</span> (в километрах).</p></div>
+        <div class="kz kz-pic"><div class="kim-pic"><svg id="k1G" class="kg"></svg><div id="k1T"></div></div></div>
         <div class="kz"><p>Так как таблицу и схему рисовали независимо друг от друга, то <span class="kmark">нумерация населённых пунктов в таблице никак не связана с буквенными обозначениями на графе</span>. Определите, какова <span class="kmark">длина дороги из пункта В в пункт Г</span>.</p>
         <p class="kans">Ответ: <i></i></p></div>
       </div></div>
@@ -187,8 +187,8 @@
     <div class="eyebrow" id="s1Eye">Разбор</div>
     <h1 id="s1Head">Длина дороги <em>В–Г</em></h1>
     <div class="sv">
-      <div class="sv-l"><svg class="gx sv-g" id="s1G"></svg><div class="cap" id="s1Cap"></div></div>
       <div class="sv-r"><div class="mx-wrap" id="s1M"></div><div class="chain" id="s1Ch"></div></div>
+      <div class="sv-l"><svg class="gx sv-g" id="s1G"></svg><div class="cap" id="s1Cap"></div></div>
     </div>
     <svg class="beams" id="s1B"></svg>
   </section>
@@ -198,7 +198,7 @@
       <div class="kim-hd"><span>ЕГЭ-2022 · ИНФОРМАТИКА</span><span>Задание 1 (132)</span></div>
       <div class="kim-task"><div class="kim-n">1</div><div class="kim-body">
         <div class="kz"><p>На рисунке схема дорог Н-ского района изображена в виде графа, в таблице содержатся данные о протяжённости дорог между населёнными пунктами (в километрах).</p></div>
-        <div class="kz kz-pic"><div class="kim-pic"><div id="k2T"></div><svg id="k2G" class="kg"></svg></div></div>
+        <div class="kz kz-pic"><div class="kim-pic"><svg id="k2G" class="kg"></svg><div id="k2T"></div></div></div>
         <div class="kz"><p>Так как таблицу и схему рисовали независимо друг от друга, то нумерация населённых пунктов в таблице никак не связана с буквенными обозначениями на графе. Определите, какова <span class="kmark">сумма протяжённостей дорог из пункта A в пункт B и из пункта H в пункт D</span>.</p>
         <p class="kans">Ответ: <i></i></p></div>
       </div></div>
@@ -210,8 +210,8 @@
     <div class="eyebrow" id="s2Eye">Разбор · ЕГЭ-2022</div>
     <h1 id="s2Head">Сумма <em>A–B</em> + <em>H–D</em></h1>
     <div class="sv">
-      <div class="sv-l"><svg class="gx sv-g" id="s2G"></svg><div class="cap" id="s2Cap"></div></div>
       <div class="sv-r"><div class="mx-wrap" id="s2M"></div><div class="chain" id="s2Ch"></div></div>
+      <div class="sv-l"><svg class="gx sv-g" id="s2G"></svg><div class="cap" id="s2Cap"></div></div>
     </div>
     <svg class="beams" id="s2B"></svg>
     <div class="asks"><div class="ask"><button><i>?</i>А можно быстрее?</button><div class="ans">Можно. На рисунке дорога <b>H–D</b> — единственная, где встретились две «двойки». В таблице такая тоже одна: <b>П1–П6 = 13</b>. Половина ответа — за секунду. Но полный перебор надёжнее: он проверяет каждую дорогу.</div></div></div>
@@ -222,10 +222,6 @@
     <div class="eyebrow" id="syEye">Модуль 2</div>
     <h1 id="syHead">Симметричный граф — <em>бабочка</em></h1>
     <div class="sv">
-      <div class="sv-l">
-        <svg class="bfly" id="syFly" viewBox="0 0 400 300"></svg>
-        <svg class="gx sv-g" id="syG"></svg><div class="cap" id="syCap"></div>
-      </div>
       <div class="sv-r" style="position:relative"><div class="mx-wrap" id="syM"></div><div class="chain" id="syCh"></div>
         <div class="sydemo" id="syDemo">
           <div class="sd-row"><svg viewBox="0 0 300 70"><line x1="40" y1="35" x2="260" y2="35"/><text class="w" x="150" y="22">10 км</text><circle cx="40" cy="35" r="26"/><text x="40" y="36">1</text><circle cx="260" cy="35" r="26"/><text x="260" y="36">2</text></svg></div>
@@ -233,6 +229,10 @@
           <div class="sd-row"><svg viewBox="0 0 300 70"><line x1="40" y1="35" x2="260" y2="35"/><text class="w" x="150" y="22">10 км</text><circle cx="40" cy="35" r="26"/><text x="40" y="36">2</text><circle cx="260" cy="35" r="26"/><text x="260" y="36">1</text></svg></div>
           <p>Дорога та же — и длина та же. Симметричные вершины можно менять местами: <b>ответ не меняется</b>.</p>
         </div>
+      </div>
+      <div class="sv-l">
+        <svg class="bfly" id="syFly" viewBox="0 0 400 300"></svg>
+        <svg class="gx sv-g" id="syG"></svg><div class="cap" id="syCap"></div>
       </div>
     </div>
     <svg class="beams" id="syB"></svg>
@@ -244,8 +244,8 @@
     <h1>Какие номера у <em>Б и Е?</em></h1>
     <p class="lead">Звёздочка означает прямую дорогу между пунктами. Запишите два номера в порядке возрастания без пробелов.</p>
     <div class="road-pair-board">
-      <div id="pairMatrix"></div>
       <svg id="pairGraph" role="img" aria-label="Граф дорог: Г соединена со всеми шестью пунктами, а по краю проходит цепочка В–А–Б–Е–Д–Ж."></svg>
+      <div id="pairMatrix"></div>
     </div>
     <div class="road-pair-caption" id="pairCaption" aria-live="polite"></div>
   </section>
