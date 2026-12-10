@@ -744,8 +744,11 @@ W.roadPair = {
     if (s >= 1) {
       m.layout();
       m.degHead(true);
-      this.degrees.forEach((degree, i) => m.deg(i, degree));
-      g.vs.forEach(v => g.badge(v, g.deg(v)));
+      this.degrees.forEach((degree, i) => m.deg(i, degree, `degree-${degree}`));
+      g.vs.forEach(v => {
+        const degree = g.deg(v);
+        g.badge(v, degree, `degree-${degree}`);
+      });
     }
     this.axis.classList.toggle('visible', s >= 2);
     if (s >= 3) {
