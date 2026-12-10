@@ -270,25 +270,6 @@ h1 em { font-style: normal; color: var(--accent); }
 .sv-g.hide { opacity: 0; }
 .sv-g { transition: opacity .5s; }
 
-/* ================= тренажёр ================= */
-.tr-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
-.tr-top h1 { margin-bottom: 10px; }
-.tr-mode { display: flex; background: #E8E8EC; border-radius: 12px; padding: 4px; margin-bottom: 18px; }
-.tr-mode button { border: 0; background: none; padding: 10px 16px; border-radius: 9px; font-size: 16px; font-weight: 650; color: var(--muted); }
-.tr-mode button.on { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
-.tr-sv { margin-top: 0; }
-.tr-msg { font-size: 19px; line-height: 1.45; color: var(--muted); min-height: 56px; max-width: 640px; }
-.tr-msg b { color: var(--accent); } .tr-msg .ok { color: var(--ok); font-weight: 750; } .tr-msg .no { color: var(--bad); font-weight: 750; }
-.tr-ans { display: flex; gap: 10px; align-items: center; }
-.tr-ans input { width: 170px; height: 54px; border-radius: 14px; border: 1.5px solid var(--line); padding: 0 16px; font: 700 24px var(--sans); color: var(--ink); background: #fff; outline: none; }
-.tr-ans input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(185,82,29,.15); }
-.tr-ans input.ok { border-color: var(--ok); background: #E3F4EA; color: var(--ok); }
-.tr-ans input.bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); animation: shake .4s; }
-.tr-btns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.tr-btns .btn { height: 44px; font-size: 15px; padding: 0 16px; }
-.tr-btns .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-.tr-score { font-size: 15px; color: var(--muted); font-weight: 650; margin-left: 6px; }
-
 /* ================= алгоритм ================= */
 .algo { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .algo li { display: flex; gap: 18px; align-items: flex-start; background: #fff; border: 1px solid var(--line2); border-radius: 18px; padding: 14px 20px; }

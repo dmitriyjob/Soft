@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Задание 1 · Графы — Soft</title>
-<meta name="description" content="Интерактивный урок: задание 1 ЕГЭ по информатике. Граф и таблица, степени вершин, сопоставление, симметричные графы, тренажёр.">
+<meta name="description" content="Интерактивный урок: задание 1 ЕГЭ по информатике. Граф и таблица, степени вершин, сопоставление, симметричные графы.">
 <meta name="theme-color" content="#F5F5F7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B9521D'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial' font-size='23' font-weight='700' fill='white'%3Ei%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css?v=efc3f98612a9">
-<link rel="stylesheet" href="./g1.css?v=9892e6b18810">
+<link rel="stylesheet" href="./g1.css?v=38d8deec371a">
 <link rel="stylesheet" href="./viewer.css?v=00a77e6ecef2">
 </head>
 <body data-home="../../">
@@ -26,7 +26,7 @@
         <h1 style="font-size:88px">Схема<br>и <em>таблица</em></h1>
         <p class="lead" style="max-width:480px">Один и тот же граф нарисовали два раза — буквами и номерами. Сегодня научимся понимать, кто есть кто.</p>
         <div class="tplan">
-          <span><i>01</i>Граф</span><span><i>02</i>Степень</span><span><i>03</i>Таблица</span><span><i>04</i>Задание</span><span><i>05</i>Симметрия</span><span><i>06</i>Практика</span>
+          <span><i>01</i>Граф</span><span><i>02</i>Степень</span><span><i>03</i>Таблица</span><span><i>04</i>Задание</span><span><i>05</i>Симметрия</span><span><i>06</i>Итоги</span>
         </div>
         <div class="kbhint"><span><kbd>→</kbd>листать</span><span><kbd>N</kbd>пояснения</span><span><kbd>?</kbd>все клавиши</span></div>
       </div>
@@ -250,31 +250,7 @@
     <div class="asks"><div class="ask"><button><i>?</i>«Откуда — куда»: это важно?</button><div class="ans">В этой задаче таблица симметрична — каждая дорога записана дважды, туда и обратно. Значит, дороги двусторонние, и «откуда — куда» ничего не меняет.</div></div></div>
   </section>
 
-  <!-- ============ 06 · ПРАКТИКА ============ -->
-  <section class="slide" data-sec="6" data-id="trainer" data-title="Тренажёр: сопоставь сам" data-steps="0" data-w="trainer">
-    <div class="tr-top">
-      <div><div class="eyebrow">Тренажёр · задачи бесконечные</div><h1 id="trHead">Найди длину дороги <em>?</em></h1></div>
-      <div class="tr-mode" id="trMode"><button data-m="easy">Разминка</button><button data-m="exam">Как на ЕГЭ</button></div>
-    </div>
-    <div class="sv tr-sv">
-      <div class="sv-l"><svg class="gx sv-g" id="trG"></svg><div class="tr-msg" id="trMsg"></div></div>
-      <div class="sv-r">
-        <div class="mx-wrap" id="trM"></div>
-        <div class="tr-ans"><input id="trIn" inputmode="numeric" autocomplete="off" placeholder="Ответ"><button class="btn pri" id="trCheck">Проверить</button></div>
-        <div class="tr-btns"><button class="btn" id="trDeg">Степени</button><button class="btn" id="trHint">Подсказка</button><button class="btn" id="trSolve">Решение</button><button class="btn" id="trNew">Новая задача</button><span class="tr-score" id="trScore"></span></div>
-      </div>
-    </div>
-    <svg class="beams" id="trB"></svg>
-  </section>
-
-  <section class="slide" data-sec="6" data-id="quiz" data-title="Проверь себя" data-steps="6" data-w="quiz" data-btn="Следующий вопрос">
-    <div style="display:flex;align-items:center;justify-content:space-between">
-      <div class="eyebrow" id="qzNum">Вопрос 1 из 6</div>
-      <div class="dots" id="qzDots"></div>
-    </div>
-    <div id="qzBox"></div>
-  </section>
-
+  <!-- ============ 06 · ИТОГИ ============ -->
   <section class="slide" data-sec="6" data-id="cheat" data-title="Шпаргалка" data-steps="0">
     <h1>Шпаргалка №1</h1>
     <div class="csg">
@@ -346,12 +322,12 @@
 <aside class="top lesson-menu" id="lessonMenu" aria-label="Меню презентации" aria-hidden="true" inert>
   <div class="menu-heading"><a class="home" id="homeLink" href="../../">Все уроки</a><button id="menuClose" class="chrome-icon" aria-label="Закрыть меню"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <nav class="tabs" id="tabs" aria-label="Разделы урока"></nav>
-  <div class="menu-materials"><a href="#16">Практика</a><a href="#18">Шпаргалка</a><a href="#1">С начала</a></div>
+  <div class="menu-materials"><a href="#16">Шпаргалка</a><a href="#1">С начала</a></div>
   <div class="menu-tools"><button id="bToc">Все слайды</button><button id="bHelp">Управление</button></div>
 </aside>
 <div id="viewerDock" class="viewer-dock" aria-label="Управление презентацией">
   <div class="dock-left"><button id="hTop" class="dock-button" aria-controls="lessonMenu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Меню</span></button><button id="bHideDock" class="chrome-icon dock-hide" aria-label="Скрыть панель" aria-controls="viewerDock" title="Скрыть панель"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
-  <div class="dock-navigation"><button id="bPrev" class="chrome-icon" aria-label="Предыдущий шаг"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><span id="fCnt">01 / 19</span><button id="bNext" class="dock-next">Дальше</button></div>
+  <div class="dock-navigation"><button id="bPrev" class="chrome-icon" aria-label="Предыдущий шаг"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><span id="fCnt">01 / 17</span><button id="bNext" class="dock-next">Дальше</button></div>
   <div class="dock-right"><button id="nTab" class="dock-button" aria-controls="notes" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 5v14M12 9h4M12 13h4"/></svg><span>Пояснения</span></button><button id="bFull" class="chrome-icon" aria-label="Полный экран" aria-pressed="false" title="Полный экран (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 </div>
 <button id="dockRestore" class="dock-restore" aria-controls="viewerDock" aria-expanded="false" aria-label="Показать панель" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span>Панель</span></button>
@@ -363,8 +339,8 @@
 
 
 <div id="laser"></div>
-<script src="./notes.js?v=63cae495997f"></script>
-<script src="./g1.js?v=6c6b6a12bc49"></script>
+<script src="./notes.js?v=b6cb8177d9c0"></script>
+<script src="./g1.js?v=a11ec0491b4f"></script>
 <script src="./g1-intro.js?v=28b184295721"></script>
 <script src="./deck.js?v=cdc7ea35f773"></script>
 </body>
