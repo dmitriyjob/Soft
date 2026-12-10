@@ -31,6 +31,14 @@
       letter-spacing: -.035em;
     }
     h1 span { display: block; }
+    body:has(#s6:not([hidden])) { background: #10233f; color: #fff; }
+    body:has(#s6:not([hidden])) nav { color: #d3ddeb; }
+    .reflection {
+      margin: 0;
+      font: 400 min(5.5vw, 13vh, 100px)/1.22 Georgia, "Times New Roman", serif;
+      text-align: center;
+      letter-spacing: -.025em;
+    }
     .photo { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
     .photo-art {
       display: block;
@@ -110,7 +118,11 @@
       </svg>
     </section>
     <section class="slide" id="s5" aria-label="Слайд 5" hidden></section>
-    <section class="slide" id="s6" aria-label="Слайд 6" hidden></section>
+    <section class="slide" id="s6" aria-label="Слайд 6" hidden>
+      <p class="reflection">Даже если никто об этом не узнает,<br>
+        я всё равно хочу этого,<br>
+        потому что…</p>
+    </section>
   </main>
   <nav aria-label="Переключение слайдов">
     <button id="prev" type="button" aria-label="Предыдущий слайд" disabled>←</button>
