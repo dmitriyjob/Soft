@@ -297,6 +297,15 @@ const T2 = {
   disp: { C: [0, 0], E: [420, 0], D: [110, 95], H: [300, 95], G: [520, 145], B: [160, 220], A: [0, 300], F: [420, 300] },
   map: { A: 6, B: 1, C: 7, D: 0, E: 4, F: 3, G: 2, H: 5 }
 };
+const roadRim = ['В', 'А', 'Б', 'Е', 'Д', 'Ж'];
+const roadTask = {
+  n: 7, label: i => String(i + 1),
+  M: mk(7, [[1, 3], [1, 4], [1, 7], [2, 3], [2, 5], [2, 6], [3, 4], [3, 5], [3, 6], [3, 7], [6, 7]].map(([a, b]) => [a, b, '✶'])),
+  nodes: { А: [220, 41.44], В: [380, 41.44], Г: [300, 180], Б: [140, 180],
+    Ж: [460, 180], Е: [220, 318.56], Д: [380, 318.56] },
+  edges: roadRim.map(v => ['Г', v]).concat(roadRim.slice(1).map((v, i) => [roadRim[i], v])),
+  kl: { А: [-10, -12], В: [8, -12], Г: [0, -15], Б: [-14, 0], Ж: [14, 0], Е: [-8, 14], Д: [8, 14] }
+};
 /* доска разбора: граф + таблица + лучи + наведение */
 class Board {
   constructor(el, T, ids, o = {}) {
@@ -570,9 +579,9 @@ W.story = {
 
 /* ================= страница КИМ ================= */
 const offIn = (e, root) => { let x = 0, y = 0; while (e && e !== root) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y }; };
-function kimTable(host, T) {
-  let h = '<table class="kt"><tr><td></td>' + [...Array(T.n)].map((_, j) => `<td>${P(j)}</td>`).join('') + '</tr>';
-  for (let i = 0; i < T.n; i++) h += `<tr><td>${P(i)}</td>` + T.M[i].map((x, j) => `<td${i === j ? ' class="kd"' : ''}>${x}</td>`).join('') + '</tr>';
+function kimTable(host, T, label = P) {
+  let h = '<table class="kt"><tr><td></td>' + [...Array(T.n)].map((_, j) => `<td>${label(j)}</td>`).join('') + '</tr>';
+  for (let i = 0; i < T.n; i++) h += `<tr><td>${label(i)}</td>` + T.M[i].map((x, j) => `<td${i === j ? ' class="kd"' : ''}>${x}</td>`).join('') + '</tr>';
   host.innerHTML = h + '</table>';
 }
 function kimGraph(svg, T, W0 = 340, H0 = 230) {
@@ -584,6 +593,7 @@ W.kim = {
   init(el) {
     if ($('#k1T', el)) { kimTable($('#k1T', el), T1); kimGraph($('#k1G', el), T1, 360, 200); }
     if ($('#k2T', el)) { kimTable($('#k2T', el), T2); kimGraph($('#k2G', el), T2, 300, 230); }
+    if ($('#k3T', el)) { kimTable($('#k3T', el), roadTask, roadTask.label); kimGraph($('#k3G', el), roadTask, 300, 220); }
   },
   step(el, s) {
     const view = $('.kimv', el), page = $('.kimp', el), zones = $$('.kz', page);
@@ -724,16 +734,11 @@ W.solve2 = {
 /* ================= симметричная пара пунктов ================= */
 W.roadPair = {
   init(el) {
-    const pos = { А: [220, 41.44], В: [380, 41.44], Г: [300, 180], Б: [140, 180],
-      Ж: [460, 180], Е: [220, 318.56], Д: [380, 318.56] };
-    const rim = ['В', 'А', 'Б', 'Е', 'Д', 'Ж'];
-    const edges = rim.map(v => ['Г', v]).concat(rim.slice(1).map((v, i) => [rim[i], v]));
-    this.graph = new GraphView($('#pairGraph', el), { pos, edges, W: 600, H: 360, R: 21 });
+    this.graph = new GraphView($('#pairGraph', el), { pos: roadTask.nodes, edges: roadTask.edges, W: 600, H: 360, R: 21 });
     this.axis = S('line', { x1: 72, y1: 311.64, x2: 528, y2: 48.36, class: 'road-pair-axis' }, this.graph.L.e);
-    const rows = [[3, 4, 7], [3, 5, 6], [1, 2, 4, 5, 6, 7], [1, 3], [2, 3], [2, 3, 7], [1, 3, 6]];
-    this.degrees = rows.map(neighbors => neighbors.length);
+    this.degrees = degsM(roadTask.M);
     this.matrix = new MatrixView($('#pairMatrix', el), {
-      n: rows.length, labels: i => String(i + 1), val: (i, j) => rows[i].includes(j + 1) ? '✶' : '',
+      n: roadTask.n, labels: roadTask.label, val: (i, j) => roadTask.M[i][j],
       cw: 57, ch: 43, fh: 20, fc: 24
     });
     this.matrix.table.setAttribute('aria-label', 'Таблица дорог между пунктами 1–7');
