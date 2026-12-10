@@ -588,12 +588,33 @@ function kimGraph(svg, T, W0 = 340, H0 = 230) {
   const pos = fitPts(T.nodes, W0, H0, 22); svg.setAttribute('width', W0); svg.setAttribute('height', H0); svg.setAttribute('viewBox', `0 0 ${W0} ${H0}`);
   T.edges.forEach(([a, b]) => S('line', { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1] }, svg));
   for (const v in pos) { S('circle', { cx: pos[v][0], cy: pos[v][1], r: 3.6 }, svg); const d = (T.kl && T.kl[v]) || [0, -15]; const t = S('text', { x: pos[v][0] + d[0], y: pos[v][1] + d[1] }, svg); t.textContent = v; }
+  return pos;
+}
+function roadDegreePreview(tableHost, graph) {
+  kimTable(tableHost, roadTask, roadTask.label);
+  const pos = kimGraph(graph, roadTask, 300, 220);
+  const rows = tableHost.querySelector('table').rows;
+  const header = H('span', 'kim-degree-label', rows[0].lastElementChild);
+  header.textContent = 'Степень';
+  degsM(roadTask.M).forEach((degree, i) => {
+    const badge = H('span', 'kim-degree-value degree-' + degree, rows[i + 1].lastElementChild);
+    badge.textContent = degree;
+  });
+  const overlay = S('g', { class: 'kim-degree-nodes' }, graph);
+  for (const [letter, [x, y]] of Object.entries(pos)) {
+    const degree = roadTask.edges.filter(([a, b]) => a === letter || b === letter).length;
+    const node = S('g', { class: 'degree-' + degree, transform: `translate(${x} ${y})` }, overlay);
+    S('circle', { r: 12 }, node);
+    S('text', { x: 0, y: 1 }, node).textContent = letter;
+    S('circle', { cx: 15, cy: -12, r: 9 }, node);
+    S('text', { x: 15, y: -11, class: 'degree-digit' }, node).textContent = degree;
+  }
 }
 W.kim = {
   init(el) {
     if ($('#k1T', el)) { kimTable($('#k1T', el), T1); kimGraph($('#k1G', el), T1, 360, 200); }
     if ($('#k2T', el)) { kimTable($('#k2T', el), T2); kimGraph($('#k2G', el), T2, 300, 230); }
-    if ($('#k3T', el)) { kimTable($('#k3T', el), roadTask, roadTask.label); kimGraph($('#k3G', el), roadTask, 300, 220); }
+    if ($('#k3T', el)) roadDegreePreview($('#k3T', el), $('#k3G', el));
   },
   step(el, s) {
     const view = $('.kimv', el), page = $('.kimp', el), zones = $$('.kz', page);
