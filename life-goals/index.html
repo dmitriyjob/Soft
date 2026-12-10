@@ -24,9 +24,20 @@
       padding: clamp(16px, 4vw, 64px);
     }
     [hidden] { display: none; }
-    #s1 { padding: 16px; }
+    #s1 {
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: clamp(8px, 2vh, 20px);
+      padding: clamp(8px, 2vh, 22px) 16px;
+    }
+    #s1 h1 {
+      margin: 0;
+      text-align: center;
+      font: 400 clamp(22px, min(5.5vw, 6vh), 64px)/1.08 Georgia, "Times New Roman", serif;
+      letter-spacing: -.035em;
+    }
+    .phone-stage { width: 100%; height: 100%; display: grid; place-items: center; container-type: size; }
     .phone {
-      width: min(390px, 100%, calc((100dvh - 100px) * .5625));
+      width: min(390px, 100cqw, 56.25cqh);
       aspect-ratio: 9 / 16;
       position: relative;
       isolation: isolate;
@@ -54,6 +65,24 @@
     .phone-tools svg { width: 21px; height: 21px; fill: currentColor; vertical-align: middle; }
     .phone-tools button[aria-pressed="true"] .off-icon,
     .phone-tools button[aria-pressed="false"] .on-icon { display: none; }
+    .reel-actions {
+      position: absolute; right: 6px; bottom: 60px; display: grid; gap: 4px; color: white;
+    }
+    .reel-actions button {
+      width: clamp(28px, 9cqh, 44px); height: clamp(28px, 9cqh, 44px);
+      display: grid; place-items: center; border-radius: 50%; background: #10101048;
+    }
+    .reel-actions svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .reel-actions [aria-pressed="true"] svg { fill: currentColor; }
+    #reel-like[aria-pressed="true"] { color: #ff607d; }
+    .trips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-content: center;
+      gap: clamp(8px, 2vw, 32px);
+    }
+    .trips figure { margin: 0; width: min(100%, 88vh, 88dvh); text-align: center; }
+    .trips img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+    .trips figcaption { margin-top: .5em; font: 400 clamp(17px, 2.8vw, 40px)/1.15 Georgia, serif; }
     body:has(#s6:not([hidden])) { background: #10233f; color: #fff; }
     body:has(#s6:not([hidden])) nav { color: #d3ddeb; }
     .reflection {
@@ -120,19 +149,33 @@
 <body>
   <main aria-label="Презентация">
     <section class="slide" id="s1" aria-label="Слайд 1">
-      <div class="phone" role="group" aria-label="Телефон с лентой из двух видео">
-        <div class="reels" tabindex="0" role="region" aria-label="Видеолента. Листайте вверх или вниз.">
-          <video class="active" src="reel-1.mp4" preload="metadata" playsinline muted aria-label="Первое видео"></video>
-          <video src="reel-2.mp4" preload="metadata" playsinline muted aria-label="Второе видео"></video>
-        </div>
-        <div class="phone-tools">
-          <button type="button" id="reel-play" aria-label="Воспроизведение" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="off-icon" d="M7 3v18l14-9z"/><path class="on-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
-          </button>
-          <span class="reel-position" aria-hidden="true"><i class="active"></i><i></i></span>
-          <button type="button" id="reel-sound" aria-label="Звук" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="off-icon" d="m16 9 6 6m0-6-6 6"/><path class="on-icon" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></g></svg>
-          </button>
+      <h1 class="reveal">Истинные цели и как их найти?</h1>
+      <div class="phone-stage">
+        <div class="phone" role="group" aria-label="Телефон с лентой из двух видео">
+          <div class="reels" tabindex="0" role="region" aria-label="Видеолента. Листайте вверх или вниз.">
+            <video class="active" src="reel-1.mp4" preload="metadata" playsinline muted aria-label="Первое видео"></video>
+            <video src="reel-2.mp4" preload="metadata" playsinline muted aria-label="Второе видео"></video>
+          </div>
+          <div class="reel-actions" role="group" aria-label="Действия с роликом">
+            <button type="button" id="reel-like" aria-label="Нравится" aria-pressed="false" title="Нравится">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 14.5 2 8.6a5.4 5.4 0 0 1 10-2.7 5.4 5.4 0 0 1 10 2.7C22 14.5 12 21 12 21Z"/></svg>
+            </button>
+            <button type="button" id="reel-save" aria-label="В закладки" aria-pressed="false" title="В закладки">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>
+            </button>
+            <button type="button" id="reel-next" aria-label="Следующий ролик" title="Следующий ролик">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 7 7 7-7m-14 6 7 7 7-7"/></svg>
+            </button>
+          </div>
+          <div class="phone-tools">
+            <button type="button" id="reel-play" aria-label="Воспроизведение" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="off-icon" d="M7 3v18l14-9z"/><path class="on-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+            </button>
+            <span class="reel-position" aria-hidden="true"><i class="active"></i><i></i></span>
+            <button type="button" id="reel-sound" aria-label="Звук" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="off-icon" d="m16 9 6 6m0-6-6 6"/><path class="on-icon" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></g></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -156,7 +199,10 @@
         </g>
       </svg>
     </section>
-    <section class="slide" id="s5" aria-label="Слайд 5" hidden></section>
+    <section class="slide trips" id="s5" aria-label="Слайд 5. Два варианта отпуска" hidden>
+      <figure><img src="fuji.webp" width="1449" height="1085" alt="Магазин Lawson на фоне горы Фудзи"><figcaption>Япония</figcaption></figure>
+      <figure><img src="altai.jpg" width="640" height="479" alt="Палатки у озера среди зелёных гор"><figcaption>Алтай</figcaption></figure>
+    </section>
     <section class="slide" id="s6" aria-label="Слайд 6" hidden>
       <p class="reflection">Даже если никто об этом не узнает,<br>
         я всё равно хочу этого,<br>
@@ -185,6 +231,16 @@
     let clipIndex = 0;
     let pausedByUser = false;
 
+    const reelToggles = [document.getElementById('reel-like'), document.getElementById('reel-save')];
+    for (const button of reelToggles) {
+      button.addEventListener('click', () => {
+        const pressed = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(pressed));
+        clips[clipIndex].classList.toggle(button.id, pressed);
+      });
+    }
+    document.getElementById('reel-next').addEventListener('click', () => scrollReel(1));
+
     function syncPlayback() {
       clips.forEach((video, index) => {
         if (index === clipIndex && current === 0 && !document.hidden && !pausedByUser) {
@@ -203,6 +259,9 @@
       previous.classList.remove('active');
       incoming.classList.add('active');
       incoming.currentTime = 0;
+      for (const button of reelToggles) {
+        button.setAttribute('aria-pressed', String(incoming.classList.contains(button.id)));
+      }
       marks.forEach((mark, i) => mark.classList.toggle('active', i === clipIndex));
       if (!reducedMotion.matches) {
         const timing = { duration: 380, easing: 'cubic-bezier(.22,.8,.25,1)' };
