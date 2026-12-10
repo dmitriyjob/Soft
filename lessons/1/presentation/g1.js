@@ -731,42 +731,50 @@ W.roadPair = {
     this.graph = new GraphView($('#pairGraph', el), { pos, edges, W: 600, H: 360, R: 21 });
     this.axis = S('line', { x1: 72, y1: 311.64, x2: 528, y2: 48.36, class: 'road-pair-axis' }, this.graph.L.e);
     const rows = [[3, 4, 7], [3, 5, 6], [1, 2, 4, 5, 6, 7], [1, 3], [2, 3], [2, 3, 7], [1, 3, 6]];
+    this.degrees = rows.map(neighbors => neighbors.length);
     this.matrix = new MatrixView($('#pairMatrix', el), {
       n: rows.length, labels: i => String(i + 1), val: (i, j) => rows[i].includes(j + 1) ? '✶' : '',
-      cw: 57, ch: 43, fh: 20, fc: 24, deg: false
+      cw: 57, ch: 43, fh: 20, fc: 24
     });
     this.matrix.table.setAttribute('aria-label', 'Таблица дорог между пунктами 1–7');
   },
   step(el, s, o) {
     const g = this.graph, m = this.matrix;
     g.reset(); m.reset();
-    this.axis.classList.toggle('visible', s >= 1);
-    if (s >= 2) {
+    if (s >= 1) {
+      m.layout();
+      m.degHead(true);
+      this.degrees.forEach((degree, i) => m.deg(i, degree));
+      g.vs.forEach(v => g.badge(v, g.deg(v)));
+    }
+    this.axis.classList.toggle('visible', s >= 2);
+    if (s >= 3) {
       const pairs = [
         { letters: ['В', 'Ж'], numbers: [4, 5] },
         { letters: ['А', 'Д'], numbers: [1, 2] },
         { letters: ['Б', 'Е'], numbers: [6, 7] }
       ];
-      pairs.slice(0, s - 1).forEach(({ letters, numbers }, i) => {
-        const current = i === s - 2;
+      pairs.slice(0, s - 2).forEach(({ letters, numbers }, i) => {
+        const current = i === s - 3;
         letters.forEach(v => g.cls(v, current ? 'hl' : 'ok'));
         numbers.forEach(n => m.head(n - 1, current ? 'sel' : 'ok'));
       });
     }
-    if (s === 2) {
+    if (s === 3) {
       ['В', 'Ж'].forEach(v => g.nbrs(v).forEach(u => g.ecls(v, u, 'hl')));
       [3, 4].forEach(i => m.td[i].forEach((cell, j) => {
         if (cell.textContent) m.cls(i, j, 'hl');
       }));
-    } else if (s === 3) {
+    } else if (s === 4) {
       g.ecls('В', 'А', 'hl'); g.ecls('Ж', 'Д', 'hl');
       m.pair(3, 0, 'hl'); m.pair(4, 1, 'hl');
-    } else if (s === 4) {
+    } else if (s === 5) {
       g.ecls('Б', 'Е', 'hl'); m.pair(5, 6, 'hl');
       if (animOf(o)) confetti(70);
     }
     $('#pairCaption', el).innerHTML = [
       'Найдите в таблице номера пунктов Б и Е.',
+      '<b>Степени вершин.</b> Считаем дороги у каждой вершины графа и звёздочки в каждой строке таблицы. У Г шесть дорог, и только в строке 3 шесть звёздочек: Г — это пункт 3.',
       '<b>Ось симметрии.</b> Пунктир делит граф на две зеркальные половины. При отражении Г остаётся на месте.',
       '<b>В и Ж — пункты 4 и 5.</b> Из В и Ж выходят ровно по две дороги. Только в строках 4 и 5 по две звёздочки.',
       '<b>А и Д — пункты 1 и 2.</b> Общий сосед В и Ж — это Г (пункт 3). Другие соседи — А и Д. У пункта 4 это 1, у пункта 5 — 2.',
