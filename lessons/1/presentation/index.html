@@ -218,6 +218,31 @@
   </section>
 
   <!-- ============ 05 · СИММЕТРИЯ ============ -->
+  <section class="slide" data-sec="5" data-id="sym" data-title="Симметричный граф">
+    <div class="eyebrow" id="syEye">Модуль 2</div>
+    <h1 id="syHead">Симметричный граф — <em>бабочка</em></h1>
+    <div class="sv">
+      <div class="sv-r" style="position:relative">
+        <div class="sydemo on" id="syDemo">
+          <div class="sd-row"><svg viewBox="0 0 300 70"><line x1="40" y1="35" x2="260" y2="35"/><text class="w" x="150" y="22">10 км</text><circle cx="40" cy="35" r="26"/><text x="40" y="36">1</text><circle cx="260" cy="35" r="26"/><text x="260" y="36">2</text></svg></div>
+          <div class="sd-sw">⇅ поменяли номера</div>
+          <div class="sd-row"><svg viewBox="0 0 300 70"><line x1="40" y1="35" x2="260" y2="35"/><text class="w" x="150" y="22">10 км</text><circle cx="40" cy="35" r="26"/><text x="40" y="36">2</text><circle cx="260" cy="35" r="26"/><text x="260" y="36">1</text></svg></div>
+          <p>Дорога та же — и длина та же. Симметричные вершины можно менять местами: <b>ответ не меняется</b>.</p>
+        </div>
+      </div>
+      <div class="sv-l" style="width:660px">
+        <svg class="bfly on" viewBox="0 0 400 300" role="img" aria-label="Бабочка с зеркальными крыльями и пунктирной осью симметрии" style="position:static;align-self:center"><defs><linearGradient id="wingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD8BE"/><stop offset="1" stop-color="#E8955E"/></linearGradient></defs>
+  <line class="axis" x1="200" y1="8" x2="200" y2="292"/>
+  <g class="wl"><path class="wing" d="M196 140 C150 40 60 10 34 54 C12 92 60 136 120 150 C64 160 40 214 70 246 C104 280 170 224 196 168 Z"/>
+    <circle class="spot" cx="92" cy="80" r="15"/><circle class="spot" cx="104" cy="214" r="10"/><circle cx="64" cy="66" r="7" fill="#fff"/></g>
+  <g class="wr"><path class="wing" d="M204 140 C250 40 340 10 366 54 C388 92 340 136 280 150 C336 160 360 214 330 246 C296 280 230 224 204 168 Z"/>
+    <circle class="spot" cx="308" cy="80" r="15"/><circle class="spot" cx="296" cy="214" r="10"/><circle cx="336" cy="66" r="7" fill="#fff"/></g>
+  <ellipse class="body" cx="200" cy="154" rx="9" ry="70"/><path d="M196 88 C188 62 176 46 162 40 M204 88 C212 62 224 46 238 40" stroke="#1D1D1F" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <div class="cap">У бабочки есть ось: левое крыло — зеркало правого. Поменяй их местами — <b>ничего не изменится</b>. С графами так же.</div>
+      </div>
+    </div>
+  </section>
+
   <section class="slide" data-sec="5" data-id="roadPair" data-title="Какие номера у Б и Е?" data-steps="4" data-w="roadPair">
     <div class="eyebrow">Симметричный граф · задание 1</div>
     <h1>Какие номера у <em>Б и Е?</em></h1>
@@ -301,7 +326,7 @@
 <aside class="top lesson-menu" id="lessonMenu" aria-label="Меню презентации" aria-hidden="true" inert>
   <div class="menu-heading"><a class="home" id="homeLink" href="../../">Все уроки</a><button id="menuClose" class="chrome-icon" aria-label="Закрыть меню"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <nav class="tabs" id="tabs" aria-label="Разделы урока"></nav>
-  <div class="menu-materials"><a href="#15">Шпаргалка</a><a href="#1">С начала</a></div>
+  <div class="menu-materials"><a href="#16">Шпаргалка</a><a href="#1">С начала</a></div>
   <div class="menu-tools"><button id="bToc">Все слайды</button><button id="bHelp">Управление</button></div>
 </aside>
 <div id="viewerDock" class="viewer-dock" aria-label="Управление презентацией">
@@ -318,7 +343,7 @@
 
 
 <div id="laser"></div>
-<script src="./notes.js?v=b11f4f8db78b"></script>
+<script src="./notes.js?v=5816ce481ddf"></script>
 <script src="./g1.js?v=877c8e262802"></script>
 <script src="./g1-intro.js?v=28b184295721"></script>
 <script src="./deck.js?v=cdc7ea35f773"></script>
