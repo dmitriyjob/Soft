@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как работает range в Python — цикл for на примерах для ЕГЭ</title>
+<meta name="description" content="Зачем в range прибавляют единицу к правой границе и как задать шаг. Разбор цикла for, трассировка и задача для самопроверки.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="" width="40" height="40">инфа<span>.py</span></a><a href="index.html#try">К задачам ↗</a></header>
+<main><article class="article">
+<div class="label">Python / Дмитрий Валерьевич</div>
+<h1>Как работает range в&nbsp;цикле for</h1>
+<p>В Python выражение <code>range(1, 5)</code> задаёт числа 1, 2, 3 и 4. Начало входит в диапазон, а правая граница — нет. Поэтому для перебора чисел от 1 до 5 включительно пишут <code>range(1, 6)</code>.</p>
+<h2>Что выведет программа?</h2>
+<div class="example"><pre><code>s = <b>0</b>
+<em>for</em> i <em>in</em> range(<b>1</b>, <b>5</b>):
+    s = s + i
+print(s)</code></pre></div>
+<p>До начала цикла сумма равна нулю. При каждом проходе к ней добавляется очередное значение i. Сначала получим 0 + 1 = 1, затем 1 + 2 = 3, потом 3 + 3 = 6 и, наконец, 6 + 4 = 10.</p>
+<p><strong>Ответ — 10.</strong> У команды print нет отступа, поэтому она выполняется один раз после цикла. Если сдвинуть её вправо на один уровень, программа напечатает все четыре промежуточные суммы.</p>
+<h2>Как менять шаг</h2>
+<p>Третье число в range задаёт шаг. Чтобы перебрать чётные числа от 2 до 10 включительно, начнём с 2, поставим правую границу 11 и будем каждый раз прибавлять 2.</p>
+<div class="example"><pre><code><em>for</em> i <em>in</em> range(<b>2</b>, <b>11</b>, <b>2</b>):
+    print(i)</code></pre></div>
+<p>На экране по очереди появятся 2, 4, 6, 8 и 10.</p>
+<h2>Проверь себя</h2>
+<p>Какие значения переберёт <code>range(9, 2, -2)</code>? Чему будет равна их сумма?</p>
+<details><summary>Показать решение</summary><p>Шаг отрицательный. Двигаемся от 9 вниз, пока число больше 2. Получаем 9, 7, 5 и 3. Сумма равна 24.</p></details>
+<p><a href="index.html#try">Решить ещё две задачи на логику и кодирование →</a></p>
+</article>
+<section class="wrap call"><h2>Остались вопросы?</h2><p>Разберём твою задачу на бесплатном пробном занятии по информатике.</p><a class="btn black" href="https://t.me/dmitriyjob03">Написать Дмитрию в Telegram</a></section></main>
+<footer class="wrap"><a href="index.html">← На главную</a><a href="programs.html">Программы для занятий</a></footer>
+</body></html>
