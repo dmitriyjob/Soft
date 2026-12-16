@@ -1,0 +1,39 @@
+/* The document is readable before JS, in print and with reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .arrival-pending { opacity: 0 }
+  .arrival-active {
+    animation: arrival-rise 760ms cubic-bezier(.2,.72,.2,1) var(--arrival-delay,0ms) backwards;
+  }
+  header.arrival-active, .hero.arrival-active {
+    animation-name: arrival-fade;
+    animation-duration: 480ms;
+  }
+  .portrait.arrival-active, .art.arrival-active {
+    animation-name: arrival-photo;
+    animation-duration: 1050ms;
+  }
+  .stats .arrival-active, .cards .arrival-active, .exam-chart.arrival-active {
+    animation-name: arrival-card;
+    animation-duration: 820ms;
+  }
+  .arrival-active:focus-within, .arrival-pending:focus-within {
+    opacity: 1;
+    animation: none;
+  }
+}
+@keyframes arrival-fade {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+@keyframes arrival-rise {
+  from { opacity: 0; translate: 0 26px }
+  to { opacity: 1; translate: 0 0 }
+}
+@keyframes arrival-photo {
+  from { opacity: 0; scale: 1.035 }
+  to { opacity: 1; scale: 1 }
+}
+@keyframes arrival-card {
+  from { opacity: 0; translate: 0 30px; scale: .978 }
+  to { opacity: 1; translate: 0 0; scale: 1 }
+}
