@@ -39,3 +39,22 @@ problems.forEach(problem => {
     if (correct) problem.querySelector('details').open = true;
   }));
 });
+
+const exam = document.querySelector('.exam-data');
+const examChoices = exam.querySelectorAll('[data-stat]');
+const classroom = exam.querySelector('.exam-class');
+const averages = exam.querySelector('.exam-averages');
+const caption = classroom.querySelector('.exam-summary span');
+examChoices.forEach(choice => {
+  choice.addEventListener('click', () => {
+    const view = choice.dataset.stat;
+    if (view === exam.dataset.view) return;
+    exam.dataset.view = view;
+    examChoices.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
+    classroom.setAttribute('aria-hidden', String(view === 'average'));
+    averages.setAttribute('aria-hidden', String(view !== 'average'));
+    caption.textContent = view === 'threshold'
+      ? 'из 30 не преодолели порог в 40 баллов'
+      : 'из 30 набрали 81 балл или больше';
+  });
+});

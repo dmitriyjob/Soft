@@ -25,7 +25,7 @@
 </svg>
 <header class="wrap">
   <a class="brand" href="#top">dmitriy<span>_inf</span></a>
-  <nav id="nav" aria-label="Основное меню"><a href="#course">Занятия</a><a href="#teacher">Преподаватель</a><a href="#try">Практика</a><a href="#faq">Вопросы</a></nav>
+  <nav id="nav" aria-label="Основное меню"><a href="#course">Занятия</a><a href="#exam">Экзамен</a><a href="#teacher">Преподаватель</a><a href="#try">Практика</a><a href="#faq">Вопросы</a></nav>
   <a class="btn black compact" href="https://t.me/dmitriyjob03" target="_blank" rel="noopener"><svg><use href="#tg"/></svg> Написать<span class="wide">&nbsp;в Telegram</span></a>
   <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </header>
@@ -58,6 +58,50 @@
     <article><img src="assets/book.png" width="100" height="100" loading="lazy" alt=""><h3>Соберём вариант</h3><p>Потренируемся решать задачи на логику, графы и таблицы. На пробниках разберём ошибки и найдём, где можно сэкономить время.</p></article>
   </div>
 </section>
+<section id="exam" class="exam wrap block" aria-labelledby="exam-title">
+  <div class="label">02 / Честно об экзамене · 2026</div>
+  <div class="exam-heading">
+    <h2 id="exam-title">Насколько сложен ЕГЭ <span>по информатике?</span></h2>
+    <div class="exam-badge">
+      <img src="assets/bulb.png" alt="" width="58" height="58" loading="lazy">
+      <p><strong>≈ 125,5 тыс.</strong>участников в основной день</p>
+    </div>
+  </div>
+  <div class="exam-data" data-view="high">
+    <div class="exam-choices" role="group" aria-label="Выберите показатель для диаграммы">
+      <button type="button" aria-pressed="false" aria-controls="exam-chart" data-stat="threshold">
+        <strong>1 из 6</strong><span>не преодолел порог в 40 баллов</span>
+      </button>
+      <button type="button" aria-pressed="true" aria-controls="exam-chart" data-stat="high">
+        <strong>17%</strong><span>набрали от 81 до 100 баллов</span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="exam-chart" data-stat="average">
+        <strong>85 баллов</strong><span>в среднем у моих учеников</span>
+      </button>
+    </div>
+    <div class="exam-chart" id="exam-chart" aria-live="polite" aria-atomic="true">
+      <div class="exam-class" aria-hidden="false">
+        <h3>Класс из 30 выпускников</h3>
+        <div class="people" aria-hidden="true">
+          <!-- 30 participants, distributed across rows by screen width. -->
+          <i class="high"><b>81+</b></i><i></i><i></i><i></i><i class="threshold"><b>&lt;40</b></i><i></i><i class="threshold"><b>&lt;40</b></i><i></i><i></i><i class="high"><b>81+</b></i>
+          <i></i><i></i><i></i><i></i><i class="high"><b>81+</b></i><i></i><i></i><i class="threshold"><b>&lt;40</b></i><i></i><i></i>
+          <i class="threshold"><b>&lt;40</b></i><i></i><i class="high"><b>81+</b></i><i></i><i></i><i class="high"><b>81+</b></i><i></i><i class="threshold"><b>&lt;40</b></i><i></i><i></i>
+        </div>
+        <p class="exam-summary"><strong>≈ 5</strong><span>из 30 набрали 81 балл или больше</span></p>
+      </div>
+      <div class="exam-averages" aria-hidden="true">
+        <h3>Средний балл из 100</h3>
+        <div class="exam-bars">
+          <div>Мои ученики <strong>85</strong><meter min="0" max="100" value="85">85 из 100</meter></div>
+          <div>Россия · основной день <strong>58,7</strong><meter min="0" max="100" value="58.7">58,7 из 100</meter></div>
+        </div>
+        <p class="exam-summary">Показатели относятся к разным группам учеников. Результат каждого зависит от подготовки.</p>
+      </div>
+    </div>
+  </div>
+  <p class="exam-source">По <a href="https://t.me/rosobrnadzor_official/2728" target="_blank" rel="noopener">данным Рособрнадзора</a> за основной день ЕГЭ-2026 по информатике, 16,7% участников не преодолели порог, а 17% набрали 81–100 баллов. На схеме доли округлены до целого числа учеников. Источник среднего балла моих учеников — моя статистика.</p>
+</section>
 <section id="teacher" class="narrow block about">
   <div class="art" aria-hidden="true">
     <svg viewBox="0 0 600 600" class="accents">
@@ -76,14 +120,14 @@
     </svg>
     <img src="assets/trophy.png" alt="" width="1312" height="1199" loading="lazy">
   </div>
-  <div><div class="label">02 / Преподаватель</div><h2>Дмитрий<br>Валерьевич</h2>
+  <div><div class="label">03 / Преподаватель</div><h2>Дмитрий<br>Валерьевич</h2>
     <p>Я репетитор по информатике. Сам сдал ЕГЭ на 100 баллов и разработал свою программу подготовки.</p>
     <p>Мне важно, чтобы ты мог объяснить каждый шаг решения. Например, прежде чем запускать цикл в Python, попробуем предсказать, что появится на экране. Если ответ не совпадёт, пройдём по коду строчка за строчкой.</p>
     <a class="text-link" href="#try">Попробовать на примере <svg><use href="#arrow"/></svg></a>
   </div>
 </section>
 <section id="try" class="wrap lab">
-  <div class="label">03 / Практика</div><h2>Попробуй решить</h2>
+  <div class="label">04 / Практика</div><h2>Попробуй решить</h2>
   <p>Три короткие задачи. Выбери ответ и проверь ход решения.</p>
   <div class="tasks" role="group" aria-label="Выбор задачи">
     <button aria-pressed="true">01 &nbsp;Python</button><button aria-pressed="false">02 &nbsp;Логика</button><button aria-pressed="false">03 &nbsp;Кодирование</button>
@@ -121,7 +165,7 @@ print(s)</code></pre></div>
   <a class="text-link" href="python.html">Читать урок про циклы в Python <svg><use href="#arrow"/></svg></a>
 </section>
 <section id="faq" class="narrow block faq">
-  <div><div class="label">04 / Вопросы</div><h2>О занятиях</h2></div>
+  <div><div class="label">05 / Вопросы</div><h2>О занятиях</h2></div>
   <div>
     <details><summary>Можно начать с нуля?</summary><p>Да. Если ты ещё не программировал, начнём с простых команд Python. Если уже решаешь варианты, принеси на пробное задание, которое вызвало трудности.</p></details>
     <details><summary>Что будет на пробном занятии?</summary><p>Познакомимся, обсудим твой опыт и цель на экзамене. Решим задачу вместе и составим план первых занятий. Пробное занятие бесплатное.</p></details>
