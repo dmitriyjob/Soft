@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041530">
+<meta name="robots" content="noindex">
+<title>Угадай песню • Новогодняя игра</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='35' r='28' fill='%23c52634'/%3E%3Cpath d='M25 21L47 35L25 49Z' fill='white'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Yeseva;src:url(yeseva-latin.woff2)}
+@font-face{font-family:Yeseva;src:url(yeseva-cyrillic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Nunito;src:url(nunito-latin.woff2);font-weight:200 1000}
+@font-face{font-family:Nunito;src:url(nunito-cyrillic.woff2);font-weight:200 1000;unicode-range:U+0400-045F}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda8b;--cream:#fff8e9;--u:min(1vw,1.81vh);--ball:min(17vw,29vh)}
+body{margin:0;background:#02122a;color:var(--cream);font-family:Nunito,Arial,sans-serif;user-select:none}
+button{color:inherit;cursor:pointer;background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:transform .18s,filter .18s,background-color .2s;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid white;outline-offset:6px}
+button:active{transform:scale(.96)}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.back,.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.back{background:url(night.jpg) center/100% 100% no-repeat}
+.snow i{position:absolute;background:white;border-radius:100%;top:-1vh;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(5vw,103vh)}}
+main{width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7vh 0 15vh}
+header{height:16.5vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1vh}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:1em;color:var(--gold);font-size:calc(1.25 * var(--u));text-transform:uppercase;letter-spacing:.25em;font-weight:900;text-shadow:0 2px 6px #00112a}
+.eyebrow:before,.eyebrow:after{content:'';width:4.7em;height:1px;background:linear-gradient(to right,transparent,#ffda8b)}
+.eyebrow:after{transform:rotate(180deg)}
+h1{font:400 calc(6.5 * var(--u))/1.08 Yeseva,Georgia,serif;margin:0;text-shadow:0 4px 18px #01102b;position:relative}
+h1:before,h1:after{position:absolute;content:'';width:.55em;height:.7em;top:.15em;left:-.87em;background:var(--gold);clip-path:polygon(50% 0,58% 36%,68% 44%,100% 50%,68% 56%,58% 64%,50% 100%,42% 64%,32% 56%,0 50%,32% 44%,42% 36%)}
+h1:after{left:auto;right:-.87em}
+.shown h1{font-size:calc(4.7 * var(--u));color:#ffe6ab}
+.shown .eyebrow{color:var(--cream);font-size:calc(1.6 * var(--u));letter-spacing:.15em}
+.shown h1.long{font-size:calc(4 * var(--u))}
+nav{display:flex;align-items:center;gap:calc(1.6 * var(--u));margin:3.1vh 0 0;font-size:calc(1.85 * var(--u));font-weight:800}
+#counter{min-width:8em}
+#counter strong{color:var(--gold)}
+.glass{background:rgba(13,36,65,.82);border:1px solid #d1e6ff55;border-radius:50px;box-shadow:0 3px 12px #020d2044;backdrop-filter:blur(8px)}
+nav button{width:1.85em;height:1.85em;border-radius:50%}
+.clips{display:flex;align-items:center;gap:calc(var(--ball)*.17);margin:7.6vh 0 4.7vh}
+.clip{width:var(--ball);height:var(--ball);position:relative;display:flex;flex-direction:column;border-radius:50%;isolation:isolate;box-shadow:0 .6em 2em #0005;font-size:calc(var(--ball)*.14);--top:#f26155;--middle:#c82431;--bottom:#771124;--glint:#ff8865}
+.clip:nth-child(2){--top:#2bb79a;--middle:#087868;--bottom:#053c42;--glint:#60e9c6}
+.clip:nth-child(3){--top:#629eed;--middle:#275abd;--bottom:#132f79;--glint:#88beff}
+.cap{position:absolute;z-index:-2;bottom:96.7%;width:21%;height:10%;border-radius:24% 24% 9% 9%;background:repeating-linear-gradient(90deg,transparent 0 8%,#70370044 8% 12%),linear-gradient(90deg,#ae7025,#ffe6a1 23%,#f8bf5d 42%,#ffe4a0 58%,#b9731e 91%,#fbd381);border-top:2px solid #ffe4a5;box-shadow:inset 0 -3px 4px #733d00aa}
+.cap:before{content:'';position:absolute;width:37%;aspect-ratio:1;border:calc(var(--ball)*.011) solid #ebbd67;border-radius:100%;bottom:88%;left:50%;transform:translateX(-50%);z-index:-1}
+.orb{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:-1;background:radial-gradient(ellipse 32% 14% at 33% 10%,#ffffff66,transparent 95%),radial-gradient(circle at 42% 25%,var(--top),var(--middle) 48%,var(--bottom) 79%,var(--glint) 104%);box-shadow:inset 0 1px 3px #fff9,inset .07em -.06em .22em #ffe9b563,inset -.08em -.14em .14em #0003}
+.orb:after{content:'';position:absolute;inset:4%;border:1px solid #fff3bb63;border-radius:50%}
+.ornament{position:absolute;width:100%;height:100%;inset:0;color:#ffedbe;opacity:.63;stroke-width:.52}
+.icon{display:grid;place-items:center;width:1.85em;height:1.85em;border-radius:50%;background:#fffaf0;color:var(--middle);box-shadow:0 3px 9px #0002;margin:.12em 0 .24em}
+.icon svg{width:.9em;height:.9em;fill:currentColor;stroke-width:2.5}
+.label{font-weight:900;letter-spacing:-.03em;line-height:1.18;text-shadow:0 .05em .12em #0003}
+.time{font-size:.59em;letter-spacing:.04em;margin-top:.24em;font-weight:700;font-variant-numeric:tabular-nums}
+.ring{position:absolute;width:100%;height:100%;inset:0;transform:rotate(-90deg);stroke:var(--gold);stroke-width:2.4;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .2s linear}
+.playing{filter:drop-shadow(0 0 .42em #ffdd8855)}
+.playing .icon{background:#ffdf91}
+#reveal{gap:.65em;color:#39240e;background:linear-gradient(#ffe8ad,#ffc45e);border-radius:99px;border:1px solid #ffedc5;padding:.62em 1.55em;font-weight:900;font-size:calc(1.58 * var(--u));box-shadow:0 .15em 0 #af6720,0 .25em 1em #020d2088}
+#reveal svg{width:1.22em;height:1.22em}
+.tools{position:fixed;bottom:4.5vh;display:flex;gap:.45em;font-size:max(15px,calc(1.45 * var(--u)));right:3.5vw}
+.tools button{width:2.5em;height:2.5em;background-color:#061b38de}
+.tools svg{width:1.22em;height:1.22em}
+#hint{position:fixed;left:3.5vw;bottom:4.5vh;font-size:max(14px,calc(1.19 * var(--u)));padding:.64em 1.1em;background:#061b38de;font-weight:800;gap:.55em}
+#hint svg{width:1.7em;height:1.5em}
+dialog{background:#0b2443;border:1px solid #9bb9d873;box-shadow:0 18px 70px #0007;border-radius:26px;color:white;font-size:clamp(16px,1.45vw,32px);width:min(24em,92vw);padding:1.6em}
+dialog::backdrop{background:#00091cc9;backdrop-filter:blur(6px)}
+h2{font:1.5em Yeseva,serif;color:var(--gold);margin:0 0 1em}
+#close{float:right;font-size:1.5em}
+dl{display:grid;grid-template-columns:1fr auto;gap:.65em .5em;margin:0}
+dd{color:var(--gold);margin:0;font-weight:900;text-align:right}
+#message{font-size:clamp(16px,1.3vw,30px);font-weight:700;background:#0b2443;border-radius:16px;position:fixed;bottom:3vh;max-width:85vw;padding:.55em 1em}
+#message:empty{display:none}
+@media (hover:hover){button:hover{filter:brightness(1.14)}.glass:hover{background:#244465}.clip:hover{transform:translateY(-.1em)}}
+@media(max-aspect-ratio: 4/3){
+:root{--ball:24vw;--u:1.28vw}
+.back{background-size:cover}
+main{padding-top:10vh}
+.clips{margin:8vh 0 6vh;gap:4vw}
+nav{font-size:2.8vw}
+#reveal{font-size:2.7vw}
+}
+@media(max-aspect-ratio: 4/5){
+:root{--u:1.32vw;--ball:min(28vw,15vh)}
+.back{background-size:auto 100%;background-position:49% 50%}
+main{padding:5svh 0 15svh}
+header{height:14svh}
+.eyebrow,.shown .eyebrow{font-size:3.3vw}
+.shown h1,.shown h1.long{font-size:5.7vw}
+nav{font-size:5vw;margin:1.6svh 0 3svh}
+.clips{flex-direction:column;gap:1.8svh;margin:0 0 3svh}
+.clip{width:78vw;height:min(12svh,21vw);border-radius:8vw;display:grid;grid-template-columns:1.2em 1fr auto;gap:.65em;padding:0 1.15em;font-size:5.7vw;text-align:left}
+.orb,.orb:after{border-radius:inherit}
+.orb:after{inset:5% 1.5%}
+.cap,.ornament,.ring{display:none}
+.icon{width:1.5em;height:1.5em;margin:0}
+.time{font-size:.72em;margin:0}
+#reveal{font-size:4.4vw}
+#hint,.tools{bottom:3svh}
+}
+@media(prefers-reduced-motion:reduce){.snow{display:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="back"></div><div class="snow" aria-hidden="true"></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="play" d="M7.5 4.5 19.5 12 7.5 19.5Z"/>
+<path id="pause" d="M6 5h3v14H6zM15 5h3v14h-3z"/>
+<g id="eye"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></g>
+<g id="hide"><path d="M3 3l18 18M10 5q7-1 12 7l-2.4 3M5.2 8Q3 10 2 12q7 10 15 5M9.8 9.8a3.1 3.1 0 004.4 4.4"/></g>
+<g id="sound"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q2.8 3 0 6M19 6q5.5 6 0 12"/></g>
+<path id="muted" d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/>
+<path id="max" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+<path id="min" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+<g id="spark" fill="currentColor" stroke="none"><path d="M0-3.5Q.4-.3 2.7 0Q.4.3 0 3.5Q-.4.3-2.7 0Q-.4-.3 0-3.5Z"/></g>
+<g id="decor">
+<path d="M14 24Q50-1 86 24M17 79Q50 102 83 79" stroke-dasharray=".4 2"/>
+<use href="#spark" x="17" y="34"/><use href="#spark" x="76" y="25"/><use href="#spark" x="83" y="43"/><use href="#spark" x="27" y="76"/><use href="#spark" x="72" y="76"/>
+<g fill="currentColor" stroke="none"><circle cx="23" cy="26" r="1"/><circle cx="80" cy="34" r=".7"/><circle cx="23" cy="43" r=".7"/><circle cx="11" cy="47" r=".85"/><circle cx="88" cy="54" r=".7"/><circle cx="66" cy="81" r=".8"/><circle cx="34" cy="81" r=".8"/></g>
+</g>
+</defs>
+</svg>
+<main>
+<header aria-live="polite"><div class="eyebrow"></div><h1></h1></header>
+<nav aria-label="Выбор песни">
+<button id="prev" class="glass" aria-label="Предыдущая песня" title="Предыдущая песня (←)"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<span id="counter" aria-live="polite"></span>
+<button id="next" class="glass" aria-label="Следующая песня" title="Следующая песня (→)"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</nav>
+<div class="clips"></div>
+<button id="reveal"><svg viewBox="0 0 24 24"><use href="#eye"/></svg><span></span></button>
+<button id="hint" class="glass" aria-label="Управление с клавиатуры"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15h8"/></svg>Управление</button>
+<div class="tools">
+<button id="mute" class="glass" aria-label="Выключить звук"><svg viewBox="0 0 24 24"><use href="#sound"/></svg></button>
+<button id="full" class="glass" aria-label="На весь экран"><svg viewBox="0 0 24 24"><use href="#max"/></svg></button>
+</div>
+<div role="status" id="message"></div>
+</main>
+<dialog>
+<button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+<h2>Управление</h2>
+<dl><dt>Припев</dt><dd>1</dd><dt>Куплет</dt><dd>2</dd><dt>Фрагмент</dt><dd>3</dd><dt>Пауза и продолжение</dt><dd>Пробел</dd><dt>С начала записи</dt><dd>R</dd><dt>Выбор песни</dt><dd>← &nbsp; →</dd><dt>Показать или скрыть ответ</dt><dd>A</dd><dt>Звук</dt><dd>M</dd><dt>На весь экран</dt><dd>F</dd></dl>
+</dialog>
+<script>
+const tracks=[{"title": "Звенит январская вьюга", "artist": "Нина Бродская", "parts": [["01-1.mp3", 26.33], ["01-2.mp3", 15.05], ["01-3.mp3", 15.05]]}, {"title": "Песенка о медведях", "artist": "Аида Ведищева", "parts": [["02-1.mp3", 18.73], ["02-2.mp3", 15.05], ["02-3.mp3", 15.05]]}, {"title": "Пять минут", "artist": "Людмила Гурченко", "parts": [["03-1.mp3", 21.03], ["03-2.mp3", 15.05], ["03-3.mp3", 15.05]]}, {"title": "Разговор со счастьем", "artist": "Валерий Золотухин", "parts": [["04-1.mp3", 26.83], ["04-2.mp3", 37.28], ["04-3.mp3", 15.05]]}, {"title": "Три белых коня", "artist": "Лариса Долина", "parts": [["05-1.mp3", 16.54], ["05-2.mp3", 15.05], ["05-3.mp3", 15.05]]}, {"title": "Зима", "artist": "Эдуард Хиль", "parts": [["06-1.mp3", 29.34], ["06-2.mp3", 15.05], ["06-3.mp3", 15.05]]}, {"title": "Кабы не было зимы", "artist": "Валентина Толкунова", "parts": [["07-1.mp3", 6.14], ["07-2.mp3", 15.05], ["07-3.mp3", 15.05]]}, {"title": "Зимний сад", "artist": "Алексей Глызин", "parts": [["08-1.mp3", 28.84], ["08-2.mp3", 15.05], ["08-3.mp3", 15.05]]}, {"title": "Зимняя вишня", "artist": "Анжелика Варум", "parts": [["09-1.mp3", 28.13], ["09-2.mp3", 15.05], ["09-3.mp3", 15.05]]}, {"title": "Зима-холода", "artist": "Андрей Губин", "parts": [["10-1.mp3", 14.42], ["10-2.mp3", 15.02], ["10-3.mp3", 15.05]]}];
+const $=s=>document.querySelector(s), names=['Припев','Куплет','Фрагмент'];
+let index=0, selected=-1, shown=false, player=null, muted=false, timer;
+const buttons=names.map((name,i)=>{
+  const button=document.createElement('button');
+  button.className='clip';
+  button.innerHTML='<span class="cap"></span><span class="orb"><svg class="ornament" viewBox="0 0 100 100"><use href="#decor"/></svg></span><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.5" pathLength="100"/></svg><span class="icon"><svg viewBox="0 0 24 24"><use href="#play"/></svg></span><span class="label">'+name+'</span><span class="time"></span>';
+  button.onclick=()=>play(i);
+  $('.clips').append(button);
+  return button;
+});
+function notify(text){
+  clearTimeout(timer);
+  $('#message').textContent=text;
+  timer=setTimeout(()=>$('#message').textContent='',4000);
+}
+function displayAnswer(visible){
+  shown=visible;
+  const {artist,title}=tracks[index];
+  $('header').classList.toggle('shown',shown);
+  $('h1').classList.toggle('long',title.length>=18);
+  $('h1').textContent=shown?title:'Угадай песню';
+  $('.eyebrow').textContent=shown?artist:'Новогодняя игра';
+  $('#reveal span').textContent=shown?'Скрыть ответ':'Показать ответ';
+  $('#reveal use').setAttribute('href',shown?'#hide':'#eye');
+  $('#reveal').setAttribute('aria-expanded',shown);
+}
+function refresh(){
+  buttons.forEach((b,i)=>{
+    const current=i===selected && player && !player.ended;
+    const running=current && !player.paused;
+    const duration=(current && player.duration) || tracks[index].parts[i][1];
+    const elapsed=current?player.currentTime:0;
+    const left=Math.max(0,Math.round(duration-elapsed));
+    b.classList.toggle('playing',!!running);
+    const action=running?'Пауза':elapsed?'Продолжить':'Включить';
+    b.setAttribute('aria-label',action+' — '+names[i]);
+    b.querySelector('.icon use').setAttribute('href',running?'#pause':'#play');
+    b.querySelector('.time').textContent='0:'+String(left).padStart(2,'0');
+    b.querySelector('.ring').style.strokeDashoffset=100*(1-elapsed/duration);
+  });
+}
+function stop(){
+  const old=player;
+  player=null;
+  selected=-1;
+  if(old){old.pause();old.removeAttribute('src');old.load()}
+}
+async function play(i,fromStart=false){
+  if(selected!==i || !player || player.error){
+    stop();
+    selected=i;
+    const audio=player=new Audio();
+    audio.muted=muted;
+    for(const ev of ['timeupdate','playing','pause','ended','loadedmetadata']){
+      audio.addEventListener(ev,()=>{if(player===audio)refresh()});
+    }
+    audio.src=tracks[index].parts[i][0];
+  } else if(!player.paused && !fromStart){
+    player.pause();refresh();return;
+  }
+  if(player.ended || fromStart)player.currentTime=0;
+  const current=player;
+  try{
+    await current.play();
+  } catch(e){
+    if(player===current && e.name!=='AbortError'){
+      stop();notify('Не удалось включить запись. Нажмите ещё раз.');
+    }
+  }
+  refresh();
+}
+function move(step){
+  stop();
+  index=(index+step+tracks.length)%tracks.length;
+  $('#counter').innerHTML='Песня <strong>'+(index+1)+'</strong> из '+tracks.length;
+  displayAnswer(false);refresh();
+}
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+$('#reveal').onclick=()=>displayAnswer(!shown);
+const dialog=$('dialog');
+$('#hint').onclick=()=>dialog.showModal();
+$('#close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+function tool(id,icon,label){
+  const button=$(id);
+  button.querySelector('use').setAttribute('href','#'+icon);
+  button.setAttribute('aria-label',label);button.title=label;
+}
+$('#mute').onclick=()=>{
+  muted=!muted;
+  if(player)player.muted=muted;
+  tool('#mute',muted?'muted':'sound',muted?'Включить звук':'Выключить звук');
+};
+const root=document.documentElement;
+const full=()=>document.fullscreenElement||document.webkitFullscreenElement;
+$('#full').onclick=async()=>{
+  try{
+    if(full())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+  }catch{notify('Выберите полноэкранный режим в меню браузера.')}
+};
+function fullIcon(){tool('#full',full()?'min':'max',full()?'Выйти из полноэкранного режима':'На весь экран')}
+for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,fullIcon);
+fullIcon();tool('#mute','sound','Выключить звук');
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||dialog.open)return;
+  const key=e.code.replace(/^Numpad/,'Digit');
+  const commands={
+    Digit1:()=>play(0),Digit2:()=>play(1),Digit3:()=>play(2),
+    Space:()=>play(Math.max(0,selected)),KeyR:()=>play(Math.max(0,selected),true),
+    ArrowRight:()=>move(1),ArrowLeft:()=>move(-1),KeyA:()=>$('#reveal').click(),
+    KeyM:()=>$('#mute').click(),KeyF:()=>$('#full').click()
+  };
+  if(commands[key]){e.preventDefault();if(!e.repeat)commands[key]()}
+});
+move(0);
+for(let n=0;n<68;n++){
+  const flake=document.createElement('i'),size=1+Math.random()*3;
+  flake.style.cssText='width:'+size+'px;height:'+size+'px;left:'+Math.random()*100+'%;opacity:'+(Math.random()*.55+.14)+';animation-duration:'+(13+Math.random()*21)+'s;animation-delay:-'+Math.random()*35+'s';
+  $('.snow').append(flake);
+}
+</script>
+<!--
+Copyright 2012 The Yeseva One Project Authors (lemonad@jovanny.ru), with Reserved Font Name "Yeseva".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body></html>
